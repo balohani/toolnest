@@ -99,8 +99,10 @@ Tool and guide use different slugs. The same slug is used across the three langu
 1. Add the tool to `registry.json` with `"status": "drafted"`, its embed, and the run ID.
 2. Commit `posts/<run_id>/`, `registry.json`, and `REPORT.md` inside the run folder, then push.
    The push starts the "Upload drafts to Blogger" workflow.
-3. Wait for that workflow (check with `gh api repos/balohani/toolnest/actions/runs`) and confirm
-   `state/blogger.json` has six drafts for this run. If it failed, put the error in the report.
+3. The Actions API is not reachable from Claude sessions. Instead, wait about 3 minutes, then
+   `git pull` and confirm `state/blogger.json` has six drafts for this run (the workflow commits it).
+   Retry the check up to 5 times, 2 minutes apart. If the drafts never appear, say in the report that
+   the upload workflow probably failed and 준환 should open Actions -> "Upload drafts to Blogger" to see the error.
 
 ## 6. Report to 준환 (Korean, short)
 
