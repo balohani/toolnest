@@ -1,0 +1,40 @@
+name: Publish to Blogger
+
+# Run this by hand after checking the drafts (GitHub app or website: Actions -> Publish to Blogger -> Run workflow).
+# Publishes every draft of one run with its English permalink, then restores the real titles.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run ID (folder name under posts/, e.g. 2026-12-04-word-counter)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blogger
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Publish
+        env:
+          BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: python -I scripts/blogger.py publish --run "$RUN_ID"
+      - name: Save publish state
+        run: |
+          git config user.name "toolnest-bot"
+          git config user.email "toolnest-bot@users.noreply.github.com"
+          git add state/blogger.json
+          git diff --cached --quiet || git commit -m "state: published ${{ inputs.run_id }} [skip ci]"
+          git push

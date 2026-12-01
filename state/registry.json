@@ -1,0 +1,41 @@
+{
+  "_note": "Every ToolNest tool and post. The scheduled run reads this first and updates it at the end.",
+  "tools": [
+    {
+      "slug": "excel-merge",
+      "name_ko": "엑셀 합치기",
+      "repo": "https://github.com/balohani/toolnest-excel-merge",
+      "embed": "<div id=\"toolnest-merge\" data-lang=\"ko\"></div><script src=\"https://cdn.jsdelivr.net/gh/balohani/toolnest-excel-merge@main/web/toolnest-merge.js\"></script>",
+      "status": "published",
+      "added": "2026-11-30",
+      "posts": {
+        "tool": {
+          "ko": "https://toolnest-kr.blogspot.com/2026/11/csv.html",
+          "en": "https://toolnest-en.blogspot.com/2026/11/merge-excel-files.html",
+          "ja": "https://toolnest-jp.blogspot.com/2026/11/excel-merge-files.html"
+        },
+        "guides": [
+          {
+            "topic": "CSV 한글 깨짐",
+            "ko": "https://toolnest-kr.blogspot.com/2026/12/excel-csv-korean-broken.html",
+            "en": "https://toolnest-en.blogspot.com/2026/11/excel-csv-weird-characters.html",
+            "ja": "https://toolnest-jp.blogspot.com/2026/12/blog-post.html"
+          },
+          {
+            "topic": "열 순서 다른 엑셀 합치기",
+            "ko": "https://toolnest-kr.blogspot.com/2026/12/merge-excel-different-columns.html",
+            "en": "https://toolnest-en.blogspot.com/2026/11/merge-excel-different-column-order.html",
+            "ja": "https://toolnest-jp.blogspot.com/2026/12/blog-post_01.html"
+          },
+          {
+            "topic": "엑셀 합치기 방법 비교",
+            "ko": "https://toolnest-kr.blogspot.com/2026/12/excel-merge-methods.html",
+            "en": "https://toolnest-en.blogspot.com/2026/11/blog-post.html",
+            "ja": "https://toolnest-jp.blogspot.com/2026/12/blog-post_304.html"
+          }
+        ]
+      }
+    }
+  ],
+  "rejected_ideas": []
+}
