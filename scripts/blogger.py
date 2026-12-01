@@ -120,7 +120,8 @@ def cmd_drafts(args):
                         {"title": it["title"], "content": html, "labels": it.get("labels", [])},
                         {"isDraft": "true"})
             run[k] = {"blog_id": ids[it["lang"]], "post_id": post["id"], "status": "draft",
-                      "slug": it["slug"], "title": it["title"]}
+                      "slug": it["slug"], "title": it["title"],
+                      "edit_url": f'https://www.blogger.com/blog/post/edit/{ids[it["lang"]]}/{post["id"]}'}
             save_state(state)
             print(f'draft {meta["run_id"]} {k}: post {post["id"]}')
 
@@ -167,16 +168,33 @@ def cmd_publish(args):
         print("URL mismatch (post is live, check manually): " + ", ".join(problems))
 
 
+def cmd_publish_approved(_):
+    """Publish every run that has an approval file approve/<run_id> and still has drafts.
+    준환 approves by saying "발행해" to Claude, which commits that file."""
+    state = load_state()
+    approve = ROOT / "approve"
+    runs = sorted(p.name for p in approve.iterdir() if p.is_file() and p.name != ".gitkeep") if approve.exists() else []
+    todo = [r for r in runs if any(v["status"] == "draft" for v in state.get(r, {}).values())]
+    if not todo:
+        print("nothing to publish")
+        return
+    for r in todo:
+        print(f"== publishing {r}")
+        cmd_publish(argparse.Namespace(run=r))
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("check")
+    sub.add_parser("publish-approved")
     d = sub.add_parser("drafts")
     d.add_argument("--run")
     p = sub.add_parser("publish")
     p.add_argument("--run", required=True)
     args = ap.parse_args()
-    {"check": cmd_check, "drafts": cmd_drafts, "publish": cmd_publish}[args.cmd](args)
+    {"check": cmd_check, "drafts": cmd_drafts, "publish": cmd_publish,
+     "publish-approved": cmd_publish_approved}[args.cmd](args)
 
 
 if __name__ == "__main__":
