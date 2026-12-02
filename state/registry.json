@@ -35,6 +35,26 @@
           }
         ]
       }
+    },
+    {
+      "slug": "excel-split",
+      "name_ko": "엑셀 파일 나누기",
+      "path": "tools/excel-split",
+      "embed": "<div id=\"toolnest-excel-split\" data-lang=\"ko\"></div><script src=\"https://cdn.jsdelivr.net/gh/balohani/toolnest@e5ae46f0bc896a81627fd5d66b17ae9052e40f69/tools/excel-split/excel-split.js\"></script>",
+      "status": "drafted",
+      "added": "2026-12-01",
+      "run_id": "2026-12-01-excel-split",
+      "posts": {
+        "tool": {
+          "slug": "excel-split"
+        },
+        "guides": [
+          {
+            "topic": "엑셀 시트 하나만 따로 저장",
+            "slug": "excel-save-one-sheet"
+          }
+        ]
+      }
     }
   ],
   "rejected_ideas": []

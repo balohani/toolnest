@@ -1,0 +1,37 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.7;color:#1f2937;">
+
+<p>Excel has no "save this sheet only" button. The usual way is to copy the sheet into a new workbook with <b>Move or Copy</b> and save that. It takes about a minute, with one extra step if the sheet has formulas that point at other sheets.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">1. Copy the sheet into a new workbook</h2>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">Right-click the tab of the sheet you want to save.</li>
+<li style="margin:6px 0;">Click <b>Move or Copy</b>.</li>
+<li style="margin:6px 0;">Under <b>To book</b>, pick <b>(new book)</b>.</li>
+<li style="margin:6px 0;">Tick <b>Create a copy</b> and click <b>OK</b>.</li>
+<li style="margin:6px 0;">A new window opens with just that sheet. Press Ctrl+S and save it under a new name.</li>
+</ol>
+<p>If you forget <b>Create a copy</b>, the sheet is moved out of your original file instead of copied.</p>
+<p>To save several sheets together in one new file, hold Ctrl and click their tabs first, then do the same steps.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">2. Fix formulas that point at other sheets</h2>
+<p>Say your summary sheet has <code>=SUM(Sales!C2:C100)</code>. Once that sheet sits in its own file, Excel rewrites the formula as an external link back to the original workbook. Whoever opens the new file gets a prompt about updating links, and if they don't have the original, the numbers can go stale.</p>
+<p>If the reader only needs the results, turn the formulas into values:</p>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">In the new file, press Ctrl+A, then Ctrl+C.</li>
+<li style="margin:6px 0;">Right-click the same spot and choose <b>Values</b> under <b>Paste Options</b>.</li>
+<li style="margin:6px 0;">Click a cell that used to have a formula and check the formula bar shows a plain number. Then save.</li>
+</ol>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">3. If you need it as a CSV</h2>
+<p>Go to <b>Save As</b> and choose <b>CSV UTF-8 (Comma delimited)</b>. Excel saves only the sheet you are looking at and warns that the other sheets won't be saved, which is what you want here. After saving, the open window is the CSV, so reopen your original .xlsx before you keep working.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">Lots of sheets? Save each one as its own file at once</h2>
+<p>With 10 or 20 sheets, repeating the steps above gets old fast. The common answer online is a VBA macro, but many work PCs block macros.</p>
+<p>The ToolNest <a href="{{post:tool-en}}" style="color:#2563eb;">Excel split tool</a> does it in the browser: drop in the workbook, pick <b>By sheet</b>, and download a ZIP with one file per sheet. Nothing is installed or uploaded, and formulas are saved as values, so step 2 is already done. The same tool can also split a sheet by a column, like one file per region or per customer.</p>
+<a href="{{post:tool-en}}" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:24px 0;">Open the Excel split tool</a>
+
+<p style="font-size:14px;color:#6b7280;">Menu names are from Excel for Microsoft 365 on Windows and may differ a little in other versions. Questions go to <a href="https://github.com/balohani/toolnest/issues" style="color:#2563eb;">GitHub Issues</a>.</p>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;">Other languages: <a href="{{post:guide-ko}}" style="color:#2563eb;">한국어</a> · <a href="{{post:guide-ja}}" style="color:#2563eb;">日本語</a></p>
+
+</div>

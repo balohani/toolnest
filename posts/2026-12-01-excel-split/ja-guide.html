@@ -1,0 +1,38 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.8;color:#1f2937;">
+
+<p>Excelには「このシートだけ保存」というメニューはありません。<b>移動またはコピー</b>でシートを新しいブックにコピーし、そのブックを保存するのが基本のやり方です。1分ほどで済みますが、ほかのシートを参照する数式がある場合はもう一手間かかります。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">1. 移動またはコピーで新しいブックを作る</h2>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">保存したいシートの見出し(タブ)を右クリックします。</li>
+<li style="margin:6px 0;"><b>移動またはコピー</b>を選びます。</li>
+<li style="margin:6px 0;"><b>移動先ブック名</b>で<b>(新しいブック)</b>を選びます。</li>
+<li style="margin:6px 0;"><b>コピーを作成する</b>にチェックを入れて<b>OK</b>を押します。</li>
+<li style="margin:6px 0;">そのシートだけが入った新しいウィンドウが開くので、Ctrl+Sで名前を付けて保存します。</li>
+</ol>
+<p><b>コピーを作成する</b>のチェックを忘れると、シートは元のファイルから抜けて移動してしまいます。</p>
+<p>複数のシートをまとめて1つのファイルにしたいときは、Ctrlキーを押しながらシート見出しを複数選んでから同じ操作をします。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">2. ほかのシートを参照する数式があるとき</h2>
+<p>たとえば集計シートに<code>=SUM(売上!C2:C100)</code>のような数式があると、そのシートだけを新しいブックにコピーした時点で、数式は元のファイルを参照する外部リンクに変わります。相手に送ると開くたびにリンクの更新を確認するメッセージが出て、元のファイルがなければ値が正しくならないこともあります。</p>
+<p>受け取る人が結果の数字だけ見られればよいなら、数式を値に置き換えておくと安心です。</p>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">新しいブックでCtrl+Aを押してシート全体を選び、Ctrl+Cでコピーします。</li>
+<li style="margin:6px 0;">同じ場所で右クリックし、<b>貼り付けのオプション</b>の<b>値</b>を選びます。</li>
+<li style="margin:6px 0;">数式があったセルをクリックし、数式バーが数字だけになっているのを確かめてから保存します。</li>
+</ol>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">3. CSVで渡したい場合</h2>
+<p><b>名前を付けて保存</b>でファイルの種類を<b>CSV UTF-8 (コンマ区切り)</b>にすると、いま表示しているシートだけがCSVで保存されます。ほかのシートは保存されないという確認が出ますが、1枚だけ欲しいときはそのまま進めて大丈夫です。保存後に開いているのはCSVのほうなので、作業を続けるときは元の .xlsx を開き直してください。</p>
+<p><b>CSV (コンマ区切り)</b>はShift_JISで保存されるため、受け取る側の環境によっては文字化けします。文字化けの直し方は<a href="https://toolnest-jp.blogspot.com/2026/12/blog-post.html" style="color:#2563eb;">ExcelでCSVが文字化けするときの対処法</a>にまとめています。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">シートが多いときは、まとめてシートごとに保存</h2>
+<p>シートが10枚、20枚あると、上の手順を枚数分くり返すことになります。よく紹介されるのはVBAマクロですが、会社のパソコンではマクロが使えないことも多いです。</p>
+<p>ToolNestの<a href="{{post:tool-ja}}" style="color:#2563eb;">Excelファイル分割ツール</a>なら、ファイルを入れて<b>シートごとに分割</b>を選ぶだけで、1シート1ファイルにしたZIPをダウンロードできます。インストールもアップロードもなく、ブラウザの中で処理します。数式は計算結果の値で保存されるので、2の作業も要りません。部署別や取引先別など、列の値でファイルを分けることも同じツールでできます。</p>
+<a href="{{post:tool-ja}}" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:24px 0;">Excelファイル分割ツールを開く</a>
+
+<p style="font-size:14px;color:#6b7280;">メニュー名はWindows版Microsoft 365のExcelに合わせています。バージョンによって少し違う場合があります。質問は<a href="https://github.com/balohani/toolnest/issues" style="color:#2563eb;">GitHub Issues</a>へどうぞ。</p>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;">Other languages: <a href="{{post:guide-ko}}" style="color:#2563eb;">한국어</a> · <a href="{{post:guide-en}}" style="color:#2563eb;">English</a></p>
+
+</div>

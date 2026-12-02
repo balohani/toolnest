@@ -1,0 +1,75 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.75;color:#1f2937;word-break:keep-all;">
+
+<div style="border:1px solid #dbeafe;background:#eff6ff;border-radius:12px;padding:16px 18px;margin:0 0 24px;">
+<p style="margin:0 0 6px;"><b>무료</b> · 설치 없음 · 파일 업로드 없음 (브라우저 안에서만 처리)</p>
+<p style="margin:0 0 14px;font-size:15px;color:#374151;">엑셀 파일 하나를 시트별, 부서·거래처 같은 열 값별, 또는 1,000행씩 같은 행 개수별로 나눠 여러 파일로 받습니다.</p>
+<a href="#toolnest-excel-split" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;">엑셀 나누기 바로 쓰기</a>
+</div>
+
+<p>엑셀 파일 나누기를 검색하면 VBA 매크로 코드나 유료 외주 글이 먼저 나옵니다. 매크로를 붙여 넣고 실행하는 게 부담스러운 분을 위해, 파일만 올리면 바로 나눠 주는 웹 도구로 만들었습니다.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">주요 기능</h2>
+<ul style="padding-left:20px;margin:0 0 8px;">
+<li style="margin:4px 0;">시트별 나누기: 시트 하나가 파일 하나가 됩니다.</li>
+<li style="margin:4px 0;">열 값으로 나누기: 부서, 거래처, 지역처럼 고른 열의 값마다 파일을 따로 만듭니다.</li>
+<li style="margin:4px 0;">행 개수로 나누기: 1,000행씩처럼 정한 수만큼 잘라 주고, 머리글은 파일마다 다시 붙습니다.</li>
+<li style="margin:4px 0;">글꼴, 색, 테두리, 숫자 서식, 열 너비, 틀 고정을 그대로 옮깁니다.</li>
+<li style="margin:4px 0;">결과는 ZIP으로 묶은 엑셀 파일, 또는 엑셀 파일 1개 안의 여러 시트로 받습니다. CSV로도 받을 수 있습니다.</li>
+</ul>
+
+<div id="toolnest-excel-split" data-lang="ko" style="margin:24px 0;"></div><script src="https://cdn.jsdelivr.net/gh/balohani/toolnest@e5ae46f0bc896a81627fd5d66b17ae9052e40f69/tools/excel-split/excel-split.js"></script>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">화면</h2>
+<img src="https://cdn.jsdelivr.net/gh/balohani/toolnest@e5ae46f0bc896a81627fd5d66b17ae9052e40f69/tools/excel-split/docs/screen-ko.png" alt="엑셀 매출 파일을 부서 열 기준으로 영업1팀, 영업2팀, 마케팅팀 파일 3개로 나눈 결과 화면" style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px;" loading="lazy" />
+<p style="font-size:14px;color:#6b7280;text-align:center;margin:8px 0 0;">부서 열을 기준으로 나눈 예시입니다. 파일 3개가 ZIP 하나로 내려받아집니다.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">사용 방법</h2>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">위 도구에 엑셀(.xlsx, .xlsm)이나 CSV 파일 1개를 끌어다 놓거나 <b>파일 선택</b>을 누릅니다.</li>
+<li style="margin:6px 0;">나누는 방법을 고릅니다. 열 값으로 나눌 때는 <b>나눌 시트</b>와 <b>기준 열</b>을 고르면 됩니다. 머리글 행 번호는 자동으로 찾아 넣지만, 틀렸다면 직접 고칠 수 있습니다.</li>
+<li style="margin:6px 0;">결과 받는 방식(ZIP 또는 엑셀 1개 안의 시트)과 파일 형식을 고른 뒤 <b>나누기</b>를 누릅니다.</li>
+<li style="margin:6px 0;"><b>결과 다운로드</b> 버튼이 나오면 눌러서 저장합니다.</li>
+</ol>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">결과물</h2>
+<p>파일 이름은 <code>원본이름_값.xlsx</code> 형태입니다. 예를 들어 <code>11월_매출.xlsx</code>를 부서 열로 나누면 <code>11월_매출_영업1팀.xlsx</code>, <code>11월_매출_영업2팀.xlsx</code>가 생깁니다. 파일은 처음 나온 값 순서대로 만들어지고, 기준 열이 비어 있는 행은 <code>(빈칸)</code> 파일로 모입니다.</p>
+<p>머리글 위에 있는 보고서 제목 같은 줄도 파일마다 똑같이 들어갑니다. 행 개수로 나누면 <code>원본이름_부분01.xlsx</code>, <code>원본이름_부분02.xlsx</code> 순서로 이름이 붙습니다.</p>
+
+<a href="#toolnest-excel-split" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:28px 0;">엑셀 나누기 바로 쓰기</a>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">지원 파일과 제한</h2>
+<ul style="padding-left:20px;margin:0;">
+<li style="margin:4px 0;">넣을 수 있는 파일: .xlsx, .xlsm, .csv, .tsv. 한 번에 1개씩 나눕니다.</li>
+<li style="margin:4px 0;">옛날 .xls 파일은 엑셀에서 .xlsx로 다시 저장한 뒤 넣어야 합니다.</li>
+<li style="margin:4px 0;">수식은 계산된 값으로 저장됩니다. 행을 나누면 수식이 가리키던 칸이 바뀌기 때문입니다.</li>
+<li style="margin:4px 0;">차트, 그림, 조건부 서식은 옮기지 않습니다. .xlsm의 매크로도 결과 파일(.xlsx)에는 들어가지 않습니다.</li>
+<li style="margin:4px 0;">셀 병합은 머리글 영역과 한 행 안의 병합만 유지합니다. 여러 데이터 행에 걸친 병합은 풀리고 값이 각 행에 채워집니다.</li>
+<li style="margin:4px 0;">열 값으로 나눌 때 값 종류는 최대 1,000개입니다.</li>
+<li style="margin:4px 0;">CSV는 한글 CP949, 일본어 Shift_JIS, UTF-8을 자동으로 알아봅니다. CSV로 받을 때는 UTF-8(BOM 포함)로 저장해서 엑셀에서 열어도 한글이 깨지지 않습니다.</li>
+<li style="margin:4px 0;">큰 파일은 컴퓨터 메모리에 따라 시간이 걸립니다. 3만 행짜리 파일로 시험했을 때는 문제없이 나눠졌습니다.</li>
+</ul>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">자주 묻는 질문</h2>
+<p style="margin:16px 0 4px;font-weight:700;">파일이 서버로 올라가나요?</p>
+<p style="margin:0;">아니요. 나누는 작업은 지금 보고 계신 브라우저 안에서만 일어나고, 파일 내용은 어디에도 전송되지 않습니다.</p>
+<p style="margin:16px 0 4px;font-weight:700;">제목 줄이 두세 줄 있는 보고서도 되나요?</p>
+<p style="margin:0;">됩니다. 머리글 행 번호를 실제 열 이름이 있는 줄로 맞추면, 그 위의 제목 줄과 머리글이 모든 파일에 함께 들어갑니다. 머리글이 아예 없다면 0을 입력하면 됩니다.</p>
+<p style="margin:16px 0 4px;font-weight:700;">ZIP을 풀었더니 파일 이름의 한글이 깨집니다.</p>
+<p style="margin:0;">ZIP 안의 파일 이름은 UTF-8로 저장됩니다. 윈도우 기본 압축 풀기나 최신 압축 프로그램에서는 정상으로 보이고, 오래된 압축 프로그램에서는 깨질 수 있습니다. 결과 방식을 <b>엑셀 파일 1개 안에 시트로</b> 바꾸면 ZIP 없이 받을 수 있습니다.</p>
+<p style="margin:16px 0 4px;font-weight:700;">나눈 파일을 다시 하나로 합치고 싶습니다.</p>
+<p style="margin:0;"><a href="https://toolnest-kr.blogspot.com/2026/11/csv.html" style="color:#2563eb;">엑셀·CSV 파일 합치기</a> 도구를 쓰면 됩니다. 열 이름이 같으면 순서가 달라도 맞춰서 합쳐 줍니다.</p>
+<p style="margin:16px 0 4px;font-weight:700;">시트 하나만 따로 저장하려면요?</p>
+<p style="margin:0;">엑셀 안에서 하는 방법은 <a href="{{post:guide-ko}}" style="color:#2563eb;">엑셀 시트 하나만 따로 저장하는 방법</a>에 정리했습니다.</p>
+<p style="margin:20px 0 0;font-size:14px;color:#6b7280;">궁금한 점이나 오류는 댓글 대신 <a href="https://github.com/balohani/toolnest/issues" style="color:#2563eb;">GitHub Issues</a>에 남겨 주시기 바랍니다.</p>
+
+<div style="text-align:center;margin:36px 0 24px;">
+<p style="margin:0 0 10px;font-size:15px;color:#374151;">도움이 됐다면 커피 한 잔으로 응원해 주시면 큰 힘이 됩니다.</p>
+<a href="https://buymeacoffee.com/balohani" target="_blank" rel="noopener" style="display:inline-block;background:#ffdd00;color:#000;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px;">Buy Me a Coffee</a>
+</div>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;">Other languages: <a href="{{post:tool-en}}" style="color:#2563eb;">English</a> · <a href="{{post:tool-ja}}" style="color:#2563eb;">日本語</a></p>
+
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"엑셀 파일 나누기 (ToolNest)","description":"엑셀 파일을 시트별, 열 값별, 행 개수별로 나눠 여러 파일로 저장하는 무료 웹 도구. 파일은 브라우저 안에서만 처리됩니다.","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","inLanguage":"ko","url":"{{post:tool-ko}}","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
+</script>

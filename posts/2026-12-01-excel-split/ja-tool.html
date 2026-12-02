@@ -1,0 +1,75 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.8;color:#1f2937;">
+
+<div style="border:1px solid #dbeafe;background:#eff6ff;border-radius:12px;padding:16px 18px;margin:0 0 24px;">
+<p style="margin:0 0 6px;"><b>無料</b>・インストール不要・アップロードなし(ブラウザ内で処理)</p>
+<p style="margin:0 0 14px;font-size:15px;color:#374151;">Excelファイルを、シートごと、部署や取引先など列の値ごと、1,000行ずつなど行数ごとに分割して、別々のファイルで保存できます。</p>
+<a href="#toolnest-excel-split" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;">Excelを分割する</a>
+</div>
+
+<p>Excelのシートを別ファイルに分けたいとき、検索するとVBAマクロのコードがよく出てきます。マクロを使わずに済むよう、ファイルを入れて分け方を選ぶだけのWebツールにしました。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">できること</h2>
+<ul style="padding-left:20px;margin:0 0 8px;">
+<li style="margin:4px 0;">シートごとに分割:1シートが1ファイルになります。</li>
+<li style="margin:4px 0;">列の値ごとに分割:部署別、取引先別、支店別など、選んだ列の値ごとにファイルを作ります。</li>
+<li style="margin:4px 0;">行数ごとに分割:1,000行ずつなど指定した行数で区切り、見出し行は各ファイルに付きます。</li>
+<li style="margin:4px 0;">フォント、塗りつぶし、罫線、表示形式、列幅、ウィンドウ枠の固定はそのまま残ります。</li>
+<li style="margin:4px 0;">結果はZIPにまとめたExcelファイル、1つのExcelファイル内のシート、CSVから選べます。</li>
+</ul>
+
+<div id="toolnest-excel-split" data-lang="ja" style="margin:24px 0;"></div><script src="https://cdn.jsdelivr.net/gh/balohani/toolnest@e5ae46f0bc896a81627fd5d66b17ae9052e40f69/tools/excel-split/excel-split.js"></script>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">画面</h2>
+<img src="https://cdn.jsdelivr.net/gh/balohani/toolnest@e5ae46f0bc896a81627fd5d66b17ae9052e40f69/tools/excel-split/docs/screen-ja.png" alt="売上のExcelファイルを支店の列で東京・大阪・福岡の3ファイルに分割した画面" style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px;" loading="lazy" />
+<p style="font-size:14px;color:#6b7280;text-align:center;margin:8px 0 0;">支店の列で分割した例です。3つのファイルが1つのZIPでダウンロードされます。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">使い方</h2>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">上のツールにExcel(.xlsx、.xlsm)またはCSVファイルを1つドラッグ&ドロップするか、<b>ファイルを選択</b>を押します。</li>
+<li style="margin:6px 0;">分割の方法を選びます。列の値で分ける場合は<b>分割するシート</b>と<b>基準にする列</b>を選びます。見出し行の行番号は自動で入りますが、違っていれば直せます。</li>
+<li style="margin:6px 0;">出力のしかた(ZIPか、1つのファイル内のシートか)とファイル形式を選び、<b>分割する</b>を押します。</li>
+<li style="margin:6px 0;"><b>結果をダウンロード</b>を押して保存します。</li>
+</ol>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">できあがるファイル</h2>
+<p>ファイル名は<code>元のファイル名_値.xlsx</code>です。<code>11月_売上.xlsx</code>を支店の列で分けると、<code>11月_売上_東京.xlsx</code>、<code>11月_売上_大阪.xlsx</code>のように、値が最初に出てきた順で作られます。基準の列が空の行は<code>(空白)</code>のファイルにまとまります。</p>
+<p>見出し行より上にある表題の行も、すべてのファイルに入ります。行数で分けた場合は<code>元のファイル名_分割01.xlsx</code>、<code>元のファイル名_分割02.xlsx</code>という名前になります。</p>
+
+<a href="#toolnest-excel-split" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:28px 0;">Excelを分割する</a>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">対応ファイルと制限</h2>
+<ul style="padding-left:20px;margin:0;">
+<li style="margin:4px 0;">対応形式:.xlsx、.xlsm、.csv、.tsv。一度に1ファイルずつ処理します。</li>
+<li style="margin:4px 0;">古い .xls は、Excelで .xlsx に保存し直してから入れてください。</li>
+<li style="margin:4px 0;">数式は計算結果の値として保存します。行を分けると数式の参照先がずれてしまうためです。</li>
+<li style="margin:4px 0;">グラフ、画像、条件付き書式は引き継ぎません。.xlsm のマクロも出力(.xlsx)には入りません。</li>
+<li style="margin:4px 0;">セル結合は、表題・見出しの部分と1行の中の結合だけ残ります。複数のデータ行にまたがる結合は解除され、値が各行に入ります。</li>
+<li style="margin:4px 0;">列の値で分ける場合、値の種類は最大1,000までです。</li>
+<li style="margin:4px 0;">CSVの文字コード(Shift_JIS、UTF-8、韓国語のCP949)は自動で判別します。CSVで出力するときはBOM付きUTF-8なので、Excelで開いても文字化けしにくくなっています。</li>
+<li style="margin:4px 0;">大きなファイルはパソコンのメモリによって時間がかかります。3万行のファイルでは問題なく分割できました。</li>
+</ul>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">よくある質問</h2>
+<p style="margin:16px 0 4px;font-weight:700;">ファイルはサーバーに送信されますか?</p>
+<p style="margin:0;">送信されません。分割の処理は、いま開いているブラウザの中だけで行います。</p>
+<p style="margin:16px 0 4px;font-weight:700;">表の上に表題が2〜3行ある帳票でも使えますか?</p>
+<p style="margin:0;">使えます。見出し行の行番号を、列名が並んでいる行に合わせてください。それより上の行は見出しと一緒に各ファイルへ入ります。見出しがない場合は0を入力します。</p>
+<p style="margin:16px 0 4px;font-weight:700;">ZIPを展開するとファイル名が文字化けします。</p>
+<p style="margin:0;">ZIP内のファイル名はUTF-8で保存しています。Windows標準の展開機能や新しい解凍ソフトでは正しく表示されますが、古い解凍ソフトでは化けることがあります。出力のしかたを<b>1つのExcelファイルにシートとして</b>にすれば、ZIPを使わずに受け取れます。</p>
+<p style="margin:16px 0 4px;font-weight:700;">分けたファイルをまた1つにまとめたいときは?</p>
+<p style="margin:0;"><a href="https://toolnest-jp.blogspot.com/2026/11/excel-merge-files.html" style="color:#2563eb;">Excel・CSVファイル結合ツール</a>を使ってください。列の順番が違っても列名で合わせて結合します。</p>
+<p style="margin:16px 0 4px;font-weight:700;">シートを1枚だけ別ファイルにしたい場合は?</p>
+<p style="margin:0;">Excelだけで行う手順を<a href="{{post:guide-ja}}" style="color:#2563eb;">Excelのシートを1枚だけ別ファイルで保存する方法</a>にまとめています。</p>
+<p style="margin:20px 0 0;font-size:14px;color:#6b7280;">質問や不具合の報告は、コメントではなく<a href="https://github.com/balohani/toolnest/issues" style="color:#2563eb;">GitHub Issues</a>へお願いします。</p>
+
+<div style="text-align:center;margin:36px 0 24px;">
+<p style="margin:0 0 10px;font-size:15px;color:#374151;">役に立ったら、コーヒー1杯分の応援をいただけるとうれしいです。</p>
+<a href="https://buymeacoffee.com/balohani" target="_blank" rel="noopener" style="display:inline-block;background:#ffdd00;color:#000;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px;">Buy Me a Coffee</a>
+</div>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;">Other languages: <a href="{{post:tool-ko}}" style="color:#2563eb;">한국어</a> · <a href="{{post:tool-en}}" style="color:#2563eb;">English</a></p>
+
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Excelファイル分割ツール(ToolNest)","description":"Excelファイルをシートごと・列の値ごと・行数ごとに別ファイルへ分割する無料Webツール。ファイルはブラウザ内だけで処理します。","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","inLanguage":"ja","url":"{{post:tool-ja}}","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+</script>

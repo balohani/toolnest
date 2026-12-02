@@ -1,0 +1,38 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.75;color:#1f2937;word-break:keep-all;">
+
+<p>엑셀에는 시트 하나만 골라서 저장하는 메뉴가 따로 없습니다. 대신 <b>이동/복사</b> 기능으로 그 시트를 새 통합 문서에 복사한 뒤 저장하면 됩니다. 1분이면 끝나지만, 다른 시트를 참조하는 수식이 있으면 한 단계가 더 필요합니다.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">1. 이동/복사로 새 파일 만들기</h2>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">따로 저장할 시트 탭을 마우스 오른쪽 버튼으로 누릅니다.</li>
+<li style="margin:6px 0;"><b>이동/복사</b>를 누릅니다.</li>
+<li style="margin:6px 0;"><b>대상 통합 문서</b> 목록에서 <b>(새 통합 문서)</b>를 고릅니다.</li>
+<li style="margin:6px 0;"><b>복사본 만들기</b>에 체크하고 <b>확인</b>을 누릅니다.</li>
+<li style="margin:6px 0;">시트 하나만 든 새 창이 열립니다. Ctrl+S로 원하는 이름을 붙여 저장합니다.</li>
+</ol>
+<p><b>복사본 만들기</b>를 빼먹으면 시트가 원본 파일에서 빠져나와 옮겨집니다. 원본을 그대로 두려면 꼭 체크해야 합니다.</p>
+<p>시트 여러 개를 한 파일로 묶어 저장하고 싶다면, Ctrl을 누른 채 시트 탭을 여러 개 고른 다음 같은 순서로 하면 됩니다.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">2. 다른 시트를 참조하는 수식이 있을 때</h2>
+<p>예를 들어 요약 시트에 <code>=SUM(매출!C2:C100)</code> 같은 수식이 있다면, 이 시트만 새 파일로 복사했을 때 수식이 원본 파일을 가리키는 외부 링크로 바뀝니다. 새 파일을 다른 사람에게 보내면 열 때마다 링크 업데이트 경고가 뜨고, 원본이 없으면 값이 맞지 않을 수 있습니다.</p>
+<p>받는 사람이 계산 결과만 보면 되는 경우라면 수식을 값으로 바꿔 두는 편이 깔끔합니다.</p>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">새 파일에서 Ctrl+A로 시트 전체를 선택하고 Ctrl+C로 복사합니다.</li>
+<li style="margin:6px 0;">그 자리에서 마우스 오른쪽 버튼을 누르고 <b>붙여넣기 옵션</b>의 <b>값</b>을 누릅니다.</li>
+<li style="margin:6px 0;">수식이 숫자로 바뀌었는지 셀 하나를 눌러 수식 입력줄을 확인한 뒤 저장합니다.</li>
+</ol>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">3. CSV로 필요하다면</h2>
+<p><b>다른 이름으로 저장</b>에서 파일 형식을 <b>CSV UTF-8(쉼표로 분리)</b>로 고르면, 지금 화면에 열려 있는 시트 하나만 CSV로 저장됩니다. 나머지 시트는 저장되지 않는다는 안내가 나오는데, 시트 하나만 필요할 때는 그대로 진행하면 됩니다. 저장한 뒤 엑셀이 그 CSV 파일을 계속 열고 있으니, 원본 엑셀 파일은 따로 다시 열어서 작업하면 됩니다.</p>
+<p>그냥 <b>CSV(쉼표로 분리)</b>로 저장하면 다른 프로그램에서 한글이 깨질 수 있습니다. 한글이 깨졌을 때 고치는 방법은 <a href="https://toolnest-kr.blogspot.com/2026/12/excel-csv-korean-broken.html" style="color:#2563eb;">엑셀 CSV 한글 깨짐 해결</a>에 정리해 두었습니다.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">시트가 많으면: 한 번에 시트별로 저장하기</h2>
+<p>시트가 열 개, 스무 개면 위 과정을 그만큼 반복해야 합니다. 이럴 때 보통은 VBA 매크로를 쓰는데, 매크로가 막혀 있는 회사 PC도 많습니다.</p>
+<p>ToolNest의 <a href="{{post:tool-ko}}" style="color:#2563eb;">엑셀 파일 나누기</a> 도구에 파일을 넣고 <b>시트별로 나누기</b>를 고르면, 시트마다 파일 하나씩 만들어 ZIP으로 내려받을 수 있습니다. 설치나 업로드 없이 브라우저 안에서 처리하고, 수식은 계산된 값으로 저장되기 때문에 2번 단계도 따로 할 필요가 없습니다. 부서별, 거래처별처럼 열 값으로 파일을 나누는 것도 같은 도구에서 됩니다.</p>
+<a href="{{post:tool-ko}}" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:24px 0;">엑셀 파일 나누기 도구 열기</a>
+
+<p style="font-size:14px;color:#6b7280;">메뉴 이름은 Microsoft 365 한국어판 기준입니다. 버전에 따라 조금 다를 수 있습니다. 질문은 <a href="https://github.com/balohani/toolnest/issues" style="color:#2563eb;">GitHub Issues</a>에 남겨 주시기 바랍니다.</p>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;">Other languages: <a href="{{post:guide-en}}" style="color:#2563eb;">English</a> · <a href="{{post:guide-ja}}" style="color:#2563eb;">日本語</a></p>
+
+</div>

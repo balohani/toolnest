@@ -1,0 +1,71 @@
+{
+ "run_id": "2026-12-01-excel-split",
+ "items": [
+  {
+   "key": "tool",
+   "lang": "ko",
+   "file": "ko-tool.html",
+   "slug": "excel-split",
+   "title": "엑셀 파일 나누기: 시트별·부서별·행 개수별로 분리 (무료, 설치 없음)",
+   "labels": [
+    "엑셀",
+    "무료 도구"
+   ]
+  },
+  {
+   "key": "tool",
+   "lang": "en",
+   "file": "en-tool.html",
+   "slug": "excel-split",
+   "title": "Split an Excel File into Multiple Files by Sheet, Column or Rows (Free)",
+   "labels": [
+    "Excel",
+    "Free tools"
+   ]
+  },
+  {
+   "key": "tool",
+   "lang": "ja",
+   "file": "ja-tool.html",
+   "slug": "excel-split",
+   "title": "Excelファイル分割ツール|シートごと・列の値ごとに別ファイル保存(無料)",
+   "labels": [
+    "Excel",
+    "無料ツール"
+   ]
+  },
+  {
+   "key": "guide",
+   "lang": "ko",
+   "file": "ko-guide.html",
+   "slug": "excel-save-one-sheet",
+   "title": "엑셀 시트 하나만 따로 저장하는 방법 (수식 링크 주의)",
+   "labels": [
+    "엑셀",
+    "엑셀 팁"
+   ]
+  },
+  {
+   "key": "guide",
+   "lang": "en",
+   "file": "en-guide.html",
+   "slug": "excel-save-one-sheet",
+   "title": "How to Save One Excel Sheet as a Separate File",
+   "labels": [
+    "Excel",
+    "Excel tips"
+   ]
+  },
+  {
+   "key": "guide",
+   "lang": "ja",
+   "file": "ja-guide.html",
+   "slug": "excel-save-one-sheet",
+   "title": "Excelのシートを1枚だけ別ファイルで保存する方法",
+   "labels": [
+    "Excel",
+    "Excelの使い方"
+   ]
+  }
+ ]
+}

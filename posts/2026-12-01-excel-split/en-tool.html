@@ -1,0 +1,75 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.7;color:#1f2937;">
+
+<div style="border:1px solid #dbeafe;background:#eff6ff;border-radius:12px;padding:16px 18px;margin:0 0 24px;">
+<p style="margin:0 0 6px;"><b>Free</b> · Nothing to install · No upload (runs in your browser)</p>
+<p style="margin:0 0 14px;font-size:15px;color:#374151;">Split one Excel file into several files: one per sheet, one per value in a column (department, customer, region), or one per 1,000 rows.</p>
+<a href="#toolnest-excel-split" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;">Split an Excel file now</a>
+</div>
+
+<p>Search for how to split an Excel file and you mostly get VBA macros to paste in, or paid add-ins. This is the no-macro version: drop the file in, pick how to split it, download the result.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">What it does</h2>
+<ul style="padding-left:20px;margin:0 0 8px;">
+<li style="margin:4px 0;">Split by sheet: each worksheet becomes its own workbook.</li>
+<li style="margin:4px 0;">Split by column value: one file per department, customer, region, or whatever column you pick.</li>
+<li style="margin:4px 0;">Split by row count: every 1,000 rows (or any number), with the header repeated in each file.</li>
+<li style="margin:4px 0;">Keeps fonts, fill colors, borders, number formats, column widths and freeze panes.</li>
+<li style="margin:4px 0;">Download a ZIP of .xlsx files, one workbook with a sheet per group, or CSV files.</li>
+</ul>
+
+<div id="toolnest-excel-split" data-lang="en" style="margin:24px 0;"></div><script src="https://cdn.jsdelivr.net/gh/balohani/toolnest@e5ae46f0bc896a81627fd5d66b17ae9052e40f69/tools/excel-split/excel-split.js"></script>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">Screenshot</h2>
+<img src="https://cdn.jsdelivr.net/gh/balohani/toolnest@e5ae46f0bc896a81627fd5d66b17ae9052e40f69/tools/excel-split/docs/screen-en.png" alt="Excel sales workbook split by the Region column into East, West and South files" style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px;" loading="lazy" />
+<p style="font-size:14px;color:#6b7280;text-align:center;margin:8px 0 0;">A sales sheet split by Region. The three files come down as one ZIP.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">How to use it</h2>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">Drop one Excel (.xlsx, .xlsm) or CSV file on the tool above, or click <b>Choose file</b>.</li>
+<li style="margin:6px 0;">Pick how to split. For a column split, choose the <b>Sheet to split</b> and the <b>Split by column</b>. The header row is detected for you; change the number if it guessed wrong.</li>
+<li style="margin:6px 0;">Choose the output (ZIP or one workbook) and the file type, then click <b>Split</b>.</li>
+<li style="margin:6px 0;">Click <b>Download result</b>.</li>
+</ol>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">What you get</h2>
+<p>Files are named <code>originalname_value.xlsx</code>. Split <code>november_sales.xlsx</code> by Region and you get <code>november_sales_East.xlsx</code>, <code>november_sales_West.xlsx</code> and so on, in the order the values first appear. Rows with an empty cell in that column go into a <code>(blank)</code> file.</p>
+<p>Any title rows above the header are copied into every file too. Row-count splits are named <code>originalname_part01.xlsx</code>, <code>originalname_part02.xlsx</code>, and so on.</p>
+
+<a href="#toolnest-excel-split" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:28px 0;">Split an Excel file now</a>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">Supported files and limits</h2>
+<ul style="padding-left:20px;margin:0;">
+<li style="margin:4px 0;">Input: .xlsx, .xlsm, .csv, .tsv. One file at a time.</li>
+<li style="margin:4px 0;">Old .xls files need to be saved as .xlsx in Excel first.</li>
+<li style="margin:4px 0;">Formulas are saved as their calculated values, because splitting rows would point them at the wrong cells.</li>
+<li style="margin:4px 0;">Charts, images and conditional formatting are not copied. Macros in an .xlsm file are not carried over to the .xlsx output.</li>
+<li style="margin:4px 0;">Merged cells are kept in the title and header area and within a single row. A merge that spans several data rows is undone, and its value is filled into each row.</li>
+<li style="margin:4px 0;">A column split can make up to 1,000 files.</li>
+<li style="margin:4px 0;">CSV output is UTF-8 with a BOM, so Excel opens accented and non-Latin characters correctly.</li>
+<li style="margin:4px 0;">Big files take longer, depending on your computer's memory. A 30,000-row test file split without trouble.</li>
+</ul>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">FAQ</h2>
+<p style="margin:16px 0 4px;font-weight:700;">Is my file uploaded anywhere?</p>
+<p style="margin:0;">No. The split happens inside the browser you are using right now. The file never leaves your computer.</p>
+<p style="margin:16px 0 4px;font-weight:700;">My report has a couple of title rows above the column names. Will that work?</p>
+<p style="margin:0;">Yes. Set the header row number to the row with the column names. Everything above it is copied into each file along with the header. If there is no header at all, enter 0.</p>
+<p style="margin:16px 0 4px;font-weight:700;">Can I get one workbook instead of a ZIP?</p>
+<p style="margin:0;">Pick <b>One Excel file, one sheet per group</b> under Output. Sheet names are cut to Excel's 31-character limit.</p>
+<p style="margin:16px 0 4px;font-weight:700;">How do I put the files back together?</p>
+<p style="margin:0;">Use the <a href="https://toolnest-en.blogspot.com/2026/11/merge-excel-files.html" style="color:#2563eb;">Excel and CSV merge tool</a>. It matches columns by name even if the order differs.</p>
+<p style="margin:16px 0 4px;font-weight:700;">I only need to save one sheet. Is there a way inside Excel?</p>
+<p style="margin:0;">Yes, see <a href="{{post:guide-en}}" style="color:#2563eb;">how to save one Excel sheet as a separate file</a>.</p>
+<p style="margin:20px 0 0;font-size:14px;color:#6b7280;">Questions or bugs: please use <a href="https://github.com/balohani/toolnest/issues" style="color:#2563eb;">GitHub Issues</a> rather than the comments.</p>
+
+<div style="text-align:center;margin:36px 0 24px;">
+<p style="margin:0 0 10px;font-size:15px;color:#374151;">If this saved you some time, you can buy me a coffee.</p>
+<a href="https://buymeacoffee.com/balohani" target="_blank" rel="noopener" style="display:inline-block;background:#ffdd00;color:#000;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px;">Buy Me a Coffee</a>
+</div>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;">Other languages: <a href="{{post:tool-ko}}" style="color:#2563eb;">한국어</a> · <a href="{{post:tool-ja}}" style="color:#2563eb;">日本語</a></p>
+
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Split Excel Files (ToolNest)","description":"Free web tool that splits an Excel file into separate files by sheet, by column value, or by row count. Files are processed in your browser only.","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","inLanguage":"en","url":"{{post:tool-en}}","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
