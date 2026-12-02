@@ -1,1 +1,52 @@
-{}
+{
+  "2026-12-01-excel-split": {
+    "tool-ko": {
+      "blog_id": "551660516564118654",
+      "post_id": "5831093384424164223",
+      "status": "draft",
+      "slug": "excel-split",
+      "title": "엑셀 파일 나누기: 시트별·부서별·행 개수별로 분리 (무료, 설치 없음)",
+      "edit_url": "https://www.blogger.com/blog/post/edit/551660516564118654/5831093384424164223"
+    },
+    "tool-en": {
+      "blog_id": "2899825018079566518",
+      "post_id": "3177968569320613659",
+      "status": "draft",
+      "slug": "excel-split",
+      "title": "Split an Excel File into Multiple Files by Sheet, Column or Rows (Free)",
+      "edit_url": "https://www.blogger.com/blog/post/edit/2899825018079566518/3177968569320613659"
+    },
+    "tool-ja": {
+      "blog_id": "1739373568154005416",
+      "post_id": "6273857447211334869",
+      "status": "draft",
+      "slug": "excel-split",
+      "title": "Excelファイル分割ツール|シートごと・列の値ごとに別ファイル保存(無料)",
+      "edit_url": "https://www.blogger.com/blog/post/edit/1739373568154005416/6273857447211334869"
+    },
+    "guide-ko": {
+      "blog_id": "551660516564118654",
+      "post_id": "3469058035886056514",
+      "status": "draft",
+      "slug": "excel-save-one-sheet",
+      "title": "엑셀 시트 하나만 따로 저장하는 방법 (수식 링크 주의)",
+      "edit_url": "https://www.blogger.com/blog/post/edit/551660516564118654/3469058035886056514"
+    },
+    "guide-en": {
+      "blog_id": "2899825018079566518",
+      "post_id": "8543308782562244688",
+      "status": "draft",
+      "slug": "excel-save-one-sheet",
+      "title": "How to Save One Excel Sheet as a Separate File",
+      "edit_url": "https://www.blogger.com/blog/post/edit/2899825018079566518/8543308782562244688"
+    },
+    "guide-ja": {
+      "blog_id": "1739373568154005416",
+      "post_id": "9215615446419067483",
+      "status": "draft",
+      "slug": "excel-save-one-sheet",
+      "title": "Excelのシートを1枚だけ別ファイルで保存する方法",
+      "edit_url": "https://www.blogger.com/blog/post/edit/1739373568154005416/9215615446419067483"
+    }
+  }
+}
