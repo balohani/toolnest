@@ -85,6 +85,7 @@
       download: "Download result",
       done: "Done: split into {n} parts ({rows} rows in total).",
       item: "· {name}  ({rows} rows)",
+      item1: "· {name}  (1 row)",
       blank: "(blank)",
       part: "part",
       need_file: "Please choose a file first. (.xlsx .xlsm .csv .tsv)",
@@ -809,7 +810,7 @@
         state.lastUrl = URL.createObjectURL(new Blob([r.data], { type: r.mime }));
         dl.href = state.lastUrl; dl.download = r.fileName; dl.style.display = "block";
         var lines = [t.done.replace("{n}", r.parts.length).replace("{rows}", r.totalRows)];
-        r.parts.forEach(function (p) { lines.push(t.item.replace("{name}", p.name).replace("{rows}", p.rows)); });
+        r.parts.forEach(function (p) { lines.push((p.rows === 1 && t.item1 ? t.item1 : t.item).replace("{name}", p.name).replace("{rows}", p.rows)); });
         log.textContent = lines.join("\n");
       }).catch(function (e) {
         log.textContent = (e && e.user ? "" : t.error) + (e && e.message ? e.message : e);
