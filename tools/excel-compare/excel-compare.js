@@ -457,7 +457,13 @@
 
 
   // ------------------------------------------------------------------ compare core
-  function fmt(s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return o[k] !== undefined ? o[k] : m; }); }
+  function fmt(s, o) {
+    // English plurals in the template: "{n} row(s)" -> "1 row" / "2 rows"
+    s = String(s).replace(/\{(\w+)\} ([A-Za-z ]+?)\(s\)/g, function (m, k, w) {
+      return "{" + k + "} " + w + (String(o[k]) === "1" ? "" : "s");
+    }).replace(/\(s\)/g, "s");
+    return s.replace(/\{(\w+)\}/g, function (m, k) { return o[k] !== undefined ? o[k] : m; });
+  }
 
   // Cell values of a sheet as a grid: g.cells[r-1][c-1] = {v: value to write back, s: text}
   function readGrid(ws) {

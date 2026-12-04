@@ -101,7 +101,7 @@ def main():
             page = browser.new_page(accept_downloads=True, viewport={"width": 390, "height": 900})
             errors = []
             page.on("pageerror", lambda e: errors.append(str(e)))
-            for lang, word in [("ko", "바뀐 셀 2개"), ("en", "2 changed cell(s)"), ("ja", "変更セル 2 個")]:
+            for lang, word in [("ko", "바뀐 셀 2개"), ("en", "2 changed cells (in 2 rows)"), ("ja", "変更セル 2 個")]:
                 s = run_lang(page, lang, d)
                 check(word in s, f"[{lang}] summary text: {s!r}")
                 print(f"[{lang}] {s.splitlines()[0]}")
