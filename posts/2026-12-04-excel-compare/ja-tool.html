@@ -1,0 +1,79 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.8;color:#1f2937;">
+
+<div style="border:1px solid #dbeafe;background:#eff6ff;border-radius:12px;padding:16px 18px;margin:0 0 24px;">
+<p style="margin:0 0 6px;"><b>無料</b> · インストール不要 · アップロードなし(ブラウザ内で処理)</p>
+<p style="margin:0 0 14px;font-size:15px;color:#374151;">Excelファイルを2つ入れると、変更されたセル・追加された行・削除された行を色分けしたExcelファイルを作ります。</p>
+<a href="#toolnest-excel-compare" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;">Excel比較ツールを使う</a>
+</div>
+
+<p>先月の在庫表と今月の在庫表、自分の元データと取引先から戻ってきた修正版。どこが変わったのかを目で1行ずつ見比べると、だいたい1か所は見落とします。Microsoftの「Spreadsheet Compare」は一部の法人向けエディションにしか入っていないので、ブラウザだけで使える比較ツールを作りました。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">できること</h2>
+<ul style="padding-left:20px;margin:0 0 8px;">
+<li style="margin:4px 0;">商品コードや社員番号のようなキー列で行を対応づけて比較します。2つのファイルで行の並び順が違っていても大丈夫です。</li>
+<li style="margin:4px 0;">列も見出しの名前で対応づけます。列の順番が入れ替わっていても比較でき、片方にしかない列は一覧で表示します。</li>
+<li style="margin:4px 0;">キー列がない表は、同じ位置のセル同士(A1とA1)で比較できます。</li>
+<li style="margin:4px 0;">結果のExcelでは、変更セルが黄色、追加行が緑、削除行が赤です。変更セルのメモに変更前の値が入ります。</li>
+<li style="margin:4px 0;">前後の空白の違い(初期設定で無視)、英字の大文字・小文字の違いを無視するオプションがあります。</li>
+</ul>
+
+<div id="toolnest-excel-compare" data-lang="ja" style="margin:24px 0;"></div><script src="https://cdn.jsdelivr.net/gh/balohani/toolnest@82d42eecb474482feb32549e0127028786c0110d/tools/excel-compare/excel-compare.js"></script>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">画面</h2>
+<img src="https://cdn.jsdelivr.net/gh/balohani/toolnest@82d42eecb474482feb32549e0127028786c0110d/tools/excel-compare/docs/screen-ja.png" alt="11月と12月の在庫表を商品コードで比較し、単価と在庫の変更、追加された商品、削除された商品を表示した画面" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px;" loading="lazy" />
+<p style="font-size:14px;color:#6b7280;text-align:center;margin:8px 0 0;">11月と12月の在庫表を商品コードで比較した例です。行の順番がばらばらでも、P-03の単価とP-01の在庫の変更を見つけます。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">使い方</h2>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;"><b>① 比較元(変更前のファイル)</b>に元のファイル、<b>② 比較先(変更後のファイル)</b>に修正後のファイルを入れます。Excel(.xlsx、.xlsm)とCSVの組み合わせでもかまいません。</li>
+<li style="margin:6px 0;">シートが複数あるときは<b>比較するシート</b>を選びます。見出し行の行番号は自動で入ります。違っていたら直してください。</li>
+<li style="margin:6px 0;"><b>比較のしかた</b>を確認します。両方のファイルで空白がなく値が重複しない列(商品コードなど)があれば、その列がキー列として選ばれています。そうした列がなければ、同じ位置のセル同士の比較が選ばれます。</li>
+<li style="margin:6px 0;"><b>比較する</b>を押すと概要と変更内容が表示されます。<b>結果をダウンロード(.xlsx)</b>でファイルを保存します。</li>
+</ol>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">出力されるファイル</h2>
+<p>ファイル名は<code>比較先のファイル名_比較結果.xlsx</code>で、シートが3枚入っています。キー列で比較したときの内容は次のとおりです。</p>
+<ul style="padding-left:20px;margin:0;">
+<li style="margin:4px 0;"><b>比較結果</b>:比較先の行がそのまま並び、先頭に状態の列(変更・追加・削除・同じ)が付きます。削除行は一番下に赤でまとまります。見出しにフィルターが付いているので、「変更」だけを絞り込めます。</li>
+<li style="margin:4px 0;"><b>変更一覧</b>:変更1件ごとに、キーの値、列名、変更前、変更後、両方の行番号を1行で並べます。</li>
+<li style="margin:4px 0;"><b>概要</b>:比較したファイルとシート、比較のしかた、件数です。</li>
+</ul>
+<p>同じ位置のセル同士で比較したときは、比較結果シートのセル番地が元のファイルと同じです。C5が変わっていれば、結果でもC5が黄色になります。</p>
+
+<a href="#toolnest-excel-compare" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:28px 0;">Excel比較ツールを使う</a>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">対応ファイルと制限</h2>
+<ul style="padding-left:20px;margin:0;">
+<li style="margin:4px 0;">対応形式:.xlsx、.xlsm、.csv、.tsv。1回の比較はシート1枚対シート1枚です。</li>
+<li style="margin:4px 0;">古い .xls は、Excelで .xlsx に保存し直してから入れてください。</li>
+<li style="margin:4px 0;">比較するのは値だけです。数式は計算結果の値で比較し、フォントや色などの書式、メモやコメントは比較しません。</li>
+<li style="margin:4px 0;">CSVの文字コードはShift_JIS、UTF-8などを自動で判別します。CSVの「1,000」とExcelの1000は同じ値として扱います。</li>
+<li style="margin:4px 0;">画面に表示する変更は100件までです。残りも含めた全件が結果ファイルの変更一覧シートに入ります。</li>
+<li style="margin:4px 0;">変更前の値のメモは5,000セルまでです。それを超えたセルは黄色の色付けだけになり、変更前の値は変更一覧シートで確認できます。</li>
+<li style="margin:4px 0;">3万行のファイル2つで問題なく比較できることを確認しています。それより大きいファイルは、パソコンのメモリによっては時間がかかります。</li>
+</ul>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">よくある質問</h2>
+<p style="margin:16px 0 4px;font-weight:700;">ファイルはサーバーに送られますか?</p>
+<p style="margin:0;">送られません。比較は今開いているブラウザの中だけで行い、ファイルの中身はどこにも送信しません。給与データや顧客リストのようなファイルでも使えるように、この形にしています。</p>
+<p style="margin:16px 0 4px;font-weight:700;">1つのブックの中の2つのシートを比較できますか?</p>
+<p style="margin:0;">できます。同じファイルを①と②の両方に入れて、それぞれ別のシートを選んでください。</p>
+<p style="margin:16px 0 4px;font-weight:700;">キー列に同じ値が2回出てくるとどうなりますか?</p>
+<p style="margin:0;">同じ値の行どうしを上から順に対応づけて比較し、そうした行が何行あったかを概要に表示します。正確に比較したいときは、行ごとに値が異なる列をキーにしてください。2つの列を組み合わせたキーが必要なら、Excelで<code>=A2&amp;"-"&amp;B2</code>のように列をつなげた列を作って使えます。</p>
+<p style="margin:16px 0 4px;font-weight:700;">キー列の一覧に使いたい列が出てきません。</p>
+<p style="margin:0;">一覧に出るのは、両方のファイルに同じ名前で存在する見出しだけです。見出し行の行番号と、「社員番号」と「社員No」のように名前が食い違っていないかを確認してください。</p>
+<p style="margin:16px 0 4px;font-weight:700;">1列どうしを比べたいだけです。</p>
+<p style="margin:0;">2つのリストで片方にしかない名前を探す程度なら、関数で十分です。やり方は<a href="{{post:guide-ja}}" style="color:#2563eb;">Excelで2つの列を比較して一致しないデータを探す方法</a>にまとめました。</p>
+<p style="margin:20px 0 0;font-size:14px;color:#6b7280;">複数のファイルを1つにまとめるなら<a href="https://toolnest-jp.blogspot.com/2026/11/excel-merge-files.html" style="color:#2563eb;">Excelファイル結合ツール</a>、1つのファイルを分けるなら<a href="https://toolnest-jp.blogspot.com/2026/12/excel-split.html" style="color:#2563eb;">Excelファイル分割ツール</a>が使えます。質問や不具合の報告は、コメントではなく<a href="https://github.com/balohani/toolnest/issues" style="color:#2563eb;">GitHub Issues</a>にお願いします。</p>
+
+<div style="text-align:center;margin:36px 0 24px;">
+<p style="margin:0 0 10px;font-size:15px;color:#374151;">役に立ったら、コーヒー1杯分の応援をいただけるとうれしいです。</p>
+<a href="https://buymeacoffee.com/balohani" target="_blank" rel="noopener" style="display:inline-block;background:#ffdd00;color:#000;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px;">Buy Me a Coffee</a>
+</div>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;">Other languages: <a href="{{post:tool-ko}}" style="color:#2563eb;">한국어</a> · <a href="{{post:tool-en}}" style="color:#2563eb;">English</a></p>
+
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Excelファイル比較ツール (ToolNest)","description":"ExcelやCSVのファイル2つを比較し、変更セル・追加行・削除行を色分けしたExcelファイルを作る無料のWebツール。ファイルはブラウザ内だけで処理します。","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","inLanguage":"ja","url":"{{post:tool-ja}}","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+</script>

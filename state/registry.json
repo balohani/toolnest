@@ -59,6 +59,23 @@
           }
         ]
       }
+    },
+    {
+      "slug": "excel-compare",
+      "name_ko": "엑셀 두 파일 비교",
+      "path": "tools/excel-compare",
+      "embed": "<div id=\"toolnest-excel-compare\" data-lang=\"ko\"></div><script src=\"https://cdn.jsdelivr.net/gh/balohani/toolnest@82d42eecb474482feb32549e0127028786c0110d/tools/excel-compare/excel-compare.js\"></script>",
+      "status": "drafted",
+      "added": "2026-12-04",
+      "run_id": "2026-12-04-excel-compare",
+      "posts": {
+        "tool": {},
+        "guides": [
+          {
+            "topic": "엑셀 두 열 비교해서 없는 값 찾기"
+          }
+        ]
+      }
     }
   ],
   "rejected_ideas": []

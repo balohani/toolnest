@@ -1,0 +1,40 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.8;color:#1f2937;">
+
+<p>Excelで2つの列を比較して、片方にしかないデータを探すなら、COUNTIF関数ひとつで済みます。見て確認するだけなら条件付き書式のほうが早いです。以下では、A列に申込者、C列に入金者の名前が2行目から入っている例で説明します。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">1. 条件付き書式で色を付けて確認する</h2>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">A列の範囲を選び、Ctrlキーを押しながらC列の範囲も選びます。</li>
+<li style="margin:6px 0;"><b>ホーム</b>タブの<b>条件付き書式</b> &gt; <b>セルの強調表示ルール</b> &gt; <b>重複する値</b>を選びます。</li>
+<li style="margin:6px 0;">左側の<b>重複</b>を<b>一意</b>に変えて<b>OK</b>を押します。</li>
+</ol>
+<p>これで、2つのリストを通して1回しか出てこない値、つまり片方にしかない値に色が付きます。ただし、同じリストの中に同じ名前が2回あると、相手のリストになくても色は付きません。リスト内に重複がありそうなら、次のCOUNTIFを使うほうが確実です。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">2. COUNTIFで「なし」と表示する</h2>
+<p>B2セルに次の式を入れて、下までコピーします。</p>
+<p style="background:#f1f5f9;border-radius:8px;padding:10px 12px;font-family:Consolas,monospace;font-size:14px;word-break:break-all;">=IF(COUNTIF($C$2:$C$500,A2)=0,"なし","")</p>
+<p>COUNTIFは、C列にA2と同じ値がいくつあるかを数えます。0件なら申し込んだのに入金していない人なので「なし」と表示されます。範囲に$を付けて固定しておかないと、下にコピーしたときに比較範囲がずれます。</p>
+<p>逆に、入金はあるのに申込リストにない人を探すなら、D2に<code>=IF(COUNTIF($A$2:$A$500,C2)=0,"なし","")</code>を入れます。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">3. 一致しないデータだけを抽出する(Microsoft 365、Excel 2021以降)</h2>
+<p>FILTER関数が使えるバージョンなら、空いているセルに式をひとつ入れるだけで、片方にしかない値を一覧で取り出せます。</p>
+<p style="background:#f1f5f9;border-radius:8px;padding:10px 12px;font-family:Consolas,monospace;font-size:14px;word-break:break-all;">=FILTER(A2:A500,(COUNTIF(C2:C500,A2:A500)=0)*(A2:A500&lt;&gt;""),"なし")</p>
+<p>後ろの<code>(A2:A500&lt;&gt;"")</code>は、空白セルを結果から外すための条件です。抜けている人がいなければ「なし」と表示されます。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">4. 同じはずなのに一致しないとき</h2>
+<ul style="padding-left:20px;margin:0;">
+<li style="margin:4px 0;">いちばん多いのは、名前の後ろに空白が付いているケースです。別のシステムからコピーしたリストなら、TRIM関数で空白を消した列を作り、その列どうしを比べます。</li>
+<li style="margin:4px 0;">社員番号やコードが、片方は数値、片方は文字列で保存されていることがあります。セルの左上に緑の三角が出ていれば、文字列として保存された数値です。COUNTIFは同じ値として数えますが、VLOOKUPやXLOOKUPでは別の値として扱うので、それらを使うときは形式をそろえてから比較します。</li>
+<li style="margin:4px 0;">COUNTIFは英字の大文字と小文字を区別しません。「abc」と「ABC」は一致として数えます。</li>
+</ul>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">表全体を比較したいとき</h2>
+<p>ここまでの方法は、1列どうしの比較に向いています。商品コード・商品名・単価・在庫が並んだ新旧2つの表を比べて、どの行のどのセルが変わったかまで知りたい場合は、列ごとに式を作ることになり、すぐに手間が増えます。</p>
+<p>そういうときは、ToolNestの<a href="{{post:tool-ja}}" style="color:#2563eb;">Excelファイル比較ツール</a>に2つのファイルを入れてください。商品コードのようなキー列で行を対応づけて、変更セル・追加行・削除行を見つけ、変更セルを黄色にして変更前の値をメモで付けたExcelファイルを作ります。行の順番が違っていても比較でき、ファイルはブラウザの外に出ません。</p>
+<a href="{{post:tool-ja}}" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:24px 0;">Excelファイル比較ツールを開く</a>
+
+<p style="font-size:14px;color:#6b7280;">メニュー名はMicrosoft 365の日本語版に合わせています。バージョンによって少し異なる場合があります。質問は<a href="https://github.com/balohani/toolnest/issues" style="color:#2563eb;">GitHub Issues</a>へどうぞ。</p>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;">Other languages: <a href="{{post:guide-ko}}" style="color:#2563eb;">한국어</a> · <a href="{{post:guide-en}}" style="color:#2563eb;">English</a></p>
+
+</div>

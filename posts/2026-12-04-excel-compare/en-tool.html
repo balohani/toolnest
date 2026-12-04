@@ -1,0 +1,79 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.75;color:#1f2937;">
+
+<div style="border:1px solid #dbeafe;background:#eff6ff;border-radius:12px;padding:16px 18px;margin:0 0 24px;">
+<p style="margin:0 0 6px;"><b>Free</b> · No install · No upload (runs in your browser)</p>
+<p style="margin:0 0 14px;font-size:15px;color:#374151;">Drop in two Excel files and get back a workbook that marks every changed cell, added row and removed row.</p>
+<a href="#toolnest-excel-compare" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;">Compare Excel files now</a>
+</div>
+
+<p>Last week's order list and this week's. Your original and the copy a client sent back with "a few edits". Checking them line by line is slow, and you always miss one. Microsoft does ship a tool called Spreadsheet Compare, but only with certain business editions of Office. This one runs in any browser.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">What it does</h2>
+<ul style="padding-left:20px;margin:0 0 8px;">
+<li style="margin:4px 0;">Matches rows by a key column such as Order ID or Employee ID, so the two files can be sorted differently.</li>
+<li style="margin:4px 0;">Matches columns by header name. Reordered columns are fine, and columns that exist in only one file are listed.</li>
+<li style="margin:4px 0;">For tables without an ID column, it can compare cells at the same position instead (A1 with A1).</li>
+<li style="margin:4px 0;">In the result file, changed cells are yellow, added rows green and removed rows red. Each changed cell has a note with the old value.</li>
+<li style="margin:4px 0;">Options to ignore leading/trailing spaces (on by default) and upper/lower case.</li>
+</ul>
+
+<div id="toolnest-excel-compare" data-lang="en" style="margin:24px 0;"></div><script src="https://cdn.jsdelivr.net/gh/balohani/toolnest@82d42eecb474482feb32549e0127028786c0110d/tools/excel-compare/excel-compare.js"></script>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">Screenshot</h2>
+<img src="https://cdn.jsdelivr.net/gh/balohani/toolnest@82d42eecb474482feb32549e0127028786c0110d/tools/excel-compare/docs/screen-en.png" alt="Two order lists compared by Order ID, showing a changed quantity, a changed status, one added order and one removed order" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px;" loading="lazy" />
+<p style="font-size:14px;color:#6b7280;text-align:center;margin:8px 0 0;">Monday's and Friday's order lists matched by Order ID. The rows are in a different order, and it still finds the new quantity on A-1003 and the new status on A-1001.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">How to use it</h2>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">Put the original in <b>① Old file</b> and the edited version in <b>② New file</b>. You can mix Excel (.xlsx, .xlsm) and CSV.</li>
+<li style="margin:6px 0;">If a file has several sheets, pick one under <b>Sheet to compare</b>. The header row is detected for you; fix it if it's wrong.</li>
+<li style="margin:6px 0;">Check <b>How to compare</b>. If a column is filled and unique in both files (like an ID), it's already selected as the key column. If there isn't one, position mode is selected.</li>
+<li style="margin:6px 0;">Click <b>Compare</b>. A summary and the list of changes appear, then <b>Download result (.xlsx)</b>.</li>
+</ol>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">What you get</h2>
+<p>The result is saved as <code>newfilename_Comparison.xlsx</code> with three sheets. In key column mode they look like this:</p>
+<ul style="padding-left:20px;margin:0;">
+<li style="margin:4px 0;"><b>Comparison</b>: the rows of the new file with a Status column in front (Changed, Added, Removed, Same). Removed rows are collected at the bottom in red. The header has a filter, so you can show only Changed rows.</li>
+<li style="margin:4px 0;"><b>Changes</b>: one line per change with the key, column name, old value, new value and the row numbers in both files.</li>
+<li style="margin:4px 0;"><b>Summary</b>: the files and sheets compared, the method, and the counts.</li>
+</ul>
+<p>In position mode, cell addresses in the Comparison sheet match the originals. If C5 changed, C5 is yellow in the result too.</p>
+
+<a href="#toolnest-excel-compare" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:28px 0;">Compare Excel files now</a>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">Supported files and limits</h2>
+<ul style="padding-left:20px;margin:0;">
+<li style="margin:4px 0;">Files: .xlsx, .xlsm, .csv, .tsv. One sheet is compared against one sheet at a time.</li>
+<li style="margin:4px 0;">Old .xls files need to be re-saved as .xlsx in Excel first.</li>
+<li style="margin:4px 0;">Only values are compared. Formulas are compared by their calculated results. Formatting (fonts, colors) and comments are not compared.</li>
+<li style="margin:4px 0;">CSV encoding is detected automatically (UTF-8, plus Korean and Japanese legacy encodings). "1,000" in a CSV and 1000 in Excel count as the same value.</li>
+<li style="margin:4px 0;">The page shows the first 100 changes. The Changes sheet in the result has all of them.</li>
+<li style="margin:4px 0;">Old-value notes are added to up to 5,000 cells. Past that, cells are only colored, and the old values are in the Changes sheet.</li>
+<li style="margin:4px 0;">Tested with two 30,000-row files without problems. Larger files may be slow depending on your computer's memory.</li>
+</ul>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">FAQ</h2>
+<p style="margin:16px 0 4px;font-weight:700;">Are my files uploaded anywhere?</p>
+<p style="margin:0;">No. The comparison runs inside the browser you're using right now, and nothing is sent to a server. That matters when the files are payroll lists or customer data.</p>
+<p style="margin:16px 0 4px;font-weight:700;">Can I compare two sheets in the same workbook?</p>
+<p style="margin:0;">Yes. Add the same file on both sides and pick a different sheet on each.</p>
+<p style="margin:16px 0 4px;font-weight:700;">What if the key column has duplicate values?</p>
+<p style="margin:0;">Rows with the same key are paired top to bottom, and the summary tells you how many there were. For an exact result, pick a column where every row has its own value. If you need two columns as the key, add a column in Excel that joins them (for example <code>=A2&amp;"-"&amp;B2</code>) and use that.</p>
+<p style="margin:16px 0 4px;font-weight:700;">The column I want isn't in the key column list.</p>
+<p style="margin:0;">Only headers that appear in both files are listed. Check the header row number, and check that the names match ("Order ID" vs "Order No" won't match).</p>
+<p style="margin:16px 0 4px;font-weight:700;">I only need to compare two columns.</p>
+<p style="margin:0;">For finding names that are on one list but not the other, a formula is enough. See <a href="{{post:guide-en}}" style="color:#2563eb;">how to compare two columns in Excel and find missing values</a>.</p>
+<p style="margin:20px 0 0;font-size:14px;color:#6b7280;">Need to combine many files into one? Use <a href="https://toolnest-en.blogspot.com/2026/11/merge-excel-files.html" style="color:#2563eb;">Merge Excel files</a>. Need to break one file into several? Use <a href="https://toolnest-en.blogspot.com/2026/12/excel-split.html" style="color:#2563eb;">Split Excel file</a>. For questions or bugs, please open a <a href="https://github.com/balohani/toolnest/issues" style="color:#2563eb;">GitHub Issue</a> rather than leaving a comment.</p>
+
+<div style="text-align:center;margin:36px 0 24px;">
+<p style="margin:0 0 10px;font-size:15px;color:#374151;">If this saved you some time, you can buy me a coffee.</p>
+<a href="https://buymeacoffee.com/balohani" target="_blank" rel="noopener" style="display:inline-block;background:#ffdd00;color:#000;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px;">Buy Me a Coffee</a>
+</div>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;">Other languages: <a href="{{post:tool-ko}}" style="color:#2563eb;">한국어</a> · <a href="{{post:tool-ja}}" style="color:#2563eb;">日本語</a></p>
+
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Compare Two Excel Files (ToolNest)","description":"Free web tool that compares two Excel or CSV files and creates a workbook marking changed cells, added rows and removed rows. Files are processed in your browser only.","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","inLanguage":"en","url":"{{post:tool-en}}","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>

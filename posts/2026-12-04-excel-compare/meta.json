@@ -1,0 +1,71 @@
+{
+ "run_id": "2026-12-04-excel-compare",
+ "items": [
+  {
+   "key": "tool",
+   "lang": "ko",
+   "file": "ko-tool.html",
+   "slug": "excel-compare",
+   "title": "엑셀 두 파일 비교: 바뀐 셀·추가·삭제된 행 찾기 (무료, 설치 없음)",
+   "labels": [
+    "엑셀",
+    "무료 도구"
+   ]
+  },
+  {
+   "key": "tool",
+   "lang": "en",
+   "file": "en-tool.html",
+   "slug": "excel-compare",
+   "title": "Compare Two Excel Files and Highlight Differences (Free, No Upload)",
+   "labels": [
+    "Excel",
+    "Free tools"
+   ]
+  },
+  {
+   "key": "tool",
+   "lang": "ja",
+   "file": "ja-tool.html",
+   "slug": "excel-compare",
+   "title": "Excelファイル比較ツール|2つのファイルの違い・変更箇所を抽出(無料)",
+   "labels": [
+    "Excel",
+    "無料ツール"
+   ]
+  },
+  {
+   "key": "guide",
+   "lang": "ko",
+   "file": "ko-guide.html",
+   "slug": "excel-compare-two-columns",
+   "title": "엑셀 두 열 비교해서 없는 값 찾기 (COUNTIF, 조건부 서식)",
+   "labels": [
+    "엑셀",
+    "엑셀 팁"
+   ]
+  },
+  {
+   "key": "guide",
+   "lang": "en",
+   "file": "en-guide.html",
+   "slug": "excel-compare-two-columns",
+   "title": "How to Compare Two Columns in Excel and Find Missing Values",
+   "labels": [
+    "Excel",
+    "Excel tips"
+   ]
+  },
+  {
+   "key": "guide",
+   "lang": "ja",
+   "file": "ja-guide.html",
+   "slug": "excel-compare-two-columns",
+   "title": "Excelで2つの列を比較して一致しないデータを探す方法(COUNTIF)",
+   "labels": [
+    "Excel",
+    "Excelの使い方"
+   ]
+  }
+ ]
+}

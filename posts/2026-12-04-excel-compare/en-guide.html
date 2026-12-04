@@ -1,0 +1,40 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.75;color:#1f2937;">
+
+<p>To find values that are in one Excel column but missing from another, one COUNTIF formula does the job. If you only need to see them, conditional formatting is even faster. The examples below assume a list of registered names in column A and a list of people who paid in column C, both starting in row 2.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">1. Highlight them with conditional formatting</h2>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">Select the range in column A, then hold Ctrl and select the range in column C.</li>
+<li style="margin:6px 0;">On the <b>Home</b> tab, click <b>Conditional Formatting</b> &gt; <b>Highlight Cells Rules</b> &gt; <b>Duplicate Values</b>.</li>
+<li style="margin:6px 0;">Change the first box from <b>Duplicate</b> to <b>Unique</b> and click <b>OK</b>.</li>
+</ol>
+<p>Values that appear only once across both lists, meaning they're on one side only, are now colored. One catch: if a name appears twice in the same list, it won't be colored even when the other list doesn't have it. If your lists can contain duplicates, use COUNTIF below.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">2. Flag missing values with COUNTIF</h2>
+<p>Enter this in B2 and fill it down:</p>
+<p style="background:#f1f5f9;border-radius:8px;padding:10px 12px;font-family:Consolas,monospace;font-size:14px;word-break:break-all;">=IF(COUNTIF($C$2:$C$500,A2)=0,"Missing","")</p>
+<p>COUNTIF counts how many times A2 appears in column C. Zero means this person registered but didn't pay, so the cell shows "Missing". The dollar signs lock the range so it doesn't shift as you fill down.</p>
+<p>To go the other way (paid, but not on the registration list), put <code>=IF(COUNTIF($A$2:$A$500,C2)=0,"Missing","")</code> in D2.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">3. Pull the missing values into their own list (Microsoft 365, Excel 2021 or later)</h2>
+<p>If your Excel has the FILTER function, one formula in an empty cell lists everything in column A that isn't in column C:</p>
+<p style="background:#f1f5f9;border-radius:8px;padding:10px 12px;font-family:Consolas,monospace;font-size:14px;word-break:break-all;">=FILTER(A2:A500,(COUNTIF(C2:C500,A2:A500)=0)*(A2:A500&lt;&gt;""),"None")</p>
+<p>The <code>(A2:A500&lt;&gt;"")</code> part keeps blank cells out of the result. If nothing is missing, you get "None".</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">4. When identical values show up as missing</h2>
+<ul style="padding-left:20px;margin:0;">
+<li style="margin:4px 0;">Trailing spaces are the usual cause, especially in lists pasted from another system. Make a helper column with TRIM and compare those columns instead. Data copied from a web page can also contain non-breaking spaces, which TRIM leaves alone; <code>=TRIM(SUBSTITUTE(A2,CHAR(160)," "))</code> removes both.</li>
+<li style="margin:4px 0;">An ID may be stored as a number in one list and as text in the other. A small green triangle in the corner of a cell means a number stored as text. COUNTIF counts them as a match, but VLOOKUP and XLOOKUP treat them as different values, so convert them to the same type before using those.</li>
+<li style="margin:4px 0;">COUNTIF ignores case. "abc" and "ABC" count as a match.</li>
+</ul>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">Comparing whole tables, not just one column</h2>
+<p>These formulas work well for one column against another. When you have two versions of a table with an ID, a customer, a quantity and a status, and you need to know which cell changed in which row, you end up writing a formula per column.</p>
+<p>For that, drop both files into the ToolNest <a href="{{post:tool-en}}" style="color:#2563eb;">Excel compare tool</a>. It matches rows by an ID column, finds changed cells, added rows and removed rows, and gives you a workbook with the changes in yellow and the old values in notes. Row order doesn't matter, and the files never leave your browser.</p>
+<a href="{{post:tool-en}}" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:24px 0;">Open the Excel compare tool</a>
+
+<p style="font-size:14px;color:#6b7280;">Menu names are from Microsoft 365 in English and may differ slightly in other versions. For questions, please use <a href="https://github.com/balohani/toolnest/issues" style="color:#2563eb;">GitHub Issues</a>.</p>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;">Other languages: <a href="{{post:guide-ko}}" style="color:#2563eb;">한국어</a> · <a href="{{post:guide-ja}}" style="color:#2563eb;">日本語</a></p>
+
+</div>
