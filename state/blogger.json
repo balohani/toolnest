@@ -54,5 +54,47 @@
       "edit_url": "https://www.blogger.com/blog/post/edit/1739373568154005416/9215615446419067483",
       "url": "https://toolnest-jp.blogspot.com/2026/12/excel-save-one-sheet.html"
     }
+  },
+  "2026-12-04-excel-compare": {
+    "tool-ko": {
+      "blog_id": "551660516564118654",
+      "post_id": "7339065604952060463",
+      "status": "draft",
+      "slug": "excel-compare",
+      "title": "엑셀 두 파일 비교: 바뀐 셀·추가·삭제된 행 찾기 (무료, 설치 없음)",
+      "edit_url": "https://www.blogger.com/blog/post/edit/551660516564118654/7339065604952060463"
+    },
+    "tool-en": {
+      "blog_id": "2899825018079566518",
+      "post_id": "7809913696944451552",
+      "status": "draft",
+      "slug": "excel-compare",
+      "title": "Compare Two Excel Files and Highlight Differences (Free, No Upload)",
+      "edit_url": "https://www.blogger.com/blog/post/edit/2899825018079566518/7809913696944451552"
+    },
+    "tool-ja": {
+      "blog_id": "1739373568154005416",
+      "post_id": "6449457888256472489",
+      "status": "draft",
+      "slug": "excel-compare",
+      "title": "Excelファイル比較ツール|2つのファイルの違い・変更箇所を抽出(無料)",
+      "edit_url": "https://www.blogger.com/blog/post/edit/1739373568154005416/6449457888256472489"
+    },
+    "guide-ko": {
+      "blog_id": "551660516564118654",
+      "post_id": "6766938923876210839",
+      "status": "draft",
+      "slug": "excel-compare-two-columns",
+      "title": "엑셀 두 열 비교해서 없는 값 찾기 (COUNTIF, 조건부 서식)",
+      "edit_url": "https://www.blogger.com/blog/post/edit/551660516564118654/6766938923876210839"
+    },
+    "guide-en": {
+      "blog_id": "2899825018079566518",
+      "post_id": "4157092521471202941",
+      "status": "draft",
+      "slug": "excel-compare-two-columns",
+      "title": "How to Compare Two Columns in Excel and Find Missing Values",
+      "edit_url": "https://www.blogger.com/blog/post/edit/2899825018079566518/4157092521471202941"
+    }
   }
 }
