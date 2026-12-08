@@ -48,6 +48,7 @@ function run(grid, extra = {}) {
   eq(prop(c[1], "FN"), ["FN:김 영희"], "KR FN kept as typed");
   eq(prop(c[1], "TEL"), ["TEL;TYPE=CELL:010-2222-3333", "TEL;TYPE=CELL:02-123-4567"], "KR two numbers in one cell");
   eq(prop(c[2], "EMAIL"), ["EMAIL;TYPE=INTERNET:lee@a.com", "EMAIL;TYPE=INTERNET:lee@b.com"], "KR two emails");
+  eq(V.convert([["이메일"], ["a@x.com/b@y.com"]], { headerRow: 1, mapping: ["email"] }).contacts[0].emails, ["a@x.com", "b@y.com"], "emails split on slash");
   ok(res.vcf.endsWith("END:VCARD\r\n") && !res.vcf.includes("\n\n"), "CRLF line endings");
 }
 
@@ -175,12 +176,21 @@ eq(["1990-1-2", "1990.01.02", "19900102", "1990년 1월 2일", "1990/13/01", "ab
   const ws = wb.addWorksheet("주소록");
   ws.addRow(["이름", "휴대폰", "생일"]);
   ws.addRow(["홍길동", 1012345678, new Date(Date.UTC(1988, 4, 17))]);
+  ws.addRow(["山田 太郎", 9012345677, null]);
+  ws.addRow(["김영희", 1000000037, 3.14]);
   const buf = await wb.xlsx.writeBuffer();
   const o = await V.openFile("list.xlsx", buf);
   const res = run(o.sheets[0].grid).res;
   const c = cards(res.vcf)[0];
   eq(prop(c, "TEL"), ["TEL;TYPE=CELL:01012345678"], "xlsx numeric phone restored");
   eq(prop(c, "BDAY"), ["BDAY:1988-05-17"], "xlsx date birthday");
+  const all = cards(res.vcf);
+  eq(prop(all[1], "TEL"), ["TEL;TYPE=CELL:09012345677"], "xlsx 10-digit number read exactly");
+  eq(prop(all[2], "TEL"), ["TEL;TYPE=CELL:01000000037"], "xlsx number that float rounding used to break");
+  // every 10-digit integer must come back as itself
+  let bad = 0;
+  for (let i = 0; i < 20000; i++) { const n = 1000000000 + i * 449977; const g = V.gridFromSheet({ rowCount: 1, columnCount: 1, findRow: () => ({ getCell: () => ({ value: n }) }) }); if (g[0][0] !== String(n)) bad++; }
+  eq(bad, 0, "20,000 ten-digit integers read exactly");
 }
 
 // 12. Large input: 20,000 rows

@@ -196,7 +196,7 @@
     if (v === null || v === undefined) return "";
     if (v instanceof Date) return fmtDate(v);
     if (typeof v === "boolean") return v ? "TRUE" : "FALSE";
-    if (typeof v === "number") return String(Math.round(v * 1e10) / 1e10);
+    if (typeof v === "number") return Number.isInteger(v) ? String(v) : String(parseFloat(v.toPrecision(15)));
     if (typeof v === "object") {
       if (v.formula !== undefined || v.sharedFormula !== undefined || "result" in v) return textOf(v.result);
       if (v.richText) return v.richText.map(function (t) { return t.text; }).join("");
@@ -498,7 +498,7 @@
         var key = map[c], v = clean(row[c]);
         if (!v || key === "ignore") continue;
         if (TEL_TYPE[key]) splitMulti(v, /\s*[,;/\n]\s*|\s{2,}/).forEach(function (p) { tels.push({ t: TEL_TYPE[key], v: fixPhone(p, opt.restoreZero, stat) }); });
-        else if (key === "email" || key === "email_work") splitMulti(v, /[\s,;]+/).forEach(function (p) { emails.push({ work: key === "email_work", v: p }); });
+        else if (key === "email" || key === "email_work") splitMulti(v, /[\s,;/]+/).forEach(function (p) { emails.push({ work: key === "email_work", v: p }); });
         else if (f[key]) f[key] += (key === "address" || key === "note" ? " " : "") + v;
         else f[key] = v;
       }

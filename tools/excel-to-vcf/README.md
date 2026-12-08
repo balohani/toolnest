@@ -6,7 +6,7 @@ Turn a contact list in Excel (.xlsx/.xlsm), CSV/TSV or a pasted table into one v
   mobile/home/work phone, fax, email, company, department, job title, address, postal code, website, birthday, notes)
   and can be changed per column. With no header row, columns are guessed from their values.
 - Restores leading zeros Excel removed from phone numbers (`1012345678` -> `01012345678`); on by default in KO/JA.
-- Two numbers or emails in one cell (separated by `/`, `,` or `;`) become two entries.
+- Two numbers or emails in one cell (separated by `/`, `,` or `;`; emails also by spaces) become two entries.
 - Japanese furigana columns become `X-PHONETIC-LAST-NAME` / `X-PHONETIC-FIRST-NAME`.
 - Optional text before every name (e.g. `[Team]`).
 - Output: one vCard 3.0 file, UTF-8, CRLF. Rows with no name, company, phone or email are skipped.
