@@ -98,6 +98,20 @@ function run(grid, extra = {}) {
   eq(prop(cards(r2.vcf)[0], "TEL"), ["TEL;TYPE=CELL:+1 212 555 0199"], "number with + is never changed");
 }
 
+// 4b. Full Google Contacts CSV header row
+{
+  const h = "First Name,Middle Name,Last Name,Phonetic First Name,Phonetic Middle Name,Phonetic Last Name,Name Prefix,Name Suffix,Nickname,File As,Organization Name,Organization Title,Organization Department,Birthday,Notes,Photo,Labels,E-mail 1 - Label,E-mail 1 - Value,Phone 1 - Label,Phone 1 - Value,Address 1 - Label,Address 1 - Formatted,Address 1 - Street,Address 1 - City,Address 1 - PO Box,Address 1 - Region,Address 1 - Postal Code,Address 1 - Country,Address 1 - Extended Address,Website 1 - Label,Website 1 - Value";
+  const row = 'Taro,,Yamada,タロウ,,ヤマダ,,,,,,,,1990-01-02,,,,* Home,t@example.jp,Mobile,+81 90-1234-5678,Home,"1-1 Chiyoda, Tokyo",1-1 Chiyoda,Tokyo,,,100-0001,Japan,,,';
+  const grid = V.gridFromText(h + "\n" + row, "contacts.csv");
+  const { mapping, res } = run(grid);
+  eq(mapping.filter((f) => f === "address").length, 1, "Google CSV: only the Formatted address column is used");
+  ok(!mapping.includes("kana"), "Google CSV: phonetic middle name ignored");
+  const c = cards(res.vcf)[0];
+  eq(prop(c, "ADR"), ["ADR;TYPE=HOME:;;1-1 Chiyoda\\, Tokyo;;;100-0001;"], "Google CSV address");
+  eq(prop(c, "TEL"), ["TEL;TYPE=CELL:+81 90-1234-5678"], "Google CSV phone as mobile");
+  eq(prop(c, "X-PHONETIC-LAST-NAME"), ["X-PHONETIC-LAST-NAME:ヤマダ"], "Google CSV phonetic");
+}
+
 // 5. No header row: guessed from values
 {
   const grid = [["홍길동", "010-1111-2222", "a@b.com"], ["김철수", "010-3333-4444", "c@d.com"]];

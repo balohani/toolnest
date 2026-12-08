@@ -339,7 +339,7 @@
     if (RE.skip.test(k)) return "ignore";
     if (k === "セイ" || k === "せい") return "kana_last";
     if (k === "メイ" || k === "めい") return "kana_first";
-    if (RE.kana.test(k)) return RE.kLast.test(k) ? "kana_last" : (RE.kFirst.test(k) ? "kana_first" : "kana");
+    if (RE.kana.test(k)) return /middle/.test(k) ? "ignore" : RE.kLast.test(k) ? "kana_last" : (RE.kFirst.test(k) ? "kana_first" : "kana");
     if (RE.fax.test(k)) return "fax";
     if (RE.email.test(k)) return RE.work.test(k) ? "email_work" : "email";
     if (RE.zip.test(k)) return "zip";
@@ -409,6 +409,12 @@
     if (out.indexOf("last") >= 0 && out.indexOf("first") < 0) {
       var i = out.indexOf("name");
       if (i >= 0) out[i] = "first";
+    }
+    // Google Contacts CSV: "Address 1 - Formatted" already holds street, city, region and country
+    if (headerRow > 0) {
+      var hdr = grid[headerRow - 1] || [], fmtCol = -1;
+      for (var a = 0; a < out.length; a++) if (out[a] === "address" && /formatted/i.test(hdr[a] || "")) { fmtCol = a; break; }
+      if (fmtCol >= 0) for (var b = 0; b < out.length; b++) if (b !== fmtCol && out[b] === "address") out[b] = "ignore";
     }
     // fields that can only appear once: keep the first
     out = out.map(function (f) {
