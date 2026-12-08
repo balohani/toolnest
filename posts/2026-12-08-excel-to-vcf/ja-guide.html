@@ -1,0 +1,59 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.8;color:#1f2937;">
+
+<p>VCF(vCard)は連絡先をやり取りするための標準的なファイルです。1つのファイルに1件だけ入っていることもあれば、数百件入っていることもあります。iPhoneもAndroidも追加のアプリなしでVCFを読み込めて、複数件入ったファイルもまとめて登録できます。以下、機種ごとの手順です。</p>
+
+<div style="border:1px solid #e5e7eb;background:#f8fafc;border-radius:12px;padding:14px 16px;margin:20px 0;">
+<p style="margin:0;font-size:15px;">手元にあるのがVCFではなくExcelやCSVの名簿なら、先に<a href="{{post:tool-ja}}" style="color:#2563eb;font-weight:700;">Excel連絡先VCF変換ツール</a>でVCFを作ってから、下の手順に進んでください。変換はブラウザ内だけで行われ、名簿はアップロードされません。</p>
+</div>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">iPhone：ファイルを開いてまとめて追加する</h2>
+<p>いちばん早い方法です。VCFファイルをiPhoneに移して開くだけです。</p>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">VCFファイルを自分宛てにメールで送るか、iPhoneのSafariで直接ダウンロードします。Safariで保存したファイルは<b>ファイル</b>アプリの「ダウンロード」フォルダに入ります。</li>
+<li style="margin:6px 0;">メールの添付ファイルか、ファイルアプリのVCFをタップします。</li>
+<li style="margin:6px 0;">ファイルに入っている連絡先の一覧が表示されるので、上にある<b>すべての連絡先(○件)を追加</b>をタップします。iOSのバージョンによって表記が少し違うことがあります。</li>
+<li style="margin:6px 0;">新しい連絡先として作成するか聞かれたら、作成する方を選びます。</li>
+</ol>
+<p>1件だけのファイルは連絡先カードがそのまま開くので、下の<b>新規連絡先を作成</b>で保存します。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">iPhone：パソコンからiCloudに読み込む</h2>
+<p>ファイルがパソコンにあって件数が多いときに便利です。AppleのiCloudユーザガイドに載っている手順です。</p>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">パソコンのブラウザで icloud.com/contacts を開き、Appleアカウントでサインインします。</li>
+<li style="margin:6px 0;">右側の追加ボタン(+)を押し、<b>vCardを読み込む</b>(英語表示では Import vCard)を選びます。</li>
+<li style="margin:6px 0;">VCFファイルを選びます。複数人分が入っていれば、1人ずつ別の連絡先として登録されます。</li>
+</ol>
+<p>iPhoneの設定でiCloudの「連絡先」がオンになっていれば、少し待つとiPhoneにも反映されます。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">Android：パソコンのGoogleコンタクトから読み込む</h2>
+<p>Googleアカウントを使っているAndroidなら、メーカーを問わずこの方法が使えます。</p>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">パソコンで contacts.google.com を開きます。スマホと同じGoogleアカウントでログインしてください。</li>
+<li style="margin:6px 0;">左のメニューの<b>インポート</b>を押し、<b>ファイルを選択</b>でVCFを選びます。</li>
+<li style="margin:6px 0;"><b>インポート</b>を押せば完了です。スマホにはGoogleアカウントの同期で届きます。</li>
+</ol>
+<p>Googleのヘルプによると、一度にインポートできるのは3,000件まで、1つのアカウントに保存できるのは25,000件までです。3,000件を超える場合は、ファイルを分割して何回かに分けて読み込んでください。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">Android：スマホだけで読み込む</h2>
+<p>先にVCFをスマホに保存しておきます(たいていは「ダウンロード」に入ります)。</p>
+<ul style="padding-left:20px;margin:0;">
+<li style="margin:6px 0;"><b>Googleコンタクトアプリ</b>(Pixel、AQUOS、Xperiaなど多くの機種): 下の<b>整理</b>タブ(古いバージョンでは「修正と管理」)を開き、<b>ファイルからインポート</b>を選びます。保存先のアカウントを選んでから、VCFファイルを選びます。</li>
+<li style="margin:6px 0;"><b>Galaxy</b>: 連絡先アプリの右上のメニュー(︙)から<b>設定</b>を開き、<b>連絡先をインポート</b>でファイルを選び、保存先を選んでインポートします。</li>
+</ul>
+<p>アプリのバージョンによってメニューの名前や場所は少し変わりますが、どちらもエクスポートの近くにインポートがあります。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">うまくいかないとき</h2>
+<p style="margin:16px 0 4px;font-weight:700;">名前が文字化けして登録される</p>
+<p style="margin:0;">ガラケーや古いソフトで作ったVCFは、UTF-8ではなくShift_JISで保存されていることがあります。元の名簿がExcelで残っているなら、VCFを作り直すのが早いです。上の変換ツールは常にUTF-8で出力します。</p>
+<p style="margin:16px 0 4px;font-weight:700;">電話番号の先頭の0が消えている</p>
+<p style="margin:0;">Excelのセルに 09012345678 のようにハイフンなしで入力すると、数値として扱われて 9012345678 になります。そのままVCFにすると0が消えた番号が登録されます。変換ツールの「先頭の0を戻す」がオンになっているか確認して(日本語版は最初からオンです)、作り直してください。</p>
+<p style="margin:16px 0 4px;font-weight:700;">同じ人が2件ずつ登録された</p>
+<p style="margin:0;">同じファイルを2回読み込むと、連絡先も2件ずつできます。Googleコンタクトでは重複を探して統合する機能(英語表示では Merge &amp; fix)でまとめられます。やり直すときに消しやすいよう、変換の段階で名前の前に[同窓会]のような目印を付けておくのもおすすめです。</p>
+<p style="margin:16px 0 4px;font-weight:700;">VCFをタップしても何も起きない</p>
+<p style="margin:0;">LINEなどのアプリ内で開くと、プレビューだけで連絡先アプリに渡らないことがあります。いったんスマホに保存してから、iPhoneはファイルアプリ、Androidは連絡先アプリのインポートから開いてください。</p>
+
+<p style="margin:28px 0 0;font-size:14px;color:#6b7280;">名簿がいくつものExcelファイルに分かれているなら、<a href="https://toolnest-jp.blogspot.com/2026/11/excel-merge-files.html" style="color:#2563eb;">Excelファイル結合ツール</a>で1つにしてから変換すると手間が省けます。質問はコメントではなく<a href="https://github.com/balohani/toolnest/issues" style="color:#2563eb;">GitHub Issues</a>へお願いします。</p>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;margin-top:28px;">Other languages: <a href="{{post:guide-ko}}" style="color:#2563eb;">한국어</a> · <a href="{{post:guide-en}}" style="color:#2563eb;">English</a></p>
+
+</div>

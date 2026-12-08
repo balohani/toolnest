@@ -83,6 +83,15 @@
           }
         ]
       }
+    },
+    {
+      "slug": "excel-to-vcf",
+      "name_ko": "엑셀 연락처 VCF 변환",
+      "path": "tools/excel-to-vcf",
+      "embed": "<div id=\"toolnest-excel-to-vcf\" data-lang=\"ko\"></div><script src=\"https://cdn.jsdelivr.net/gh/balohani/toolnest@fcf6dc6d53b109071e893a400f92ac3804dc2402/tools/excel-to-vcf/excel-to-vcf.js\"></script>",
+      "status": "drafted",
+      "added": "2026-12-08",
+      "run_id": "2026-12-08-excel-to-vcf"
     }
   ],
   "rejected_ideas": []

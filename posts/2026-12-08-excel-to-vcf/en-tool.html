@@ -1,0 +1,72 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.75;color:#1f2937;">
+
+<div style="border:1px solid #dbeafe;background:#eff6ff;border-radius:12px;padding:16px 18px;margin:0 0 24px;">
+<p style="margin:0 0 6px;"><b>Free</b> · Nothing to install · No upload (runs in your browser)</p>
+<p style="margin:0 0 14px;font-size:15px;color:#374151;">Convert a contact list in Excel or CSV into a single VCF file. Open that file on an iPhone or Android phone and every contact goes in at once.</p>
+<a href="#toolnest-excel-to-vcf" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;">Open the Excel to VCF converter</a>
+</div>
+
+<p>A team roster, a club member list, a sheet of client numbers: they usually arrive as a spreadsheet, and phones can't import a spreadsheet. They can import a vCard (.vcf) file. This tool turns the spreadsheet into one, so you don't have to type 50 numbers by hand.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">What it does</h2>
+<ul style="padding-left:20px;margin:0 0 8px;">
+<li style="margin:4px 0;">Reads your headers (First Name, Last Name, Mobile, Email, Company, Address, Birthday and so on) and matches each column automatically. You only change the ones it got wrong.</li>
+<li style="margin:4px 0;">A CSV exported from Google Contacts works as it is, phonetic names and addresses included.</li>
+<li style="margin:4px 0;">If one cell holds two numbers or two emails separated by a slash, comma or semicolon, each becomes its own entry.</li>
+<li style="margin:4px 0;">Can add a tag such as [Team] in front of every name, so the whole group is easy to find later.</li>
+<li style="margin:4px 0;">No file? Copy the table in Excel or Google Sheets and paste it in.</li>
+</ul>
+
+<div id="toolnest-excel-to-vcf" data-lang="en" style="margin:24px 0;"></div><script src="https://cdn.jsdelivr.net/gh/balohani/toolnest@fcf6dc6d53b109071e893a400f92ac3804dc2402/tools/excel-to-vcf/excel-to-vcf.js"></script>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">Screenshot</h2>
+<img src="https://cdn.jsdelivr.net/gh/balohani/toolnest@fcf6dc6d53b109071e893a400f92ac3804dc2402/tools/excel-to-vcf/docs/screen-en.png" alt="Excel to VCF converter with a team contact list loaded, First Name, Last Name, Mobile, Email and Company columns matched automatically, and a VCF file with 3 contacts ready to download" style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px;" loading="lazy" />
+<p style="font-size:14px;color:#6b7280;text-align:center;margin:8px 0 0;">A three-person team list. Every column was matched from its header, and [Team] was added before each name.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">How to use it</h2>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">Add an Excel (.xlsx) or CSV file. Or paste a copied table and click <b>Use pasted table</b>.</li>
+<li style="margin:6px 0;">Check the header row number and the column list. Each column shows a few sample values, so mistakes are easy to spot. If your list has no header row, set the number to 0.</li>
+<li style="margin:6px 0;">Optionally type a tag to put before each name, then click <b>Create VCF file</b>.</li>
+<li style="margin:6px 0;">Check the preview and click <b>Download VCF file</b>.</li>
+</ol>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">What you get</h2>
+<p>One VCF file (<code>your-file-name.vcf</code>) with all the contacts in it. It is vCard 3.0 in UTF-8, so names with accents or non-Latin letters come through intact.</p>
+<p>On an iPhone, open the file from Mail or the Files app and add all the contacts in one tap. On Android, use Import in Google Contacts. The steps for each phone are in <a href="{{post:guide-en}}" style="color:#2563eb;">How to import a VCF file to iPhone or Android</a>.</p>
+
+<a href="#toolnest-excel-to-vcf" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:28px 0;">Open the Excel to VCF converter</a>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">Supported files and limits</h2>
+<ul style="padding-left:20px;margin:0;">
+<li style="margin:4px 0;">Files: .xlsx, .xlsm, .csv, .tsv, .txt. If a workbook has several sheets, you pick one.</li>
+<li style="margin:4px 0;">Old .xls files need to be saved as .xlsx or CSV in Excel first.</li>
+<li style="margin:4px 0;">CSV encoding is detected automatically (UTF-8, UTF-16, and the Korean and Japanese Windows encodings).</li>
+<li style="margin:4px 0;">Rows with no name, company, phone or email are skipped. A row with only a company name is saved as a company contact.</li>
+<li style="margin:4px 0;">Phone numbers are written as they appear in the sheet. There is an option to restore a leading 0 that Excel dropped, meant for Korean and Japanese numbers. It is off by default here because it would change 10-digit US numbers.</li>
+<li style="margin:4px 0;">Photos and contact groups or labels are not included.</li>
+<li style="margin:4px 0;">A 20,000-row test list converted in a few seconds. Google Contacts imports up to 3,000 contacts at a time, so split bigger lists before converting.</li>
+</ul>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">FAQ</h2>
+<p style="margin:16px 0 4px;font-weight:700;">Is my contact list uploaded anywhere?</p>
+<p style="margin:0;">No. The conversion happens inside the browser you are using right now, and the list is never sent to a server. It's a file full of other people's numbers, so this was the part I cared about most.</p>
+<p style="margin:16px 0 4px;font-weight:700;">Can I do this on my phone?</p>
+<p style="margin:0;">Yes. Open this page in your phone's browser and pick the spreadsheet. On an iPhone the VCF lands in the Downloads folder of the Files app; tap it there to open it.</p>
+<p style="margin:16px 0 4px;font-weight:700;">My list has the full name in one column. Will first and last names be split?</p>
+<p style="margin:0;">Yes. "Mary Ann Smith" is saved with Smith as the last name and Mary Ann as the first name, and the display name stays exactly as you typed it.</p>
+<p style="margin:16px 0 4px;font-weight:700;">Some phone numbers show up as 4.15555E+09 in Excel.</p>
+<p style="margin:0;">In an .xlsx file that is only how Excel displays a long number in a narrow column, and the tool reads the full value. A CSV saved from Excel, or a table copied out of Excel, keeps the 4.15555E+09 text instead. Widen the column or format it as Text before you save or copy.</p>
+<p style="margin:20px 0 0;font-size:14px;color:#6b7280;">Need to combine several contact sheets first? Use <a href="https://toolnest-en.blogspot.com/2026/11/merge-excel-files.html" style="color:#2563eb;">Merge Excel files</a>, then convert the result. Questions and bug reports go to <a href="https://github.com/balohani/toolnest/issues" style="color:#2563eb;">GitHub Issues</a> rather than the comments.</p>
+
+<div style="text-align:center;margin:36px 0 24px;">
+<p style="margin:0 0 10px;font-size:15px;color:#374151;">If this saved you some typing, you can buy me a coffee.</p>
+<a href="https://buymeacoffee.com/balohani" target="_blank" rel="noopener" style="display:inline-block;background:#ffdd00;color:#000;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px;">Buy Me a Coffee</a>
+</div>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;">Other languages: <a href="{{post:tool-ko}}" style="color:#2563eb;">한국어</a> · <a href="{{post:tool-ja}}" style="color:#2563eb;">日本語</a></p>
+
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Excel to VCF Converter (ToolNest)","description":"Free web tool that converts an Excel or CSV contact list into one VCF (vCard) file you can import to iPhone or Android. The list is processed only in your browser.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","inLanguage":"en","url":"{{post:tool-en}}","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>

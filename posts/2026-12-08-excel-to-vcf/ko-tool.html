@@ -1,0 +1,72 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.75;color:#1f2937;word-break:keep-all;">
+
+<div style="border:1px solid #dbeafe;background:#eff6ff;border-radius:12px;padding:16px 18px;margin:0 0 24px;">
+<p style="margin:0 0 6px;"><b>무료</b> · 설치 없음 · 파일 업로드 없음 (브라우저 안에서만 처리)</p>
+<p style="margin:0 0 14px;font-size:15px;color:#374151;">엑셀이나 CSV로 된 연락처 명단을 VCF 파일 하나로 바꿉니다. 이 파일을 아이폰이나 갤럭시에서 열면 수십, 수백 명이 한 번에 연락처에 들어갑니다.</p>
+<a href="#toolnest-excel-to-vcf" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;">엑셀 연락처 VCF 변환 바로 쓰기</a>
+</div>
+
+<p>동창회 명단, 학부모 연락망, 거래처 목록이 엑셀로 오면 휴대폰에 한 명씩 옮겨 적게 됩니다. 스무 명만 넘어도 번호 하나쯤은 틀립니다. 휴대폰 연락처 앱은 엑셀을 직접 못 읽지만 VCF(vCard) 파일은 읽습니다. 그래서 엑셀을 VCF로 바꿔 주는 도구를 만들었습니다.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">주요 기능</h2>
+<ul style="padding-left:20px;margin:0 0 8px;">
+<li style="margin:4px 0;">머리글(이름, 휴대폰, 이메일, 회사, 주소, 생일 등)을 보고 열마다 어떤 정보인지 자동으로 고릅니다. 틀린 열만 바꾸면 됩니다.</li>
+<li style="margin:4px 0;">엑셀이 숫자로 바꾸면서 지운 앞자리 0을 되살립니다. 1012345678로 저장된 번호가 01012345678로 들어갑니다.</li>
+<li style="margin:4px 0;">한 칸에 번호가 두 개(010-1234-5678 / 02-123-4567) 들어 있으면 전화번호 두 개로 나눠 넣습니다. 이메일은 쉼표나 띄어쓰기로 나뉘어 있어도 됩니다.</li>
+<li style="margin:4px 0;">이름 앞에 [동창회]처럼 붙일 말을 넣을 수 있어서, 연락처 앱에서 한 무리를 찾기 쉽습니다.</li>
+<li style="margin:4px 0;">파일 대신 엑셀이나 구글 시트에서 복사한 표를 붙여넣어도 됩니다.</li>
+</ul>
+
+<div id="toolnest-excel-to-vcf" data-lang="ko" style="margin:24px 0;"></div><script src="https://cdn.jsdelivr.net/gh/balohani/toolnest@fcf6dc6d53b109071e893a400f92ac3804dc2402/tools/excel-to-vcf/excel-to-vcf.js"></script>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">화면</h2>
+<img src="https://cdn.jsdelivr.net/gh/balohani/toolnest@fcf6dc6d53b109071e893a400f92ac3804dc2402/tools/excel-to-vcf/docs/screen-ko.png" alt="동창회 연락처 엑셀 파일을 넣어 이름, 휴대폰, 이메일, 직장 열을 자동으로 맞추고 연락처 3개짜리 VCF 파일을 만든 화면" style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px;" loading="lazy" />
+<p style="font-size:14px;color:#6b7280;text-align:center;margin:8px 0 0;">번호 열은 '사용 안 함'으로, 나머지 열은 이름·휴대폰·이메일·회사로 자동 지정된 예시입니다. 0이 빠진 번호 하나가 01012345678로 고쳐졌습니다.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">사용 방법</h2>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">엑셀(.xlsx) 또는 CSV 파일을 넣습니다. 파일이 없으면 표를 복사해 붙여넣고 <b>붙여넣은 표 사용</b>을 누릅니다.</li>
+<li style="margin:6px 0;">머리글 행 번호와 열 지정이 맞는지 봅니다. 열마다 예시 값이 함께 나오니, 틀린 곳의 목록만 바꾸면 됩니다. 머리글이 없는 명단은 행 번호에 0을 넣습니다.</li>
+<li style="margin:6px 0;">필요하면 이름 앞에 붙일 말을 적고 <b>VCF 파일 만들기</b>를 누릅니다.</li>
+<li style="margin:6px 0;">미리보기로 이름과 번호를 확인한 뒤 <b>VCF 파일 다운로드</b>를 누릅니다.</li>
+</ol>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">결과물</h2>
+<p>모든 연락처가 들어 있는 VCF 파일 하나(<code>원래파일이름.vcf</code>)가 저장됩니다. 형식은 vCard 3.0, 문자 인코딩은 UTF-8이라 한글과 일본어 이름도 깨지지 않습니다.</p>
+<p>아이폰에서는 이 파일을 메일이나 파일 앱에서 열면 연락처 목록이 뜨고 한꺼번에 추가할 수 있습니다. 갤럭시에서는 연락처 앱 설정의 '연락처 가져오기'로 넣습니다. 기종별 순서는 <a href="{{post:guide-ko}}" style="color:#2563eb;">VCF 파일 아이폰·갤럭시 연락처로 가져오는 방법</a>에 정리했습니다.</p>
+
+<a href="#toolnest-excel-to-vcf" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:28px 0;">엑셀 연락처 VCF 변환 바로 쓰기</a>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">지원 파일과 제한</h2>
+<ul style="padding-left:20px;margin:0;">
+<li style="margin:4px 0;">넣을 수 있는 파일: .xlsx, .xlsm, .csv, .tsv, .txt. 시트가 여러 개면 하나를 골라 변환합니다.</li>
+<li style="margin:4px 0;">옛날 .xls 파일은 엑셀에서 .xlsx나 CSV로 다시 저장한 뒤 넣어야 합니다.</li>
+<li style="margin:4px 0;">CSV는 한글 CP949, 일본어 Shift_JIS, UTF-8을 자동으로 알아봅니다.</li>
+<li style="margin:4px 0;">이름, 회사, 전화, 이메일이 모두 빈 행은 건너뜁니다. 이름이 없고 회사만 있으면 회사 이름으로 저장합니다.</li>
+<li style="margin:4px 0;">앞자리 0 되살리기는 0 없이 숫자만 9~10자리인 번호에만 적용됩니다. +82처럼 국가번호가 붙은 번호나 하이픈이 있는 번호는 그대로 둡니다.</li>
+<li style="margin:4px 0;">사진, 그룹(라벨)은 넣지 않습니다.</li>
+<li style="margin:4px 0;">2만 명짜리 명단으로 시험했을 때 몇 초 안에 만들어졌습니다. 다만 구글 주소록은 한 번에 3,000명까지만 가져올 수 있으니, 그보다 많으면 명단을 나눠서 변환하는 편이 낫습니다.</li>
+</ul>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">자주 묻는 질문</h2>
+<p style="margin:16px 0 4px;font-weight:700;">연락처 명단이 서버로 올라가나요?</p>
+<p style="margin:0;">아니요. 변환은 지금 보고 계신 브라우저 안에서만 일어나고, 명단은 어디로도 전송되지 않습니다. 남의 전화번호가 잔뜩 든 파일이라 이 부분을 가장 신경 써서 만들었습니다.</p>
+<p style="margin:16px 0 4px;font-weight:700;">휴대폰에서도 변환할 수 있나요?</p>
+<p style="margin:0;">됩니다. 휴대폰 브라우저에서 이 글을 열고 받은 엑셀 파일을 고르면 됩니다. 아이폰은 다운로드한 VCF가 파일 앱의 다운로드 폴더에 저장되고, 거기서 눌러 열면 됩니다.</p>
+<p style="margin:16px 0 4px;font-weight:700;">성과 이름이 따로 된 명단도 되나요?</p>
+<p style="margin:0;">됩니다. '성' 열과 '이름' 열이 있으면 이름 열을 성을 뺀 이름으로 보고 합쳐서 홍길동처럼 저장합니다. 이름이 한 칸에 있는 명단은 그대로 저장합니다.</p>
+<p style="margin:16px 0 4px;font-weight:700;">CSV를 열었더니 한글이 깨져 있습니다.</p>
+<p style="margin:0;">이 도구는 CSV의 인코딩을 자동으로 알아보기 때문에 대부분 그대로 넣어도 한글이 제대로 들어갑니다. 다만 엑셀에서 깨진 상태로 다시 저장해 버린 CSV는 되돌릴 수 없습니다. 엑셀에서 CSV 한글이 깨지는 이유와 고치는 방법은 <a href="https://toolnest-kr.blogspot.com/2026/12/excel-csv-korean-broken.html" style="color:#2563eb;">엑셀 CSV 한글 깨짐 해결</a> 글에 있습니다.</p>
+<p style="margin:20px 0 0;font-size:14px;color:#6b7280;">엑셀 명단 여러 개를 하나로 모은 뒤 변환하려면 <a href="https://toolnest-kr.blogspot.com/2026/11/csv.html" style="color:#2563eb;">엑셀·CSV 파일 합치기</a>를 먼저 쓰면 됩니다. 궁금한 점이나 오류는 댓글 대신 <a href="https://github.com/balohani/toolnest/issues" style="color:#2563eb;">GitHub Issues</a>에 남겨 주시기 바랍니다.</p>
+
+<div style="text-align:center;margin:36px 0 24px;">
+<p style="margin:0 0 10px;font-size:15px;color:#374151;">도움이 됐다면 커피 한 잔으로 응원해 주시면 큰 힘이 됩니다.</p>
+<a href="https://buymeacoffee.com/balohani" target="_blank" rel="noopener" style="display:inline-block;background:#ffdd00;color:#000;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px;">Buy Me a Coffee</a>
+</div>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;">Other languages: <a href="{{post:tool-en}}" style="color:#2563eb;">English</a> · <a href="{{post:tool-ja}}" style="color:#2563eb;">日本語</a></p>
+
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"엑셀 연락처 VCF 변환 (ToolNest)","description":"엑셀·CSV 연락처 명단을 아이폰·갤럭시에서 한 번에 가져올 수 있는 VCF(vCard) 파일로 바꾸는 무료 웹 도구. 명단은 브라우저 안에서만 처리됩니다.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","inLanguage":"ko","url":"{{post:tool-ko}}","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
+</script>

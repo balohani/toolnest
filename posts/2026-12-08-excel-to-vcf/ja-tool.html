@@ -1,0 +1,72 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.8;color:#1f2937;">
+
+<div style="border:1px solid #dbeafe;background:#eff6ff;border-radius:12px;padding:16px 18px;margin:0 0 24px;">
+<p style="margin:0 0 6px;"><b>無料</b>・インストール不要・アップロードなし(ブラウザ内で処理)</p>
+<p style="margin:0 0 14px;font-size:15px;color:#374151;">ExcelやCSVの連絡先リストを、1つのVCFファイルに変換します。iPhoneやAndroidでこのファイルを開けば、全員分の連絡先がまとめて登録されます。</p>
+<a href="#toolnest-excel-to-vcf" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;">Excel→VCF変換ツールを使う</a>
+</div>
+
+<p>同窓会の名簿、PTAの連絡網、取引先の一覧。Excelで受け取った連絡先をスマホに1件ずつ打ち込んでいると、20件を超えたあたりで入力ミスが出てきます。スマホの連絡先アプリはExcelを直接読めませんが、VCF(vCard)ファイルなら読み込めます。そこで、ExcelをVCFに変換するツールを作りました。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">主な機能</h2>
+<ul style="padding-left:20px;margin:0 0 8px;">
+<li style="margin:4px 0;">「氏名」「携帯電話」「メールアドレス」「会社名」「住所」「誕生日」などの見出しから、各列の内容を自動で判断します。違っている列だけ直せば大丈夫です。</li>
+<li style="margin:4px 0;">「フリガナ」「セイ」「メイ」の列はiPhoneのよみがなとして登録されるので、連絡先が50音順に正しく並びます。</li>
+<li style="margin:4px 0;">Excelが数値として扱ったせいで消えた先頭の0を戻せます。9012345678 は 09012345678 として登録されます。</li>
+<li style="margin:4px 0;">名前の前に[同窓会]のような文字を付けられるので、あとで連絡先アプリから探しやすくなります。</li>
+<li style="margin:4px 0;">ファイルがなくても、ExcelやGoogleスプレッドシートの表をコピーして貼り付ければ変換できます。</li>
+</ul>
+
+<div id="toolnest-excel-to-vcf" data-lang="ja" style="margin:24px 0;"></div><script src="https://cdn.jsdelivr.net/gh/balohani/toolnest@fcf6dc6d53b109071e893a400f92ac3804dc2402/tools/excel-to-vcf/excel-to-vcf.js"></script>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">画面</h2>
+<img src="https://cdn.jsdelivr.net/gh/balohani/toolnest@fcf6dc6d53b109071e893a400f92ac3804dc2402/tools/excel-to-vcf/docs/screen-ja.png" alt="氏名・フリガナ・携帯電話・メールアドレス・会社名の列を自動で判定し、3件の連絡先をVCFファイルにまとめた変換ツールの画面" style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px;" loading="lazy" />
+<p style="font-size:14px;color:#6b7280;text-align:center;margin:8px 0 0;">3人分の名簿を変換した例です。先頭の0が消えていた携帯番号が 09012345678 に戻っています。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">使い方</h2>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">Excel(.xlsx)かCSVファイルを入れます。表を貼り付けた場合は<b>貼り付けた表を使う</b>を押します。</li>
+<li style="margin:6px 0;">見出し行の行番号と、各列の指定を確認します。列ごとに中身の例が出るので、違うところだけプルダウンで変えてください。見出しのない名簿は行番号を0にします。</li>
+<li style="margin:6px 0;">必要なら名前の前に付ける文字を入れて、<b>VCFファイルを作成</b>を押します。</li>
+<li style="margin:6px 0;">プレビューで名前と番号を確かめてから、<b>VCFファイルをダウンロード</b>を押します。</li>
+</ol>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">できあがるファイル</h2>
+<p>全員分の連絡先が入ったVCFファイルが1つ(<code>元のファイル名.vcf</code>)保存されます。形式はvCard 3.0、文字コードはUTF-8なので、漢字やカナの名前も文字化けしません。</p>
+<p>iPhoneではメールやファイルアプリからこのファイルを開くと、まとめて追加できます。AndroidはGoogleコンタクトの「インポート」で読み込みます。機種ごとの手順は<a href="{{post:guide-ja}}" style="color:#2563eb;">VCFファイルをiPhone・Androidの連絡先に一括で取り込む方法</a>にまとめました。</p>
+
+<a href="#toolnest-excel-to-vcf" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:28px 0;">Excel→VCF変換ツールを使う</a>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">対応ファイルと制限</h2>
+<ul style="padding-left:20px;margin:0;">
+<li style="margin:4px 0;">対応ファイル: .xlsx、.xlsm、.csv、.tsv、.txt。シートが複数ある場合は1つ選んで変換します。</li>
+<li style="margin:4px 0;">古い .xls はExcelで .xlsx かCSVに保存し直してから入れてください。</li>
+<li style="margin:4px 0;">CSVの文字コード(Shift_JIS、UTF-8など)は自動で判別します。</li>
+<li style="margin:4px 0;">名前・会社名・電話・メールがすべて空の行は飛ばします。名前がなく会社名だけの行は、会社として登録します。</li>
+<li style="margin:4px 0;">先頭の0を戻すのは、ハイフンなしの数字だけで9〜10桁の番号に限ります。+81付きの番号やハイフン入りの番号はそのままです。</li>
+<li style="margin:4px 0;">写真とグループ(ラベル)は入りません。</li>
+<li style="margin:4px 0;">2万件の名簿で試したところ、数秒で変換できました。ただしGoogleコンタクトは一度に3,000件までしか読み込めないので、それより多い場合は名簿を分けて変換してください。</li>
+</ul>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">よくある質問</h2>
+<p style="margin:16px 0 4px;font-weight:700;">名簿がサーバーに送られることはありますか？</p>
+<p style="margin:0;">ありません。変換は今開いているブラウザの中だけで行われ、名簿はどこにも送信されません。他人の電話番号が入ったファイルを扱うので、ここはいちばん気を配った点です。</p>
+<p style="margin:16px 0 4px;font-weight:700;">スマホだけで変換できますか？</p>
+<p style="margin:0;">できます。スマホのブラウザでこのページを開き、Excelファイルを選んでください。iPhoneではダウンロードしたVCFが「ファイル」アプリのダウンロードフォルダに入るので、そこからタップして開きます。</p>
+<p style="margin:16px 0 4px;font-weight:700;">「山田 太郎」のように氏名が1つの列に入っています。</p>
+<p style="margin:0;">そのままで大丈夫です。スペースで区切られていれば、前を姓、後ろを名として登録します。「フリガナ」列も同じように姓と名に分けます。</p>
+<p style="margin:16px 0 4px;font-weight:700;">CSVをExcelで開くと文字化けしています。</p>
+<p style="margin:0;">このツールはCSVの文字コードを自動で判別するので、ほとんどの場合はそのまま入れて大丈夫です。ただし、Excelで文字化けした状態のまま上書き保存したCSVは元に戻せません。Excel側で文字化けする理由と直し方は<a href="https://toolnest-jp.blogspot.com/2026/12/blog-post.html" style="color:#2563eb;">CSVの文字化けを直す方法</a>で説明しています。</p>
+<p style="margin:20px 0 0;font-size:14px;color:#6b7280;">複数の名簿を1つにまとめてから変換したいときは、先に<a href="https://toolnest-jp.blogspot.com/2026/11/excel-merge-files.html" style="color:#2563eb;">Excelファイル結合ツール</a>を使ってください。質問や不具合の報告は、コメントではなく<a href="https://github.com/balohani/toolnest/issues" style="color:#2563eb;">GitHub Issues</a>へお願いします。</p>
+
+<div style="text-align:center;margin:36px 0 24px;">
+<p style="margin:0 0 10px;font-size:15px;color:#374151;">役に立ったら、コーヒー1杯分の応援をいただけると励みになります。</p>
+<a href="https://buymeacoffee.com/balohani" target="_blank" rel="noopener" style="display:inline-block;background:#ffdd00;color:#000;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px;">Buy Me a Coffee</a>
+</div>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;">Other languages: <a href="{{post:tool-ko}}" style="color:#2563eb;">한국어</a> · <a href="{{post:tool-en}}" style="color:#2563eb;">English</a></p>
+
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Excel連絡先VCF変換 (ToolNest)","description":"ExcelやCSVの連絡先リストを、iPhone・Androidに一括登録できるVCF(vCard)ファイルに変換する無料のWebツール。名簿はブラウザ内だけで処理されます。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","inLanguage":"ja","url":"{{post:tool-ja}}","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+</script>

@@ -1,0 +1,59 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.75;color:#1f2937;">
+
+<p>A VCF (vCard) file is the standard format for contacts. One file can hold a single contact or several hundred. iPhones and Android phones both read it without an extra app, and both can add every contact in a multi-contact file in one go. Here are the steps for each.</p>
+
+<div style="border:1px solid #e5e7eb;background:#f8fafc;border-radius:12px;padding:14px 16px;margin:20px 0;">
+<p style="margin:0;font-size:15px;">If what you have is an Excel or CSV list rather than a VCF, make the VCF first with the <a href="{{post:tool-en}}" style="color:#2563eb;font-weight:700;">Excel to VCF converter</a>, then follow the steps below. It runs in your browser and never uploads the list.</p>
+</div>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">iPhone: open the file and add all contacts</h2>
+<p>This is the quickest way. Get the file onto the iPhone and open it.</p>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">Email the VCF to yourself, or download it in Safari on the iPhone. Safari saves it to the Downloads folder in the <b>Files</b> app.</li>
+<li style="margin:6px 0;">Tap the attachment in Mail, or tap the file in Files.</li>
+<li style="margin:6px 0;">You'll see a list of the contacts in the file. Tap <b>Add All [number] Contacts</b> at the top.</li>
+<li style="margin:6px 0;">When asked, choose to create new contacts.</li>
+</ol>
+<p>A file with only one contact opens as a contact card instead. Tap <b>Create New Contact</b> at the bottom to save it.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">iPhone: import from a computer through iCloud</h2>
+<p>Handy when the file is on your computer and the list is long. These steps are from Apple's iCloud guide.</p>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">On your computer, go to icloud.com/contacts and sign in with your Apple Account.</li>
+<li style="margin:6px 0;">Click the Add button (+) on the right and choose <b>Import vCard</b>.</li>
+<li style="margin:6px 0;">Select the VCF file. If it holds several people, each one becomes a separate contact.</li>
+</ol>
+<p>If Contacts is turned on under iCloud in your iPhone's Settings, the new contacts show up on the phone shortly after.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">Android: import with Google Contacts on a computer</h2>
+<p>This works for any Android phone signed in to a Google account, whatever the brand.</p>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">On your computer, go to contacts.google.com with the same Google account as your phone.</li>
+<li style="margin:6px 0;">Click <b>Import</b> in the left menu, then <b>Select file</b>, and choose the VCF.</li>
+<li style="margin:6px 0;">Click <b>Import</b>. The phone picks the contacts up through Google sync.</li>
+</ol>
+<p>Per Google's help page, you can import up to 3,000 contacts at a time, and an account holds up to 25,000. Split anything bigger than 3,000 into several files.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">Android: import on the phone itself</h2>
+<p>Save the VCF to the phone first (it usually lands in Downloads). Then:</p>
+<ul style="padding-left:20px;margin:0;">
+<li style="margin:6px 0;"><b>Google Contacts app</b> (Pixel and many other phones): open the <b>Organize</b> tab (called <b>Fix &amp; manage</b> in older versions), tap <b>Import from file</b>, pick the account to save to, and choose the VCF.</li>
+<li style="margin:6px 0;"><b>Samsung Galaxy</b>: in the Contacts app, open the three-dot menu, go to <b>Settings</b>, tap <b>Import contacts</b>, choose the file from phone storage, then pick where to save the contacts and tap <b>Import</b>.</li>
+</ul>
+<p>Menu names move around a little between app versions, but both apps keep import right next to export.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">When it doesn't work</h2>
+<p style="margin:16px 0 4px;font-weight:700;">Names come in as garbled characters.</p>
+<p style="margin:0;">Some older programs save VCF files in a legacy encoding instead of UTF-8, and accented or non-Latin names break on import. If you still have the original spreadsheet, regenerating the VCF is the fastest fix. The converter above always writes UTF-8.</p>
+<p style="margin:16px 0 4px;font-weight:700;">Every contact shows up twice.</p>
+<p style="margin:0;">Importing the same file twice creates every contact twice. In Google Contacts, <b>Merge &amp; fix</b> finds the duplicates and merges them in a few clicks. To make a bad import easy to undo, add a tag like [Team] before each name when you convert; you can then search for the tag and delete those contacts together.</p>
+<p style="margin:16px 0 4px;font-weight:700;">Tapping the file does nothing, or only shows a preview.</p>
+<p style="margin:0;">Some messaging apps open a VCF in their own viewer without handing it to Contacts. Save the file to the phone first, then open it from the Files app on iPhone or from the Contacts import menu on Android.</p>
+<p style="margin:16px 0 4px;font-weight:700;">Only the first contact was added.</p>
+<p style="margin:0;">On iPhone, check that you tapped Add All rather than opening a single contact from the list. If the file was made by joining several single-contact files by hand, make sure every contact still starts with BEGIN:VCARD and ends with END:VCARD.</p>
+
+<p style="margin:28px 0 0;font-size:14px;color:#6b7280;">Is the list spread across several spreadsheets? <a href="https://toolnest-en.blogspot.com/2026/11/merge-excel-files.html" style="color:#2563eb;">Merge Excel files</a> first, then convert. Questions go to <a href="https://github.com/balohani/toolnest/issues" style="color:#2563eb;">GitHub Issues</a> rather than the comments.</p>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;margin-top:28px;">Other languages: <a href="{{post:guide-ko}}" style="color:#2563eb;">한국어</a> · <a href="{{post:guide-ja}}" style="color:#2563eb;">日本語</a></p>
+
+</div>
