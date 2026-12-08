@@ -35,7 +35,7 @@
       paste_ph: "이름\t휴대폰\t이메일\n홍길동\t010-1234-5678\thong@example.com",
       paste_btn: "붙여넣은 표 사용",
       loading: "파일을 읽는 중…",
-      loaded: "{name} · 연락처 후보 {rows}행",
+      loaded: "{name} · {rows}행",
       pasted: "붙여넣은 표 · {rows}행",
       encoding: "문자 인코딩: ",
       sheet: "시트",
@@ -609,7 +609,7 @@
     "." + P + "sum{margin:14px 0 0;padding:12px;border-radius:10px;background:#f1f5f9;font-size:14px;white-space:pre-wrap}" +
     "." + P + "wrap{margin:10px 0 0;max-height:340px;overflow:auto;border:1px solid #e5e7eb;border-radius:8px}" +
     "." + P + "tbl{border-collapse:collapse;width:100%;font-size:13px}" +
-    "." + P + "tbl th,." + P + "tbl td{border-bottom:1px solid #e5e7eb;padding:6px 8px;text-align:left;vertical-align:top;word-break:break-all}" +
+    "." + P + "tbl th,." + P + "tbl td{border-bottom:1px solid #e5e7eb;padding:6px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}" +
     "." + P + "tbl th{position:sticky;top:0;background:#f8fafc;font-weight:700;white-space:nowrap}" +
     "." + P + "note{margin:12px 0 0;font-size:12px;color:#6b7280}" +
     "." + P + "priv{margin:8px 0 0;font-size:12px;color:#6b7280;text-align:center}";
