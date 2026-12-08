@@ -110,5 +110,47 @@
       "edit_url": "https://www.blogger.com/blog/post/edit/1739373568154005416/2649593221953945973",
       "url": "https://toolnest-jp.blogspot.com/2026/12/excel-compare-two-columns.html"
     }
+  },
+  "2026-12-08-excel-to-vcf": {
+    "tool-ko": {
+      "blog_id": "551660516564118654",
+      "post_id": "5990222944646594689",
+      "status": "draft",
+      "slug": "excel-to-vcf",
+      "title": "엑셀 연락처 VCF 변환: 아이폰·갤럭시에 한 번에 저장 (무료, 업로드 없음)",
+      "edit_url": "https://www.blogger.com/blog/post/edit/551660516564118654/5990222944646594689"
+    },
+    "tool-en": {
+      "blog_id": "2899825018079566518",
+      "post_id": "2880032271119773502",
+      "status": "draft",
+      "slug": "excel-to-vcf",
+      "title": "Excel to VCF Converter: Import Contacts to iPhone or Android (Free)",
+      "edit_url": "https://www.blogger.com/blog/post/edit/2899825018079566518/2880032271119773502"
+    },
+    "tool-ja": {
+      "blog_id": "1739373568154005416",
+      "post_id": "5212678178400982123",
+      "status": "draft",
+      "slug": "excel-to-vcf",
+      "title": "Excel連絡先をVCFに変換|iPhone・Androidに一括登録(無料)",
+      "edit_url": "https://www.blogger.com/blog/post/edit/1739373568154005416/5212678178400982123"
+    },
+    "guide-ko": {
+      "blog_id": "551660516564118654",
+      "post_id": "912089476993658788",
+      "status": "draft",
+      "slug": "import-vcf-contacts",
+      "title": "VCF 파일 아이폰·갤럭시 연락처로 가져오는 방법 (한꺼번에 추가)",
+      "edit_url": "https://www.blogger.com/blog/post/edit/551660516564118654/912089476993658788"
+    },
+    "guide-en": {
+      "blog_id": "2899825018079566518",
+      "post_id": "4655874650048217365",
+      "status": "draft",
+      "slug": "import-vcf-contacts",
+      "title": "How to Import a VCF File to iPhone or Android Contacts (All at Once)",
+      "edit_url": "https://www.blogger.com/blog/post/edit/2899825018079566518/4655874650048217365"
+    }
   }
 }
