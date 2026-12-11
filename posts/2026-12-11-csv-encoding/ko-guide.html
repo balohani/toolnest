@@ -1,0 +1,43 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.75;color:#1f2937;word-break:keep-all;">
+
+<p>엑셀에서 <b>다른 이름으로 저장</b>을 누르고 파일 형식 목록을 열면 CSV가 여러 개 나옵니다. 그중 자주 헷갈리는 것이 <b>CSV UTF-8(쉼표로 구분)</b>과 <b>CSV(쉼표로 구분)</b>입니다. 둘 다 쉼표로 칸을 나누는 같은 CSV이고, 다른 점은 글자를 파일에 적는 방식, 즉 문자 인코딩 하나뿐입니다. 그런데 이 차이 때문에 받는 쪽에서 한글이 깨지기도 하고 업로드가 거부되기도 합니다.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">한 줄로 보면</h2>
+<ul style="padding-left:20px;margin:0;">
+<li style="margin:6px 0;"><b>CSV UTF-8(쉼표로 구분)</b>: UTF-8로 저장하고, 파일 맨 앞에 UTF-8이라는 표시(BOM)를 붙입니다. 한글, 일본어, 이모지까지 모든 글자가 그대로 남습니다.</li>
+<li style="margin:6px 0;"><b>CSV(쉼표로 구분)</b>: 윈도우의 지역 설정에 맞는 옛 인코딩으로 저장합니다. 한국어 윈도우에서는 CP949(흔히 EUC-KR, ANSI라고 부르는 것)입니다. CP949에 없는 글자는 ?로 바뀝니다.</li>
+</ul>
+<p>CSV UTF-8 형식은 엑셀 2016 이후 버전에 있습니다. 엑셀 2016은 업데이트를 하지 않으면 목록에 나오지 않고, 엑셀 2013 이전 버전에는 없습니다. 버전에 따라 괄호 안 표기가 조금 다를 수 있습니다.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">어떤 것을 골라야 하나</h2>
+<p>받는 쪽이 무엇으로 파일을 여는지가 기준입니다.</p>
+<ul style="padding-left:20px;margin:0;">
+<li style="margin:6px 0;">다른 사람이 엑셀에서 더블클릭해서 열 파일: <b>CSV UTF-8</b>. BOM이 붙어 있어서 엑셀이 UTF-8로 알아보고 한글이 깨지지 않습니다.</li>
+<li style="margin:6px 0;">구글 시트로 가져올 파일, 해외 서비스(쇼피파이, 메일침프 등)에 올릴 파일: <b>CSV UTF-8</b>. 이런 곳은 대부분 UTF-8을 기본으로 읽습니다.</li>
+<li style="margin:6px 0;">관공서 시스템, 오래된 ERP, 일부 쇼핑몰 관리자 페이지처럼 업로드 안내에 'EUC-KR', 'ANSI', 'MS949'라고 적힌 곳: <b>CSV(쉼표로 구분)</b>.</li>
+</ul>
+<p>안내가 없는 업로드 화면이라면 CSV UTF-8로 먼저 올려 보고, 미리보기나 결과에서 한글이 깨지면 CSV(쉼표로 구분)로 다시 저장해 올리는 순서가 빠릅니다.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">CSV(쉼표로 구분)로 저장할 때 주의할 점</h2>
+<p>CP949에는 한글 11,172자와 자주 쓰는 한자, 기호가 들어 있지만 이모지, 일부 한자, 다른 나라 문자는 없습니다. 이런 글자가 든 표를 CSV(쉼표로 구분)로 저장하면 그 자리가 ?로 바뀝니다. 저장할 때 엑셀이 경고를 띄우지 않는 경우가 많아서, 고객 메모에 이모지가 섞인 주문 목록 같은 파일은 나중에야 ?를 발견하곤 합니다.</p>
+<p>한 번 ?로 저장된 글자는 되돌릴 방법이 없습니다. 원본 엑셀 파일(.xlsx)은 따로 남겨 두는 편이 좋습니다.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">CSV UTF-8로 저장할 때 주의할 점</h2>
+<p>BOM은 눈에 보이지 않는 3바이트입니다. 엑셀에는 꼭 필요하지만, 일부 프로그램은 이것을 첫 번째 칸 제목의 일부로 읽습니다. 예를 들어 파이썬 기본 csv 모듈에서 <code>encoding="utf-8"</code>로 읽으면 첫 열 이름 앞에 보이지 않는 글자(\ufeff)가 붙어서 '이름' 열을 찾지 못하는 일이 생깁니다. pandas는 BOM을 알아서 지워 줍니다. 이럴 때는 <code>encoding="utf-8-sig"</code>로 읽거나, BOM 없는 UTF-8로 바꿔서 넘기면 됩니다.</p>
+<p>또 'EUC-KR만 가능'이라고 적힌 시스템에 CSV UTF-8 파일을 올리면 한글이 깨지거나 업로드가 거부됩니다.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">이미 저장한 CSV가 어떤 인코딩인지 확인하기</h2>
+<p>윈도우 메모장으로 CSV를 열면 오른쪽 아래 상태 표시줄에 UTF-8, ANSI 같은 인코딩 이름이 나옵니다. 상태 표시줄이 안 보이면 <b>보기</b> 메뉴에서 켭니다. ANSI로 나오면 CSV(쉼표로 구분)로 저장된 파일, BOM이 있는 UTF-8로 나오면 CSV UTF-8로 저장된 파일, 그냥 UTF-8이면 BOM 없는 UTF-8 파일입니다.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">엑셀 없이 인코딩만 바꾸기</h2>
+<p>엑셀에서 다시 저장하면 숫자 앞의 0이 사라지거나 날짜 모양이 바뀌는 경우가 있습니다. 받은 CSV의 인코딩만 바꾸고 싶다면 엑셀을 거치지 않는 편이 안전합니다.</p>
+<div style="border:1px solid #e5e7eb;background:#f8fafc;border-radius:12px;padding:14px 16px;margin:16px 0;">
+<p style="margin:0;font-size:15px;"><a href="{{post:tool-ko}}" style="color:#2563eb;font-weight:700;">CSV 인코딩 변환</a>에 파일을 넣으면 지금 인코딩을 알아낸 뒤 UTF-8(BOM 포함·없음)이나 CP949로 바꿔 줍니다. 내용은 그대로 두고 인코딩만 바꾸며, 파일은 브라우저 밖으로 나가지 않습니다. CP949로 바꿀 때 ?가 될 글자가 있으면 몇 번째 줄인지도 알려 줍니다.</p>
+</div>
+<p>메모장으로도 됩니다. 파일을 열고 <b>다른 이름으로 저장</b>을 누른 뒤 아래쪽 <b>인코딩</b> 목록에서 원하는 것을 고르면 됩니다. 파일이 여러 개면 하나씩 열어 다시 저장해야 하고, 아주 큰 파일은 여는 데만도 시간이 걸립니다.</p>
+
+<p style="margin:28px 0 0;font-size:14px;color:#6b7280;">엑셀에서 CSV를 열었을 때 한글이 깨지는 경우는 <a href="https://toolnest-kr.blogspot.com/2026/12/excel-csv-korean-broken.html" style="color:#2563eb;">엑셀 CSV 한글 깨짐 해결</a>에 따로 정리했습니다. 궁금한 점은 댓글 대신 <a href="https://github.com/balohani/toolnest/issues" style="color:#2563eb;">GitHub Issues</a>에 남겨 주시기 바랍니다.</p>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;margin-top:28px;">Other languages: <a href="{{post:guide-en}}" style="color:#2563eb;">English</a> · <a href="{{post:guide-ja}}" style="color:#2563eb;">日本語</a></p>
+
+</div>

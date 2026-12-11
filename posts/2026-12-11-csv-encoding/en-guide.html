@@ -1,0 +1,43 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.75;color:#1f2937;">
+
+<p>When you use <b>Save As</b> in Excel, the file type list has several CSV options. The two people mix up are <b>CSV UTF-8 (Comma delimited)</b> and <b>CSV (Comma delimited)</b>. Both produce the same comma-separated file. The only difference is the character encoding, which decides how letters outside plain English are stored. That one setting is why a CSV can look fine on your PC and turn into JosÃ© on someone else's, or get rejected by an import tool.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">The short version</h2>
+<ul style="padding-left:20px;margin:0;">
+<li style="margin:6px 0;"><b>CSV UTF-8 (Comma delimited)</b> saves as UTF-8 and adds a byte order mark (BOM) at the start of the file. Every character survives: accents, Chinese, emoji.</li>
+<li style="margin:6px 0;"><b>CSV (Comma delimited)</b> saves in the legacy Windows code page for your region. On US and Western European Windows that is Windows-1252, often labeled "ANSI". Characters that don't exist in it are replaced, usually with a question mark.</li>
+</ul>
+<p>CSV UTF-8 is available in Excel 2016 and later, including Microsoft 365. Excel 2016 only shows it after updates; Excel 2013 and older don't have it.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">Which one to pick</h2>
+<p>Pick based on what will open the file next.</p>
+<ul style="padding-left:20px;margin:0;">
+<li style="margin:6px 0;">Someone will double-click it in Excel: <b>CSV UTF-8</b>. The BOM tells Excel the file is UTF-8, so names like Zoë or São Paulo display correctly.</li>
+<li style="margin:6px 0;">Importing into Google Sheets, Shopify, Mailchimp, HubSpot or most other web apps: <b>CSV UTF-8</b>. Their import pages usually ask for UTF-8.</li>
+<li style="margin:6px 0;">An older system whose instructions say "ANSI" or "Windows-1252": <b>CSV (Comma delimited)</b>.</li>
+<li style="margin:6px 0;">The data is plain English letters and numbers only: either works. Both files will be byte-for-byte the same apart from the BOM.</li>
+</ul>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">The catch with CSV (Comma delimited)</h2>
+<p>Windows-1252 covers Western European accents, but not Polish, Czech, Turkish, Greek, Cyrillic, Asian scripts or emoji. Save a customer list with a Łukasz or a Đorđe in it and those letters come out as ? or as a plain-letter lookalike. Excel often doesn't warn you, so the damage shows up later in a mail merge or a CRM import.</p>
+<p>Once a character is saved as ?, the original is gone. Keep the .xlsx as your master copy.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">The catch with CSV UTF-8</h2>
+<p>The BOM is three invisible bytes. Excel needs them, but some tools treat them as part of the first column name. In Python, the built-in <code>csv</code> module opened with <code>encoding="utf-8"</code> gives you a first column called <code>\ufeffEmail</code> instead of <code>Email</code>, and lookups by name fail. (pandas strips the BOM for you.) Read it with <code>encoding="utf-8-sig"</code>, or hand the tool a UTF-8 file without a BOM.</p>
+<p>A few importers show the same problem as a stray <code>ï»¿</code> before the first header. If you see that, the system wants UTF-8 without a BOM.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">How to check which one a file is</h2>
+<p>Open the CSV in Windows Notepad and look at the status bar at the bottom right. It shows the encoding: "UTF-8 with BOM" means it was saved as CSV UTF-8, "ANSI" means plain CSV, and "UTF-8" means UTF-8 without a BOM (common for exports from websites). If the status bar is hidden, turn it on from the <b>View</b> menu.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">Changing the encoding without Excel</h2>
+<p>Re-saving a CSV through Excel can strip leading zeros from ZIP codes and phone numbers or reformat dates. If you only need a different encoding, it's safer to skip Excel.</p>
+<div style="border:1px solid #e5e7eb;background:#f8fafc;border-radius:12px;padding:14px 16px;margin:16px 0;">
+<p style="margin:0;font-size:15px;"><a href="{{post:tool-en}}" style="color:#2563eb;font-weight:700;">CSV Encoding Converter</a> detects the current encoding and rewrites the file as UTF-8 with or without BOM, without touching the data. It runs in your browser, so the file is never uploaded, and it handles several files at once.</p>
+</div>
+<p>For a single small file, Notepad works too: <b>File &gt; Save As</b>, then pick the encoding from the <b>Encoding</b> list next to the Save button.</p>
+
+<p style="margin:28px 0 0;font-size:14px;color:#6b7280;">If the problem is a CSV that already shows weird characters when you open it, see <a href="https://toolnest-en.blogspot.com/2026/11/excel-csv-weird-characters.html" style="color:#2563eb;">Excel CSV shows weird characters</a>. Questions go to <a href="https://github.com/balohani/toolnest/issues" style="color:#2563eb;">GitHub Issues</a> rather than the comments.</p>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;margin-top:28px;">Other languages: <a href="{{post:guide-ko}}" style="color:#2563eb;">한국어</a> · <a href="{{post:guide-ja}}" style="color:#2563eb;">日本語</a></p>
+
+</div>

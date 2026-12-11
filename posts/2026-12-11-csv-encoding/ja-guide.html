@@ -1,0 +1,43 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.8;color:#1f2937;">
+
+<p>Excelで<b>名前を付けて保存</b>を選ぶと、ファイルの種類にCSVがいくつも並びます。迷いやすいのが<b>CSV UTF-8 (コンマ区切り)</b>と<b>CSV (コンマ区切り)</b>です。どちらもカンマで区切った同じCSVで、違うのは文字コードだけ。ただ、この違いのせいで相手のパソコンで文字化けしたり、システムへの取り込みでエラーになったりします。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">違いをひとことで</h2>
+<ul style="padding-left:20px;margin:0;">
+<li style="margin:6px 0;"><b>CSV UTF-8 (コンマ区切り)</b>:UTF-8で保存し、ファイルの先頭にBOM(UTF-8であることを示す印)を付けます。日本語、外国語、絵文字まですべての文字がそのまま残ります。</li>
+<li style="margin:6px 0;"><b>CSV (コンマ区切り)</b>:日本語のWindowsではShift_JIS(正確にはCP932)で保存します。Shift_JISにない文字は「?」に変わります。</li>
+</ul>
+<p>CSV UTF-8はExcel 2016以降にある形式です。Excel 2016は更新プログラムを適用しないと一覧に出てこず、Excel 2013以前にはありません。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">どちらを選べばいいか</h2>
+<p>決め手は、そのCSVを次に何で開くかです。</p>
+<ul style="padding-left:20px;margin:0;">
+<li style="margin:6px 0;">相手がExcelでダブルクリックして開く:<b>CSV UTF-8</b>。BOMがあるのでExcelがUTF-8と認識し、文字化けしません。</li>
+<li style="margin:6px 0;">Googleスプレッドシートや海外のWebサービスに取り込む:<b>CSV UTF-8</b>。</li>
+<li style="margin:6px 0;">会計ソフト、銀行の総合振込、ネットショップの管理画面など、取り込み手順に「Shift_JIS」「SJIS」と書いてあるシステム:<b>CSV (コンマ区切り)</b>。</li>
+<li style="margin:6px 0;">指定が見当たらないシステム:まず今まで通りのCSV (コンマ区切り)で試し、エラーや文字化けが出たらCSV UTF-8で保存し直すのが早いです。国内の業務システムはShift_JIS前提のものがまだ多いためです。</li>
+</ul>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">CSV (コンマ区切り)で保存するときの注意</h2>
+<p>Shift_JISには常用漢字やかなは含まれていますが、絵文字、ハングル、一部の人名用の漢字は入っていません。たとえば「𠮷野家」の「𠮷」(つちよし)はShift_JISにないので、CSV (コンマ区切り)で保存すると「?」になります。顧客名簿や住所録ではこうした文字が混じりやすく、保存時に警告が出ないことも多いので、取り込んだ後に気づくことになります。</p>
+<p>一度「?」で保存された文字は戻せません。元のExcelファイル(.xlsx)は残しておいてください。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">CSV UTF-8で保存するときの注意</h2>
+<p>Shift_JIS指定のシステムにCSV UTF-8のファイルを取り込むと、日本語が「縺」のような文字に化けるか、取り込み自体がエラーになります。</p>
+<p>また、BOMは目に見えない3バイトで、Excelには必要ですが、一部のプログラムは1列目の見出しの一部として読んでしまいます。Pythonの標準のcsvモジュールで<code>encoding="utf-8"</code>として読むと、1列目の列名の前に見えない文字(\ufeff)が付いて「氏名」列が見つからない、ということが起きます(pandasはBOMを自動で取り除きます)。<code>encoding="utf-8-sig"</code>で読むか、BOMなしのUTF-8に変換してから渡してください。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">保存済みのCSVがどちらか確かめる</h2>
+<p>Windowsのメモ帳でCSVを開くと、右下のステータスバーに文字コードが表示されます。「UTF-8 (BOM 付き)」ならCSV UTF-8で保存したファイル、「ANSI」ならCSV (コンマ区切り)で保存したファイル、「UTF-8」だけならBOMなしのUTF-8です(Webサービスから書き出したCSVによくあります)。ステータスバーが出ていない場合は<b>表示</b>メニューからオンにします。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">Excelを通さずに文字コードだけ変える</h2>
+<p>CSVをExcelで開いて保存し直すと、郵便番号や電話番号の先頭の0が消えたり、日付の形が変わったりすることがあります。文字コードだけ変えたいなら、Excelを通さない方が安全です。</p>
+<div style="border:1px solid #e5e7eb;background:#f8fafc;border-radius:12px;padding:14px 16px;margin:16px 0;">
+<p style="margin:0;font-size:15px;"><a href="{{post:tool-ja}}" style="color:#2563eb;font-weight:700;">CSV文字コード変換</a>にファイルを入れると、今の文字コードを判定してUTF-8(BOM付き・なし)やShift_JISに変換します。中身はそのままで、ファイルはブラウザの外に出ません。Shift_JISにない文字があれば、何行目のどの文字かを表示します。</p>
+</div>
+<p>1ファイルだけならメモ帳でもできます。<b>名前を付けて保存</b>で、下の<b>エンコード</b>(古いWindowsでは「文字コード」)から文字コードを選びます。ファイルが多いと1つずつ開いて保存し直す手間がかかり、大きいファイルは開くだけでも時間がかかります。</p>
+
+<p style="margin:28px 0 0;font-size:14px;color:#6b7280;">CSVを開いた時点で文字化けしている場合は<a href="https://toolnest-jp.blogspot.com/2026/12/blog-post.html" style="color:#2563eb;">ExcelでCSVが文字化けするときの直し方</a>も参考にしてください。質問はコメントではなく<a href="https://github.com/balohani/toolnest/issues" style="color:#2563eb;">GitHub Issues</a>にお願いします。</p>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;margin-top:28px;">Other languages: <a href="{{post:guide-ko}}" style="color:#2563eb;">한국어</a> · <a href="{{post:guide-en}}" style="color:#2563eb;">English</a></p>
+
+</div>

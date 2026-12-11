@@ -1,0 +1,71 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.8;color:#1f2937;">
+
+<div style="border:1px solid #dbeafe;background:#eff6ff;border-radius:12px;padding:16px 18px;margin:0 0 24px;">
+<p style="margin:0 0 6px;"><b>無料</b>・インストール不要・ファイルのアップロードなし(ブラウザ内で処理)</p>
+<p style="margin:0 0 14px;font-size:15px;color:#374151;">文字化けするCSVの文字コードを変換します。UTF-8とShift_JISの相互変換に加えて、Excelでそのまま開ける「BOM付きUTF-8」でも保存できます。</p>
+<a href="#toolnest-csv-encoding" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;">CSV文字コード変換を使う</a>
+</div>
+
+<p>ネットショップの受注CSVをExcelで開いたら「縺ゅ>」のような文字が並んでいた。会計ソフトにCSVを取り込もうとしたら「Shift_JISのファイルを指定してください」と言われた。どちらも中身ではなく文字コードの食い違いが原因です。中身には手を付けず、文字コードだけを変えるツールを作りました。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">主な機能</h2>
+<ul style="padding-left:20px;margin:0 0 8px;">
+<li style="margin:4px 0;">ファイルを入れると今の文字コード(UTF-8、Shift_JIS、EUC-JPなど)を自動で判定し、先頭数行をプレビューします。文字化けして見えるときは手動で選び直せます。</li>
+<li style="margin:4px 0;">UTF-8(BOM付き)、UTF-8(BOMなし)、Shift_JIS(CP932)、韓国語のCP949に変換できます。</li>
+<li style="margin:4px 0;">複数のファイルをまとめて変換できます。</li>
+<li style="margin:4px 0;">Shift_JISにない文字(絵文字など)があれば、どの文字が何行目にあるかを表示します。</li>
+<li style="margin:4px 0;">「〜」と「～」のように見た目が同じでコードが違う文字は、変換先にある方へ自動で置き換えます。</li>
+</ul>
+
+<div id="toolnest-csv-encoding" data-lang="ja" style="margin:24px 0;"></div><script src="https://cdn.jsdelivr.net/gh/balohani/toolnest@5be4ba1bc66bf197a1c9239cddfd483cc892d04c/tools/csv-encoding/csv-encoding.js"></script>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">画面</h2>
+<img src="https://cdn.jsdelivr.net/gh/balohani/toolnest@5be4ba1bc66bf197a1c9239cddfd483cc892d04c/tools/csv-encoding/docs/screen-ja.png" alt="Shift_JISの日本語CSVと韓国語CSVを入れて文字コードを自動判定し、BOM付きUTF-8に変換した画面" style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px;" loading="lazy" />
+<p style="font-size:14px;color:#6b7280;text-align:center;margin:8px 0 0;">Shift_JISと判定された日本語のCSVと、CP949と判定された韓国語のCSVを、どちらもBOM付きUTF-8に変換した例です。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">使い方</h2>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">CSVファイルをドラッグ&ドロップするか、<b>ファイルを選択</b>を押します。複数まとめて選んでもかまいません。</li>
+<li style="margin:6px 0;">ファイルごとのプレビューで日本語が正しく読めるか確認します。文字化けしていたら<b>現在の文字コード</b>を選び直します。</li>
+<li style="margin:6px 0;"><b>変換後の文字コード</b>を選び、<b>文字コードを変換</b>を押します。Excelで開くならUTF-8(BOM付き)、Shift_JIS指定の会計ソフトや管理画面に取り込むならShift_JISです。</li>
+<li style="margin:6px 0;">ファイルごとの<b>ダウンロード</b>、または<b>すべてダウンロード</b>を押します。</li>
+</ol>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">変換結果</h2>
+<p>元のファイル名の後ろに文字コードが付いたCSVが保存されます。<code>受注データ.csv</code>をShift_JISにすると<code>受注データ_sjis.csv</code>、BOM付きUTF-8なら<code>受注データ_utf8-bom.csv</code>です。</p>
+<p>カンマ、ダブルクォーテーション、列の並び、数値などの中身は一切変えません。変わるのは文字コードと、指定した場合の改行コードだけです。</p>
+
+<a href="#toolnest-csv-encoding" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:28px 0;">CSV文字コード変換を使う</a>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">対応ファイルと制限</h2>
+<ul style="padding-left:20px;margin:0;">
+<li style="margin:4px 0;">対応ファイル:.csv、.tsv、.txtなどのテキストファイル。1ファイル200MBまでです。</li>
+<li style="margin:4px 0;">自動判定できる文字コード:UTF-8、BOM付きUTF-8、UTF-16、Shift_JIS、EUC-JP、CP949、Windows-1252。中国語のGB18030とBig5は一覧から手動で選べます。</li>
+<li style="margin:4px 0;">半角カナだけの全銀データのようなファイルも、Shift_JISとして判定できることを確認しています。</li>
+<li style="margin:4px 0;">Shift_JISにない文字(絵文字、ハングルなど)は「?」になります。消したくない場合はUTF-8で保存してください。「髙」「﨑」のようなIBM拡張文字はShift_JIS(CP932)で保存できます。</li>
+<li style="margin:4px 0;">Excelブック(.xlsx)はそのまま入れられません。先にCSVで保存してください。</li>
+<li style="margin:4px 0;">文字化けした状態で上書き保存してしまったファイルは元に戻せません。その時点で元の文字の情報が失われているためです。</li>
+</ul>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">よくある質問</h2>
+<p style="margin:16px 0 4px;font-weight:700;">ファイルはサーバーに送られますか?</p>
+<p style="margin:0;">送られません。変換はいま開いているブラウザの中だけで行います。顧客リストや取引データのCSVを扱うことが多いので、外に出さない作りにしました。</p>
+<p style="margin:16px 0 4px;font-weight:700;">UTF-8とBOM付きUTF-8は何が違いますか?</p>
+<p style="margin:0;">中身は同じで、ファイル先頭に「UTF-8です」という印(3バイト)があるかどうかだけです。WindowsのExcelはこの印がないとCSVをShift_JISとして読むので文字化けします。Excelで開くならBOM付き、システムへの取り込みやプログラム用ならBOMなしが無難です。Excelの保存形式「CSV UTF-8 (コンマ区切り)」と「CSV (コンマ区切り)」の違いは<a href="{{post:guide-ja}}" style="color:#2563eb;">ExcelのCSV UTF-8とCSV(コンマ区切り)の違い</a>にまとめました。</p>
+<p style="margin:16px 0 4px;font-weight:700;">今の文字コードがわかりません。</p>
+<p style="margin:0;">ファイルを入れるだけで大丈夫です。判定結果は一覧に「自動判定」と表示され、プレビューで日本語が読めれば合っています。日本語が数文字しかない短いファイルは判定を誤ることがあるので、プレビューを確認してください。</p>
+<p style="margin:16px 0 4px;font-weight:700;">ExcelでCSVを開くと毎回文字化けします。</p>
+<p style="margin:0;">原因とファイルを変換せずに開く方法は<a href="https://toolnest-jp.blogspot.com/2026/12/blog-post.html" style="color:#2563eb;">ExcelでCSVが文字化けするときの直し方</a>にまとめました。同じファイルを何度も開く場合や人に渡す場合は、BOM付きUTF-8に一度変換しておく方が楽です。</p>
+<p style="margin:20px 0 0;font-size:14px;color:#6b7280;">複数のCSVを1つにまとめたいときは<a href="https://toolnest-jp.blogspot.com/2026/11/excel-merge-files.html" style="color:#2563eb;">Excel・CSVファイル結合ツール</a>も使えます。文字コードが混ざっていても読み込めます。質問や不具合はコメントではなく<a href="https://github.com/balohani/toolnest/issues" style="color:#2563eb;">GitHub Issues</a>にお願いします。</p>
+
+<div style="text-align:center;margin:36px 0 24px;">
+<p style="margin:0 0 10px;font-size:15px;color:#374151;">役に立ったら、コーヒー1杯分の応援をいただけるとうれしいです。</p>
+<a href="https://buymeacoffee.com/balohani" target="_blank" rel="noopener" style="display:inline-block;background:#ffdd00;color:#000;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px;">Buy Me a Coffee</a>
+</div>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;">Other languages: <a href="{{post:tool-ko}}" style="color:#2563eb;">한국어</a> · <a href="{{post:tool-en}}" style="color:#2563eb;">English</a></p>
+
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CSV文字コード変換 (ToolNest)","description":"文字化けするCSVをUTF-8(BOM付き・なし)、Shift_JIS、CP949に変換する無料Webツール。ファイルはブラウザ内だけで処理し、アップロードしません。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","inLanguage":"ja","url":"{{post:tool-ja}}","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+</script>

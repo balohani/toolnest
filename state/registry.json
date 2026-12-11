@@ -107,6 +107,15 @@
           }
         ]
       }
+    },
+    {
+      "slug": "csv-encoding",
+      "name_ko": "CSV 인코딩 변환",
+      "path": "tools/csv-encoding",
+      "embed": "<div id=\"toolnest-csv-encoding\" data-lang=\"ko\"></div><script src=\"https://cdn.jsdelivr.net/gh/balohani/toolnest@5be4ba1bc66bf197a1c9239cddfd483cc892d04c/tools/csv-encoding/csv-encoding.js\"></script>",
+      "status": "drafted",
+      "added": "2026-12-11",
+      "run_id": "2026-12-11-csv-encoding"
     }
   ],
   "rejected_ideas": []

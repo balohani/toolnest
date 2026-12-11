@@ -1,0 +1,71 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.75;color:#1f2937;">
+
+<div style="border:1px solid #dbeafe;background:#eff6ff;border-radius:12px;padding:16px 18px;margin:0 0 24px;">
+<p style="margin:0 0 6px;"><b>Free</b> · nothing to install · no upload (runs in your browser)</p>
+<p style="margin:0 0 14px;font-size:15px;color:#374151;">Convert a CSV file to UTF-8 and fix garbled characters like Ã© or â€™. It can also write UTF-8 with BOM, which Excel opens correctly on a double-click.</p>
+<a href="#toolnest-csv-encoding" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;">Open the CSV encoding converter</a>
+</div>
+
+<p>Two problems come up again and again with CSV files. An import into Shopify, Mailchimp or a CRM fails with "file must be UTF-8 encoded". Or a CSV opens in Excel and every accented name turns into junk: José becomes JosÃ©. In both cases the data is fine. The bytes are just in an encoding the other program did not expect. This tool rewrites the file in the encoding you pick and leaves everything else alone.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">What it does</h2>
+<ul style="padding-left:20px;margin:0 0 8px;">
+<li style="margin:4px 0;">Detects the current encoding (UTF-8, Windows-1252/ANSI, UTF-16 and more) and shows a preview of the first lines. If the preview looks wrong, you can pick another input encoding by hand.</li>
+<li style="margin:4px 0;">Saves as UTF-8 without BOM, UTF-8 with BOM, or the Korean and Japanese Windows encodings (CP949, Shift_JIS).</li>
+<li style="margin:4px 0;">Converts several files in one go.</li>
+<li style="margin:4px 0;">Changes line endings to CRLF (Windows) or LF (Mac/Linux) if you need to.</li>
+<li style="margin:4px 0;">Tells you which characters could not be saved in the target encoding and on which line.</li>
+</ul>
+
+<div id="toolnest-csv-encoding" data-lang="en" style="margin:24px 0;"></div><script src="https://cdn.jsdelivr.net/gh/balohani/toolnest@5be4ba1bc66bf197a1c9239cddfd483cc892d04c/tools/csv-encoding/csv-encoding.js"></script>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">Screenshot</h2>
+<img src="https://cdn.jsdelivr.net/gh/balohani/toolnest@5be4ba1bc66bf197a1c9239cddfd483cc892d04c/tools/csv-encoding/docs/screen-en.png" alt="CSV encoding converter with two files added, their encodings detected automatically, and download buttons for the converted UTF-8 files" style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px;" loading="lazy" />
+<p style="font-size:14px;color:#6b7280;text-align:center;margin:8px 0 0;">Two files with different encodings, both detected and converted in one click.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">How to use it</h2>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">Drop your CSV files on the box or click <b>Choose files</b>.</li>
+<li style="margin:6px 0;">Check the preview under each file. Names and accents should look right. If they don't, change <b>Current encoding</b> until they do.</li>
+<li style="margin:6px 0;">Under <b>Convert to</b>, pick UTF-8 for uploads to web apps, or UTF-8 with BOM if people will open the file in Excel. Then click <b>Convert encoding</b>.</li>
+<li style="margin:6px 0;">Click <b>Download</b> under each file, or <b>Download all</b>.</li>
+</ol>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">What you get</h2>
+<p>A new CSV with the encoding added to the name: <code>contacts.csv</code> becomes <code>contacts_utf8.csv</code> or <code>contacts_utf8-bom.csv</code>.</p>
+<p>Commas, quotes, columns and numbers are not touched. Only the encoding changes, plus the line endings if you chose to change them.</p>
+
+<a href="#toolnest-csv-encoding" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:28px 0;">Open the CSV encoding converter</a>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">Supported files and limits</h2>
+<ul style="padding-left:20px;margin:0;">
+<li style="margin:4px 0;">Text files: .csv, .tsv, .txt. Up to 200 MB per file.</li>
+<li style="margin:4px 0;">Detected automatically: UTF-8, UTF-8 with BOM, UTF-16, Windows-1252, Shift_JIS, EUC-JP, CP949 (Korean). GB18030 and Big5 (Chinese) can be picked from the list.</li>
+<li style="margin:4px 0;">Excel workbooks (.xlsx) are not accepted. Save the sheet as CSV first.</li>
+<li style="margin:4px 0;">A file that was already saved with broken characters cannot be repaired. Once Excel opens a file wrongly and you save it again, the original characters are gone.</li>
+<li style="margin:4px 0;">If one file mixes two encodings (for example, rows pasted together from two exports), no single setting will read every row correctly.</li>
+<li style="margin:4px 0;">A 13 MB CSV with 200,000 rows converted in well under a second in Chrome.</li>
+</ul>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">FAQ</h2>
+<p style="margin:16px 0 4px;font-weight:700;">Is my file uploaded anywhere?</p>
+<p style="margin:0;">No. The conversion happens inside the browser tab you're reading this in. CSV exports are often customer lists or bank data, so nothing is sent to a server.</p>
+<p style="margin:16px 0 4px;font-weight:700;">UTF-8 or UTF-8 with BOM: which one do I need?</p>
+<p style="margin:0;">The BOM is three invisible bytes at the start that mark the file as UTF-8. Excel on Windows needs it; without it, Excel reads the CSV in the old Windows encoding and accents break. Most import tools and scripts are happy either way, but a few show the BOM as stray characters in the first column header. Excel: with BOM. Uploads and code: without. The difference between Excel's own "CSV UTF-8" and "CSV" save options is explained in <a href="{{post:guide-en}}" style="color:#2563eb;">CSV UTF-8 vs CSV (Comma delimited) in Excel</a>.</p>
+<p style="margin:16px 0 4px;font-weight:700;">I don't know what encoding my file is in.</p>
+<p style="margin:0;">You don't need to. Add the file and the detected encoding is marked "detected" in the list. If the preview reads correctly, the guess was right. Very short files with only one or two accented letters are the hardest to guess, so check the preview.</p>
+<p style="margin:16px 0 4px;font-weight:700;">Excel shows weird characters every time I open a CSV.</p>
+<p style="margin:0;">Why it happens, and how to open the file without converting it, is covered in <a href="https://toolnest-en.blogspot.com/2026/11/excel-csv-weird-characters.html" style="color:#2563eb;">Excel CSV shows weird characters</a>. If you send the file to other people, converting it once to UTF-8 with BOM saves everyone that step.</p>
+<p style="margin:20px 0 0;font-size:14px;color:#6b7280;">Need to combine several CSV exports into one? <a href="https://toolnest-en.blogspot.com/2026/11/merge-excel-files.html" style="color:#2563eb;">Merge Excel and CSV files</a> reads mixed encodings too. Questions and bug reports go to <a href="https://github.com/balohani/toolnest/issues" style="color:#2563eb;">GitHub Issues</a> rather than the comments.</p>
+
+<div style="text-align:center;margin:36px 0 24px;">
+<p style="margin:0 0 10px;font-size:15px;color:#374151;">If this saved you some time, you can buy me a coffee.</p>
+<a href="https://buymeacoffee.com/balohani" target="_blank" rel="noopener" style="display:inline-block;background:#ffdd00;color:#000;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px;">Buy Me a Coffee</a>
+</div>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;">Other languages: <a href="{{post:tool-ko}}" style="color:#2563eb;">한국어</a> · <a href="{{post:tool-ja}}" style="color:#2563eb;">日本語</a></p>
+
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CSV Encoding Converter (ToolNest)","description":"Free web tool that converts CSV files to UTF-8, UTF-8 with BOM, CP949 or Shift_JIS to fix garbled characters. Files are processed in the browser and never uploaded.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","inLanguage":"en","url":"{{post:tool-en}}","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>

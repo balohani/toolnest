@@ -1,0 +1,71 @@
+{
+ "run_id": "2026-12-11-csv-encoding",
+ "items": [
+  {
+   "key": "tool",
+   "lang": "ko",
+   "file": "ko-tool.html",
+   "slug": "csv-encoding",
+   "title": "CSV 인코딩 변환: 한글 깨짐 해결, UTF-8 ↔ EUC-KR(CP949) (무료, 업로드 없음)",
+   "labels": [
+    "엑셀",
+    "무료 도구"
+   ]
+  },
+  {
+   "key": "tool",
+   "lang": "en",
+   "file": "en-tool.html",
+   "slug": "csv-encoding",
+   "title": "CSV Encoding Converter: Convert CSV to UTF-8 and Fix Garbled Characters (Free)",
+   "labels": [
+    "Excel",
+    "Free tools"
+   ]
+  },
+  {
+   "key": "tool",
+   "lang": "ja",
+   "file": "ja-tool.html",
+   "slug": "csv-encoding",
+   "title": "CSV文字コード変換|文字化けを直すUTF-8・Shift_JIS変換(無料)",
+   "labels": [
+    "Excel",
+    "無料ツール"
+   ]
+  },
+  {
+   "key": "guide",
+   "lang": "ko",
+   "file": "ko-guide.html",
+   "slug": "csv-utf8-vs-csv",
+   "title": "엑셀 CSV UTF-8과 CSV(쉼표로 구분) 차이: 언제 무엇으로 저장할까",
+   "labels": [
+    "엑셀",
+    "CSV"
+   ]
+  },
+  {
+   "key": "guide",
+   "lang": "en",
+   "file": "en-guide.html",
+   "slug": "csv-utf8-vs-csv",
+   "title": "CSV UTF-8 vs CSV (Comma delimited) in Excel: Which One to Use",
+   "labels": [
+    "Excel",
+    "CSV"
+   ]
+  },
+  {
+   "key": "guide",
+   "lang": "ja",
+   "file": "ja-guide.html",
+   "slug": "csv-utf8-vs-csv",
+   "title": "ExcelのCSV UTF-8とCSV(コンマ区切り)の違い|どちらで保存するか",
+   "labels": [
+    "Excel",
+    "CSV"
+   ]
+  }
+ ]
+}
