@@ -166,5 +166,55 @@
       "edit_url": "https://www.blogger.com/blog/post/edit/1739373568154005416/3569344515038380636",
       "url": "https://toolnest-jp.blogspot.com/2026/12/import-vcf-contacts.html"
     }
+  },
+  "2026-12-11-csv-encoding": {
+    "tool-ko": {
+      "blog_id": "551660516564118654",
+      "post_id": "153085567440029416",
+      "status": "draft",
+      "slug": "csv-encoding",
+      "title": "CSV 인코딩 변환: 한글 깨짐 해결, UTF-8 ↔ EUC-KR(CP949) (무료, 업로드 없음)",
+      "edit_url": "https://www.blogger.com/blog/post/edit/551660516564118654/153085567440029416"
+    },
+    "tool-en": {
+      "blog_id": "2899825018079566518",
+      "post_id": "4548426387527111599",
+      "status": "draft",
+      "slug": "csv-encoding",
+      "title": "CSV Encoding Converter: Convert CSV to UTF-8 and Fix Garbled Characters (Free)",
+      "edit_url": "https://www.blogger.com/blog/post/edit/2899825018079566518/4548426387527111599"
+    },
+    "tool-ja": {
+      "blog_id": "1739373568154005416",
+      "post_id": "8123073489109975092",
+      "status": "draft",
+      "slug": "csv-encoding",
+      "title": "CSV文字コード変換|文字化けを直すUTF-8・Shift_JIS変換(無料)",
+      "edit_url": "https://www.blogger.com/blog/post/edit/1739373568154005416/8123073489109975092"
+    },
+    "guide-ko": {
+      "blog_id": "551660516564118654",
+      "post_id": "2655975013180601069",
+      "status": "draft",
+      "slug": "csv-utf8-vs-csv",
+      "title": "엑셀 CSV UTF-8과 CSV(쉼표로 구분) 차이: 언제 무엇으로 저장할까",
+      "edit_url": "https://www.blogger.com/blog/post/edit/551660516564118654/2655975013180601069"
+    },
+    "guide-en": {
+      "blog_id": "2899825018079566518",
+      "post_id": "5516956490514040082",
+      "status": "draft",
+      "slug": "csv-utf8-vs-csv",
+      "title": "CSV UTF-8 vs CSV (Comma delimited) in Excel: Which One to Use",
+      "edit_url": "https://www.blogger.com/blog/post/edit/2899825018079566518/5516956490514040082"
+    },
+    "guide-ja": {
+      "blog_id": "1739373568154005416",
+      "post_id": "2658165270969509809",
+      "status": "draft",
+      "slug": "csv-utf8-vs-csv",
+      "title": "ExcelのCSV UTF-8とCSV(コンマ区切り)の違い|どちらで保存するか",
+      "edit_url": "https://www.blogger.com/blog/post/edit/1739373568154005416/2658165270969509809"
+    }
   }
 }
