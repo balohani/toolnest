@@ -87,6 +87,37 @@ Rules:
 ```
 Tool and guide use different slugs. The same slug is used across the three languages.
 
+### 3b. Natural sentences (준환 확정, 2026-12-14; same rules as extra/holyfather/RUNBOOK.md)
+
+The banned phrases in `humanizer` and `toolnest-post` are examples, not the whole list. Most awkward
+sentences are not on any list. Do not judge "no listed phrase, so it passes". The test is one question:
+**would a person actually say this out loud to a friend who just found this tool?** If not, rewrite it.
+
+The biggest cause of awkward sentences is the skeleton of a source sentence surviving in another
+language (English "hit hardest" -> Korean "가장 아팠다", "price in" -> "가격에 넣다"). So:
+- Write each language from a short fact memo (what the tool does, limits, numbers, steps), not by
+  translating or polishing another language's version or an English source article.
+- While writing, check every sentence: is a non-person (the tool, the file, the data, the market,
+  the news) doing something only a person does (asks, shows, knows, is hurt, did a job)? If so, say
+  what actually happens instead.
+- Korean: no habitual comma after a connective ending ("변환하고, 저장합니다", "편하지만, 느립니다").
+  Keep it only where a long sentence needs a breath.
+- Only call an expression "common" after checking real native articles with search.
+
+After writing all six files, run an **independent sentence review** before step 4. Spawn fresh agents
+and give them only the post text (HTML tags removed). Do not give them this file, the skills, or the
+rules above: a reviewer who knows the rule list only looks for the list. Two agents in total:
+one for the two Korean posts, one for the four English and Japanese posts. Use this prompt as is
+(for EN/JA replace the first sentence with "Below are English and Japanese blog posts about a free
+browser tool; judge each as a native reader of that language", and keep the rest in Korean):
+
+> 아래는 무료 브라우저 툴을 소개하는 한국어 블로그 글입니다. 독자는 검색으로 처음 들어온 일반인이고 휴대폰으로 읽습니다. 한 문장씩 소리 내어 읽는다고 생각하고, 읽다가 조금이라도 걸리는 문장을 빠짐없이 찾아 주세요. 영어 표현을 옮긴 것 같은 문장(특히 툴·파일·데이터처럼 사람이 아닌 것이 사람처럼 묻거나 보여 주거나 아는 문장), 사람이 말로는 안 하는 표현, 뜻이 한 번에 안 들어오는 문장, 무엇을 가리키는지 모호한 문장, 같은 말을 되풀이하는 마무리 문장, 딱딱한 문어체를 모두 포함합니다. 사소해 보여도 적어 주세요. 각 문장마다 (1) 원문 그대로, (2) 왜 걸리는지 한 줄, (3) 숫자·기능·사실은 그대로 둔 고친 문장을 주세요. 걸리는 문장이 없으면 없다고 하지 말고, 그래도 가장 덜 자연스러운 문장 세 개를 골라 주세요.
+
+Then decide each suggestion: read the rewrite aloud; take it if it is easier and not longer, drop it if
+it only gets longer, drop anything that changes a fact. Any fact mismatch the reviewer notices
+(post vs. what the tool really does, numbers that disagree) must be checked and fixed.
+Put the result in the report's 문장 검수 line.
+
 ## 4. Self-check before pushing
 
 - Every fact in the posts matches what the tool actually does (features, limits, file types).
@@ -115,6 +146,7 @@ Tool and guide use different slugs. The same slug is used across the three langu
 툴 글: <글 내용 요약 1줄>
 가이드 글: <가이드 주제와 내용 요약 1줄>
 테스트: 통과 / 문제 있음(<한 줄>)
+문장 검수: 한국어 <지적 N, 반영 M> / 영어·일본어 <지적 N, 반영 M>, 대표 예시 1개
 확인 필요: <영어·일본어 등 애매한 점이 있으면 한 줄, 없으면 "없음">
 
 임시저장 글
