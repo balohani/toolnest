@@ -263,6 +263,14 @@
       "slug": "excel-address-formula",
       "title": "How to Separate City, State and ZIP from an Address in Excel",
       "edit_url": "https://www.blogger.com/blog/post/edit/2899825018079566518/2926798206771565661"
+    },
+    "guide-ja": {
+      "blog_id": "1739373568154005416",
+      "post_id": "9028209837934798965",
+      "status": "draft",
+      "slug": "excel-address-formula",
+      "title": "Excelで住所から都道府県・市区町村を抽出する関数",
+      "edit_url": "https://www.blogger.com/blog/post/edit/1739373568154005416/9028209837934798965"
     }
   }
 }
