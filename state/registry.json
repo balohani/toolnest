@@ -137,9 +137,24 @@
       "name_ko": "주소 나누기",
       "path": "tools/address-split",
       "embed": "<div id=\"toolnest-address-split\" data-lang=\"ko\"></div><script src=\"https://cdn.jsdelivr.net/gh/balohani/toolnest@c06a9df2aeb90b413b16126f8714ba5cd996ebdf/tools/address-split/address-split.js\"></script>",
-      "status": "drafted",
+      "status": "published",
       "added": "2026-12-15",
-      "run_id": "2026-12-15-address-split"
+      "run_id": "2026-12-15-address-split",
+      "posts": {
+        "tool": {
+          "ko": "https://toolnest-kr.blogspot.com/2026/12/address-split.html",
+          "en": "https://toolnest-en.blogspot.com/2026/12/address-split.html",
+          "ja": "https://toolnest-jp.blogspot.com/2026/12/address-split.html"
+        },
+        "guides": [
+          {
+            "topic": "엑셀 함수로 주소 나누기",
+            "ko": "https://toolnest-kr.blogspot.com/2026/12/excel-address-formula.html",
+            "en": "https://toolnest-en.blogspot.com/2026/12/excel-address-formula.html",
+            "ja": "https://toolnest-jp.blogspot.com/2026/12/excel-address-formula.html"
+          }
+        ]
+      }
     }
   ],
   "rejected_ideas": []
