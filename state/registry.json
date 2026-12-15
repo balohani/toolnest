@@ -131,6 +131,15 @@
           }
         ]
       }
+    },
+    {
+      "slug": "address-split",
+      "name_ko": "주소 나누기",
+      "path": "tools/address-split",
+      "embed": "<div id=\"toolnest-address-split\" data-lang=\"ko\"></div><script src=\"https://cdn.jsdelivr.net/gh/balohani/toolnest@c06a9df2aeb90b413b16126f8714ba5cd996ebdf/tools/address-split/address-split.js\"></script>",
+      "status": "drafted",
+      "added": "2026-12-15",
+      "run_id": "2026-12-15-address-split"
     }
   ],
   "rejected_ideas": []

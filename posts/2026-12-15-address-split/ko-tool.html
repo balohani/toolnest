@@ -1,0 +1,73 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.75;color:#1f2937;word-break:keep-all;">
+
+<div style="border:1px solid #dbeafe;background:#eff6ff;border-radius:12px;padding:16px 18px;margin:0 0 24px;">
+<p style="margin:0 0 6px;"><b>무료</b> · 설치 없음 · 파일 업로드 없음 (브라우저 안에서만 처리)</p>
+<p style="margin:0 0 14px;font-size:15px;color:#374151;">엑셀 한 칸에 통째로 들어 있는 주소를 시도, 시군구, 읍면동, 도로명, 번지·건물번호, 상세주소 열로 나눕니다. 시도가 빠진 주소는 시군구 이름으로 시도를 찾아 채웁니다.</p>
+<a href="#toolnest-address-split" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;">주소 나누기 바로 쓰기</a>
+</div>
+
+<p>고객 명단이나 주문 내역을 지역별로 세려면 시도와 시군구가 각각 따로 한 칸씩 있어야 합니다. 그런데 받은 파일에는 보통 "서울특별시 강남구 테헤란로 152, 10층"처럼 주소가 한 칸에 다 들어 있습니다. 함수로 띄어쓰기마다 잘라 봐도 "수원시 영통구"처럼 시군구가 두 단어인 주소나 "서울"과 "서울특별시"가 섞여 있는 주소에서는 결과가 틀어집니다. 이런 경우까지 처리하도록 주소 나누기 도구를 만들었습니다.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">주요 기능</h2>
+<ul style="padding-left:20px;margin:0 0 8px;">
+<li style="margin:4px 0;">주소를 시도, 시군구, 읍면동, 도로명, 번지·건물번호, 상세주소로 나눕니다. 주소 앞에 우편번호가 붙어 있으면 우편번호 열도 만듭니다.</li>
+<li style="margin:4px 0;">"수원시 영통구", "성남시 분당구"처럼 시와 구가 함께 있는 주소는 두 단어를 모두 시군구 칸에 넣습니다.</li>
+<li style="margin:4px 0;">"서울", "서울시", "경기", "강원도", "전라북도"처럼 줄여 쓰거나 예전 이름으로 적은 시도도 제대로 처리합니다. 결과에 쓸 시도 이름은 정식 이름(서울특별시, 강원특별자치도), 짧은 이름(서울, 강원), 원래 적힌 그대로 중에서 고를 수 있습니다.</li>
+<li style="margin:4px 0;">"수원시 팔달구 …"처럼 시도가 빠진 주소는 경기도를 채워 넣고 '확인' 열에 "시도 추정"이라고 적습니다. 중구, 고성군처럼 같은 이름이 여러 시도에 있으면 시도를 비워 두고 '확인' 열에 "일부만 인식"이라고 적습니다.</li>
+<li style="margin:4px 0;">엑셀 파일을 넣으면 시트 맨 오른쪽에 새 열을 붙입니다. 원래 있던 칸, 수식, 서식, 다른 시트는 그대로 남습니다. 주소 몇 개만 붙여 넣어 바로 나눌 수도 있습니다.</li>
+</ul>
+
+<div id="toolnest-address-split" data-lang="ko" style="margin:24px 0;"></div><script src="https://cdn.jsdelivr.net/gh/balohani/toolnest@c06a9df2aeb90b413b16126f8714ba5cd996ebdf/tools/address-split/address-split.js"></script>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">화면</h2>
+<img src="https://cdn.jsdelivr.net/gh/balohani/toolnest@c06a9df2aeb90b413b16126f8714ba5cd996ebdf/tools/address-split/docs/file-ko.png" alt="고객 명단 엑셀 파일을 넣고 주소 열을 시도, 시군구, 읍면동, 도로명, 번지로 나눈 결과 화면" style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px;" loading="lazy" />
+<p style="font-size:14px;color:#6b7280;text-align:center;margin:8px 0 0;">엑셀 파일을 넣으면 주소 열이 자동으로 잡히고, 나눈 결과 중 앞의 몇 줄을 미리 볼 수 있습니다.</p>
+<img src="https://cdn.jsdelivr.net/gh/balohani/toolnest@c06a9df2aeb90b413b16126f8714ba5cd996ebdf/tools/address-split/docs/paste-ko.png" alt="주소 네 줄을 붙여 넣고 나눈 화면. 시도가 빠진 주소는 시도 추정, 주소가 아닌 글은 인식 못함으로 표시됨" style="display:block;width:100%;max-width:420px;height:auto;margin:20px auto 0;border:1px solid #e5e7eb;border-radius:10px;" loading="lazy" />
+<p style="font-size:14px;color:#6b7280;text-align:center;margin:8px 0 0;">주소를 붙여 넣었을 때 화면입니다. 시도가 빠진 "수원시 팔달구 효원로 241"의 시도 칸에 경기도가 들어갔습니다.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">사용 방법</h2>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">엑셀이나 CSV 파일을 끌어다 놓거나 <b>파일 선택</b>을 누릅니다. 주소 몇 개만 나눌 거라면 <b>주소 붙여넣기</b> 탭에 한 줄에 하나씩 넣습니다.</li>
+<li style="margin:6px 0;">자동으로 잡힌 <b>주소가 있는 열</b>이 맞는지 확인합니다. 도구는 머리글에 '주소'가 들어간 열을 먼저 잡고, 그런 열이 없으면 주소처럼 생긴 값이 가장 많은 열을 잡습니다.</li>
+<li style="margin:6px 0;"><b>추가할 열</b>에서 필요 없는 항목은 체크를 해제합니다. 지역별로 세기만 할 거라면 시도와 시군구만 남겨도 됩니다.</li>
+<li style="margin:6px 0;"><b>주소 나누기</b>를 누른 다음 <b>결과 파일 다운로드</b>를 누릅니다. 붙여 넣은 주소라면 <b>결과 복사</b> 버튼으로 복사해 엑셀에 바로 붙이거나 <b>엑셀 파일로 저장</b>을 누릅니다.</li>
+</ol>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">결과물</h2>
+<p>원래 파일 이름 뒤에 <code>_주소분리</code>가 붙은 엑셀 파일(.xlsx)이 저장됩니다. 파일 형식을 CSV로 고르면 엑셀에서 열어도 한글이 깨지지 않도록 UTF-8(BOM 포함)로 저장됩니다.</p>
+<p>새 열의 머리글에는 '시도', '시군구' 같은 제목이 붙습니다. 시도를 추정했거나 일부만 나눈 줄은 마지막 '확인' 열에 따로 적힙니다. 화면에는 전체 몇 건 중 몇 건이 문제없이 나뉘었는지와 주소가 많은 시도 상위 10곳이 나옵니다.</p>
+
+<a href="#toolnest-address-split" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:28px 0;">주소 나누기 바로 쓰기</a>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">지원 파일과 제한</h2>
+<ul style="padding-left:20px;margin:0;">
+<li style="margin:4px 0;">넣을 수 있는 파일: .xlsx, .xlsm, .csv, .tsv, .txt. CSV는 UTF-8 파일과 CP949(EUC-KR) 파일 모두 한글이 깨지지 않게 읽어 들입니다.</li>
+<li style="margin:4px 0;">옛날 .xls 파일은 엑셀에서 .xlsx로 다시 저장한 뒤 넣어 주세요. .xlsm 파일은 결과가 .xlsx로 저장되므로 매크로는 빠집니다.</li>
+<li style="margin:4px 0;">주소는 띄어쓰기를 기준으로 정해 둔 규칙대로 나눕니다. 실제로 있는 주소인지는 확인하지 않으니 '확인' 열에 표시된 줄은 눈으로 한 번 훑어봐 주세요.</li>
+<li style="margin:4px 0;">"테헤란로152"처럼 도로명과 번호가 붙어 있어도 따로 나눕니다. "서울강남구테헤란로"처럼 전부 붙여 쓴 주소는 나누지 못합니다.</li>
+<li style="margin:4px 0;">크롬에서 주소 10만 건을 나누는 데 1초도 안 걸렸습니다. 다만 엑셀 파일이 크면 읽고 저장하는 데 시간이 좀 더 걸립니다.</li>
+<li style="margin:4px 0;">일본 주소(都道府県, 市区町村)와 미국 주소(City, State, ZIP)도 나눕니다. 어느 나라 주소인지는 자동으로 정해지고, 필요하면 직접 고를 수도 있습니다.</li>
+</ul>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">자주 묻는 질문</h2>
+<p style="margin:16px 0 4px;font-weight:700;">고객 주소가 서버로 올라가나요?</p>
+<p style="margin:0;">아니요. 파일을 읽고 나누고 저장하는 과정이 모두 지금 보고 계신 브라우저 안에서 끝납니다. 주소 파일에는 개인정보가 들어 있는 경우가 많아서 어디로도 보내지 않도록 만들었습니다.</p>
+<p style="margin:16px 0 4px;font-weight:700;">엑셀 함수로는 안 되나요?</p>
+<p style="margin:0;">주소 형식이 고르다면 LEFT, FIND, TEXTSPLIT 같은 함수로도 나눌 수 있습니다. 쓸 수 있는 수식과 결과가 틀어지는 주소는 <a href="{{post:guide-ko}}" style="color:#2563eb;">엑셀 함수로 주소에서 시도·시군구 분리하기</a> 글에 정리해 두었습니다.</p>
+<p style="margin:16px 0 4px;font-weight:700;">"세종특별자치시" 주소는 왜 시군구가 비어 있나요?</p>
+<p style="margin:0;">세종시에는 시군구가 없어서 비워 두는 것이 맞습니다. 세종시 주소는 시도 다음에 바로 읍면동이나 도로명이 옵니다.</p>
+<p style="margin:16px 0 4px;font-weight:700;">나눈 결과로 지역별 고객 수를 세려면 어떻게 하나요?</p>
+<p style="margin:0;">결과 파일에서 표를 선택하고 <b>삽입 → 피벗 테이블</b>로 피벗 테이블을 만든 다음 '시도'나 '시군구'를 행 영역에 넣으면 됩니다. 시도 표기를 '정식 이름'으로 해 두면 "서울"과 "서울특별시"를 다른 지역으로 따로 세는 일이 없습니다.</p>
+<p style="margin:20px 0 0;font-size:14px;color:#6b7280;">시도마다 파일을 따로 만들어야 한다면 <a href="https://toolnest-kr.blogspot.com/2026/12/excel-split.html" style="color:#2563eb;">엑셀 파일 나누기</a> 도구에서 '시도' 열을 기준으로 쪼개면 됩니다. 궁금한 점이나 오류는 댓글 대신 <a href="https://github.com/balohani/toolnest/issues" style="color:#2563eb;">GitHub Issues</a>에 남겨 주시기 바랍니다.</p>
+
+<div style="text-align:center;margin:36px 0 24px;">
+<p style="margin:0 0 10px;font-size:15px;color:#374151;">도움이 됐다면 커피 한 잔으로 응원해 주시면 큰 힘이 됩니다.</p>
+<a href="https://buymeacoffee.com/balohani" target="_blank" rel="noopener" style="display:inline-block;background:#ffdd00;color:#000;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px;">Buy Me a Coffee</a>
+</div>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;">Other languages: <a href="{{post:tool-en}}" style="color:#2563eb;">English</a> · <a href="{{post:tool-ja}}" style="color:#2563eb;">日本語</a></p>
+
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"주소 나누기 (ToolNest)","description":"엑셀·CSV의 주소 열을 시도, 시군구, 읍면동, 도로명, 번지, 상세주소로 나누는 무료 웹 도구. 파일은 브라우저 안에서만 처리됩니다.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","inLanguage":"ko","url":"{{post:tool-ko}}","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
+</script>

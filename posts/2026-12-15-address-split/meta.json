@@ -1,0 +1,71 @@
+{
+ "run_id": "2026-12-15-address-split",
+ "items": [
+  {
+   "key": "tool",
+   "lang": "ko",
+   "file": "ko-tool.html",
+   "slug": "address-split",
+   "title": "엑셀 주소 나누기: 시도·시군구·상세주소 분리 (무료, 업로드 없음)",
+   "labels": [
+    "엑셀",
+    "무료 도구"
+   ]
+  },
+  {
+   "key": "tool",
+   "lang": "en",
+   "file": "en-tool.html",
+   "slug": "address-split",
+   "title": "Split Addresses in Excel into Street, City, State and ZIP (Free Tool)",
+   "labels": [
+    "Excel",
+    "Free tools"
+   ]
+  },
+  {
+   "key": "tool",
+   "lang": "ja",
+   "file": "ja-tool.html",
+   "slug": "address-split",
+   "title": "住所分割ツール|Excelの住所を都道府県・市区町村・番地に分ける(無料)",
+   "labels": [
+    "Excel",
+    "無料ツール"
+   ]
+  },
+  {
+   "key": "guide",
+   "lang": "ko",
+   "file": "ko-guide.html",
+   "slug": "excel-address-formula",
+   "title": "엑셀 함수로 주소에서 시도·시군구 분리하기 (LEFT·FIND, TEXTBEFORE)",
+   "labels": [
+    "엑셀",
+    "엑셀 함수"
+   ]
+  },
+  {
+   "key": "guide",
+   "lang": "en",
+   "file": "en-guide.html",
+   "slug": "excel-address-formula",
+   "title": "How to Separate City, State and ZIP from an Address in Excel",
+   "labels": [
+    "Excel",
+    "Excel formulas"
+   ]
+  },
+  {
+   "key": "guide",
+   "lang": "ja",
+   "file": "ja-guide.html",
+   "slug": "excel-address-formula",
+   "title": "Excelで住所から都道府県・市区町村を抽出する関数",
+   "labels": [
+    "Excel",
+    "Excel関数"
+   ]
+  }
+ ]
+}

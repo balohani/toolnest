@@ -1,0 +1,47 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.75;color:#1f2937;">
+
+<p>There are three ways to pull the city, state and ZIP out of a full address in Excel: Text to Columns, formulas, and Flash Fill. All three work when every address follows the same pattern, and each one breaks in its own way when the addresses don't. The examples below assume cell A2 holds <code>123 Main St, Springfield, IL 62704</code>.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">Method 1: Text to Columns</h2>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">Insert a few empty columns to the right of the address column, so the split doesn't overwrite your data.</li>
+<li style="margin:6px 0;">Select the address column and go to <b>Data → Text to Columns</b>.</li>
+<li style="margin:6px 0;">Choose <b>Delimited</b>, click <b>Next</b>, tick <b>Comma</b>, and click <b>Finish</b>.</li>
+</ol>
+<p>You get three columns: "123 Main St", " Springfield" and " IL 62704". State and ZIP are still stuck together, and the last two cells start with a space. Clean both columns with <code>=TRIM()</code>, then run Text to Columns once more on the state-and-ZIP column with <b>Space</b> ticked.</p>
+<p>Text to Columns replaces your original column, so copy it first if you want to keep the full address.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">Method 2: TEXTBEFORE and TEXTAFTER (Excel for Microsoft 365)</h2>
+<p>These count commas from the end of the address, because the end (city, state, ZIP) always follows the same pattern. That way a suite number in the middle doesn't throw them off.</p>
+<pre style="background:#f1f5f9;border-radius:8px;padding:10px 12px;font-size:14px;overflow-x:auto;white-space:pre;">Street: =TEXTBEFORE(A2,", ",-2)
+City:   =TEXTBEFORE(TEXTAFTER(A2,", ",-2),",")
+State:  =TEXTBEFORE(TEXTAFTER(A2,", ",-1)," ")
+ZIP:    =TEXTAFTER(A2," ",-1)</pre>
+<p>A negative number means "count from the end": <code>-2</code> is the second-to-last comma. For <code>350 5th Ave, Suite 3000, New York, NY 10118</code> they return Street "350 5th Ave, Suite 3000", City "New York", State "NY" and ZIP "10118".</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">Method 3: RIGHT and MID (any Excel version)</h2>
+<p>Older versions don't have TEXTBEFORE. If every address ends with a two-letter state and a five-digit ZIP, you can count characters from the right:</p>
+<pre style="background:#f1f5f9;border-radius:8px;padding:10px 12px;font-size:14px;overflow-x:auto;white-space:pre;">ZIP:   =RIGHT(A2,5)
+State: =MID(A2,LEN(A2)-7,2)</pre>
+<p>These rely on the last eight characters looking exactly like <code>IL 62704</code>. A ZIP+4 code or an extra space at the end shifts everything.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">Flash Fill</h2>
+<p>Type the city for the first row by hand in the next column, then press <b>Ctrl+E</b> (or <b>Data → Flash Fill</b>). Excel guesses the pattern and fills the rest. It's quick for a tidy list, but it won't warn you when it guesses wrong, so scroll through the result before you rely on it.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">Addresses that break these methods</h2>
+<ul style="padding-left:20px;margin:0;">
+<li style="margin:6px 0;">No commas at all: <code>1600 Amphitheatre Pkwy Mountain View CA 94043</code>. Nothing marks where the street ends and the city begins.</li>
+<li style="margin:6px 0;">Full state names: <code>Burbank, California 91521</code>. The state isn't two letters, so the RIGHT and MID formulas miss it.</li>
+<li style="margin:6px 0;">ZIP+4 codes like <code>62704-1234</code>, which break the RIGHT(A2,5) formula.</li>
+<li style="margin:6px 0;">A country at the end: in <code>..., IL 62704, USA</code> the extra ", USA" shifts every comma count by one.</li>
+<li style="margin:6px 0;">Apartment numbers written in different places: "Apt 4B" before the comma in one row, "Suite 3000" as its own comma part in another.</li>
+</ul>
+<p>In a real export a few of these usually turn up together, so a formula that works on the first 20 rows can still go wrong on row 2,000.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">Splitting messy lists without formulas</h2>
+<p>If your list mixes these formats, try the <a href="{{post:tool-en}}" style="color:#2563eb;">free address splitter</a>. It reads addresses with or without commas, accepts state names or codes, keeps ZIP+4, puts Apt/Suite numbers in their own column, and marks the rows it couldn't fully split. The file stays in your browser.</p>
+<p>Once you have a State column, you can also <a href="https://toolnest-en.blogspot.com/2026/12/excel-split.html" style="color:#2563eb;">split the workbook into one file per state</a>.</p>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;margin-top:32px;">Other languages: <a href="{{post:guide-ko}}" style="color:#2563eb;">한국어</a> · <a href="{{post:guide-ja}}" style="color:#2563eb;">日本語</a></p>
+
+</div>

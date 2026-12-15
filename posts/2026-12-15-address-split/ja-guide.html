@@ -1,0 +1,39 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.8;color:#1f2937;">
+
+<p>Excelで住所から都道府県を取り出すのは、IF・MID・LEFTを組み合わせた式1つでできます。手間がかかるのは市区町村のほうです。日本の住所には区切りのスペースがなく、名前の途中に「市」や「町」が入る市町村もあるからです。ここでは、A2セルに <code>東京都千代田区丸の内1-9-1</code> が入っている前提で、都道府県、残りの住所、市区町村の順に取り出します。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">都道府県を取り出す</h2>
+<pre style="background:#f1f5f9;border-radius:8px;padding:10px 12px;font-size:14px;overflow-x:auto;white-space:pre;">=IF(MID(A2,4,1)="県",LEFT(A2,4),LEFT(A2,3))</pre>
+<p>47都道府県のうち4文字なのは神奈川県、和歌山県、鹿児島県の3つだけで、残りはすべて3文字です。4文字目が「県」なら4文字、それ以外は3文字を取り出します。結果は <code>東京都</code> です。</p>
+<p>住所の先頭に郵便番号や空白があると、この式の結果がずれます。郵便番号は先に別の列へ分けておき、<code>=TRIM(A2)</code> で前後の空白を消してから使ってください。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">都道府県より後ろを取り出す</h2>
+<p>B2に都道府県が入っているなら、A2からその部分を取り除きます。</p>
+<pre style="background:#f1f5f9;border-radius:8px;padding:10px 12px;font-size:14px;overflow-x:auto;white-space:pre;">=SUBSTITUTE(A2,B2,"",1)</pre>
+<p>最後の1は「最初に出てきた1か所だけ置き換える」という指定です。結果は <code>千代田区丸の内1-9-1</code> になります。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">市区町村を取り出す</h2>
+<p>C2に都道府県より後ろの住所が入っているとして、最初に出てくる「市」「区」「町」「村」までを取り出します。</p>
+<pre style="background:#f1f5f9;border-radius:8px;padding:10px 12px;font-size:14px;overflow-x:auto;white-space:pre;">=LEFT(C2,MIN(FIND({"市","区","町","村"},C2&amp;"市区町村")))</pre>
+<p><code>C2&amp;"市区町村"</code> は、C2の後ろに「市区町村」をつなげて、どの文字も見つからないときにFINDがエラーにならないようにしています。結果は <code>千代田区</code> です。郡の付いた住所も「上川郡美瑛町」のように町村名まで取れます。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">この式で崩れる住所</h2>
+<p>最初に出てくる「市」「区」「町」「村」の文字で切るので、名前の先頭や途中にこれらの文字がある市では正しく切れません。</p>
+<ul style="padding-left:20px;margin:0;">
+<li style="margin:6px 0;">市川市、町田市、村山市:先頭の1文字で切れて「市」「町」「村」になります。</li>
+<li style="margin:6px 0;">四日市市、廿日市市、東村山市、十日町市:途中で切れて「四日市」「東村」などになります。</li>
+<li style="margin:6px 0;">政令指定都市:「横浜市西区みなとみらい」は「横浜市」で切れ、「西区」は残りの住所のほうに入ります。</li>
+<li style="margin:6px 0;">都道府県のない住所:「大阪市北区梅田」では最初の式が「大阪市」を都道府県として取ってしまいます。</li>
+</ul>
+<p>顧客名簿が数百件あれば、こうした住所はたいてい何件か混ざっています。式で分けたあとは、市区町村の列にフィルターをかけて値の一覧を開き、1文字だけの値や途中で切れた名前がないか確かめておくと安心です。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">フラッシュフィルを使う方法</h2>
+<p>隣の列の1行目に「東京都」と手で入力し、<b>Ctrl+E</b>(または<b>データ</b>タブの<b>フラッシュフィル</b>)を押すと、Excelがパターンを推測して残りを埋めます。都道府県なら多くの場合うまくいきます。市区町村は推測が外れやすく、しかも外れても何も表示されないので、結果は必ず目で確認してください。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">式を使わずに分ける</h2>
+<p>市区町村まで手間をかけずに分けたいときは、<a href="{{post:tool-ja}}" style="color:#2563eb;">住所分割ツール</a>にファイルを入れる方法があります。全国の市区町村名(国土数値情報)と照らし合わせて切るので、四日市市や横浜市西区もそのまま取れます。都道府県のない住所には都道府県を補い、番地と建物名も別の列に分けます。ファイルはブラウザの外に出ません。</p>
+<p>分けたあと都道府県ごとにファイルを作るなら、<a href="https://toolnest-jp.blogspot.com/2026/12/excel-split.html" style="color:#2563eb;">Excelファイル分割ツール</a>が使えます。</p>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;margin-top:32px;">Other languages: <a href="{{post:guide-ko}}" style="color:#2563eb;">한국어</a> · <a href="{{post:guide-en}}" style="color:#2563eb;">English</a></p>
+
+</div>

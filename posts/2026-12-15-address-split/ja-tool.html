@@ -1,0 +1,71 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.8;color:#1f2937;">
+
+<div style="border:1px solid #dbeafe;background:#eff6ff;border-radius:12px;padding:16px 18px;margin:0 0 24px;">
+<p style="margin:0 0 6px;"><b>無料</b> ・ インストール不要 ・ ファイルのアップロードなし(ブラウザ内で処理)</p>
+<p style="margin:0 0 14px;font-size:15px;color:#374151;">Excelの1つのセルに入った住所を、郵便番号・都道府県・市区町村・町域・番地・建物名の列に分けます。都道府県が抜けた住所は、市区町村名から補います。</p>
+<a href="#toolnest-address-split" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;">住所分割ツールを使う</a>
+</div>
+
+<p>顧客名簿を都道府県別に集計したい、宛名ラベル用に住所と建物名を別の列にしたい。そんなとき、住所が「東京都千代田区丸の内1-9-1 グラントウキョウノースタワー5F」のように1つのセルにまとまっていると手が止まります。日本の住所には区切りのスペースがないので、関数で切り出すのは簡単ではありません。四日市市や大和郡山市のように名前の途中に「市」や「郡」が入る市町村もあります。そこで、全国の市区町村名のデータを組み込んだ住所分割ツールを作りました。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">主な機能</h2>
+<ul style="padding-left:20px;margin:0 0 8px;">
+<li style="margin:4px 0;">住所を都道府県、市区町村、町域、番地、建物名に分けます。先頭に郵便番号があれば、郵便番号の列も作ります。</li>
+<li style="margin:4px 0;">市区町村は国土数値情報(国土交通省)の行政区域データをもとに判定します。政令指定都市の区(横浜市西区)、郡(上川郡美瑛町)、郡を省いた書き方(北海道美瑛町)にも対応しています。</li>
+<li style="margin:4px 0;">「大阪市北区梅田」のように都道府県がない住所は、大阪府を補って「確認」列に「都道府県を補完」と書きます。府中市(東京都と広島県)のように同じ名前の市町村が複数の都道府県にあると、都道府県は空欄のままです。</li>
+<li style="margin:4px 0;">「6丁目10番1号」「1-9-1」を番地として取り出し、そのあとをビル名・マンション名として建物名の列に入れます。札幌の「北1条西」のような条の表記は、番地ではなく町域に残します。</li>
+<li style="margin:4px 0;">Excelファイルの場合は、シートの右端に新しい列を追加します。元のセル、数式、書式、ほかのシートはそのままです。住所を貼り付けてすぐ分けることもできます。</li>
+</ul>
+
+<div id="toolnest-address-split" data-lang="ja" style="margin:24px 0;"></div><script src="https://cdn.jsdelivr.net/gh/balohani/toolnest@c06a9df2aeb90b413b16126f8714ba5cd996ebdf/tools/address-split/address-split.js"></script>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">画面</h2>
+<img src="https://cdn.jsdelivr.net/gh/balohani/toolnest@c06a9df2aeb90b413b16126f8714ba5cd996ebdf/tools/address-split/docs/paste-ja.png" alt="住所を3件貼り付けて、郵便番号・都道府県・市区町村・町域・番地・建物名に分割した画面" style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px;" loading="lazy" />
+<p style="font-size:14px;color:#6b7280;text-align:center;margin:8px 0 0;">「大阪市北区梅田3丁目1番1号」には大阪府が補われています。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">使い方</h2>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">ExcelまたはCSVファイルをドラッグするか、<b>ファイルを選択</b>を押します。数件だけなら<b>住所を貼り付け</b>タブに1行1件で貼り付けます。</li>
+<li style="margin:6px 0;"><b>住所の列</b>が正しいか確かめます。ツールは見出しに「住所」「所在地」とある列を優先し、なければ住所らしい値が一番多い列を自動で選びます。</li>
+<li style="margin:6px 0;">いらない項目は<b>追加する列</b>でチェックを外します。</li>
+<li style="margin:6px 0;"><b>住所を分割する</b>を押して、<b>結果をダウンロード</b>を押します。貼り付けた住所は、<b>結果をコピー</b>でExcelに貼るか、<b>Excelファイルで保存</b>を押して保存します。</li>
+</ol>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">できあがるファイル</h2>
+<p>元のファイル名の後ろに <code>_住所分割</code> が付いたExcelファイル(.xlsx)がダウンロードされます。CSVを選ぶと、Excelで開いても文字化けしないBOM付きUTF-8のCSVになります。</p>
+<p>新しい列の見出しは「都道府県」「市区町村」などで、都道府県を補った行や一部しか分けられなかった行には、最後の「確認」列にメモが入ります。画面には全体の件数、問題なく分けられた件数、都道府県別の件数(上位10)が表示されます。</p>
+
+<a href="#toolnest-address-split" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:28px 0;">住所分割ツールを使う</a>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">対応ファイルと制限</h2>
+<ul style="padding-left:20px;margin:0;">
+<li style="margin:4px 0;">対応形式は .xlsx、.xlsm、.csv、.tsv、.txt です。CSVはUTF-8とShift_JISを自動で判別します。</li>
+<li style="margin:4px 0;">古い .xls はExcelで .xlsx として保存し直してから入れてください。.xlsm は .xlsx で保存されるため、マクロは消えます。</li>
+<li style="margin:4px 0;">市区町村名のデータは2021年時点のものに、2024年の浜松市の区再編を加えています。このデータより後に合併や名称変更があった市町村は、補完できないことがあります。</li>
+<li style="margin:4px 0;">番地や町名が正しいかどうかまでは確かめません。「確認」列にメモが入った行は、目で確認してください。</li>
+<li style="margin:4px 0;">全角数字の番地(２－２１－１)は、半角に直さずそのまま残します。郵便番号は半角の 123-4567 の形にそろえます。</li>
+<li style="margin:4px 0;">Chromeで試したところ、住所10万件を1秒かからずに分けられました。大きなExcelファイルは、読み込みと保存にもう少し時間がかかります。</li>
+</ul>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">よくある質問</h2>
+<p style="margin:16px 0 4px;font-weight:700;">顧客の住所がサーバーに送られることはありますか?</p>
+<p style="margin:0;">ありません。ファイルの読み込みから保存まで、いま開いているブラウザの中で完結します。個人情報の入ったファイルを扱うことが多いので、どこにも送らない作りにしました。</p>
+<p style="margin:16px 0 4px;font-weight:700;">Excelの関数ではできませんか?</p>
+<p style="margin:0;">都道府県だけなら関数で取り出せます。市区町村は、四日市市のように名前の途中に「市」「町」が入るものがあるため、関数だけだと一部が正しく分かれません。式と崩れる例は<a href="{{post:guide-ja}}" style="color:#2563eb;">Excelで住所から都道府県・市区町村を抽出する関数</a>にまとめました。</p>
+<p style="margin:16px 0 4px;font-weight:700;">都道府県・市区町村・番地の間にスペースが入っていても大丈夫ですか?</p>
+<p style="margin:0;">大丈夫です。全角スペースや半角スペースで区切られた住所でも、スペースを無視して市区町村名を探します。</p>
+<p style="margin:16px 0 4px;font-weight:700;">韓国やアメリカの住所も分けられますか?</p>
+<p style="margin:0;">分けられます。形式は自動で判定され、<b>住所の形式</b>から手動で選び直すこともできます。</p>
+<p style="margin:20px 0 0;font-size:14px;color:#6b7280;">都道府県ごとにファイルを分けたいときは、<a href="https://toolnest-jp.blogspot.com/2026/12/excel-split.html" style="color:#2563eb;">Excelファイル分割ツール</a>で「都道府県」列を基準に分けられます。質問や不具合の報告は、コメントではなく<a href="https://github.com/balohani/toolnest/issues" style="color:#2563eb;">GitHub Issues</a>にお願いします。</p>
+
+<div style="text-align:center;margin:36px 0 24px;">
+<p style="margin:0 0 10px;font-size:15px;color:#374151;">役に立ったら、コーヒー1杯分の応援をいただけるとうれしいです。</p>
+<a href="https://buymeacoffee.com/balohani" target="_blank" rel="noopener" style="display:inline-block;background:#ffdd00;color:#000;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px;">Buy Me a Coffee</a>
+</div>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;">Other languages: <a href="{{post:tool-ko}}" style="color:#2563eb;">한국어</a> · <a href="{{post:tool-en}}" style="color:#2563eb;">English</a></p>
+
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"住所分割ツール (ToolNest)","description":"ExcelやCSVの住所を郵便番号・都道府県・市区町村・町域・番地・建物名に分割する無料のWebツール。ファイルはブラウザ内だけで処理します。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","inLanguage":"ja","url":"{{post:tool-ja}}","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+</script>

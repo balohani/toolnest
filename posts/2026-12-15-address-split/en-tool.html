@@ -1,0 +1,70 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.75;color:#1f2937;">
+
+<div style="border:1px solid #dbeafe;background:#eff6ff;border-radius:12px;padding:16px 18px;margin:0 0 24px;">
+<p style="margin:0 0 6px;"><b>Free</b> · nothing to install · no upload (runs in your browser)</p>
+<p style="margin:0 0 14px;font-size:15px;color:#374151;">Splits full addresses in an Excel or CSV column into Street, Line 2 (Apt/Suite), City, State and ZIP columns. Works with or without commas.</p>
+<a href="#toolnest-address-split" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;">Open the address splitter</a>
+</div>
+
+<p>Mailing lists, CRM exports and order sheets often keep the whole address in one cell: "350 5th Ave, Suite 3000, New York, NY 10118". To sort by state, count customers per city or run a mail merge, you need those parts in their own columns. Text to Columns gets you part of the way, then falls apart on suite numbers, missing commas, full state names and ZIP+4 codes. This tool handles those cases.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">What it does</h2>
+<ul style="padding-left:20px;margin:0 0 8px;">
+<li style="margin:4px 0;">Splits each address into Street, Line 2, City, State and ZIP.</li>
+<li style="margin:4px 0;">Moves apartment and suite numbers (Apt 4B, Suite 3000, Unit 2, #12) into Line 2.</li>
+<li style="margin:4px 0;">Reads addresses without commas too, like "1600 Amphitheatre Pkwy Mountain View CA 94043". It uses the street type (St, Ave, Pkwy, Blvd...) to tell where the city starts.</li>
+<li style="margin:4px 0;">Accepts state codes or full names ("CA" or "California") and writes them in the format you choose: two-letter code, full name, or as written. ZIP+4 codes stay whole, and a trailing "USA" is dropped.</li>
+<li style="margin:4px 0;">Adds the new columns at the right end of your sheet. Your other cells, formulas, formatting and sheets are left alone. You can also paste a list of addresses and copy the result straight back into Excel or Google Sheets.</li>
+</ul>
+
+<div id="toolnest-address-split" data-lang="en" style="margin:24px 0;"></div><script src="https://cdn.jsdelivr.net/gh/balohani/toolnest@c06a9df2aeb90b413b16126f8714ba5cd996ebdf/tools/address-split/address-split.js"></script>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">Screenshot</h2>
+<img src="https://cdn.jsdelivr.net/gh/balohani/toolnest@c06a9df2aeb90b413b16126f8714ba5cd996ebdf/tools/address-split/docs/paste-en.png" alt="Three pasted US addresses split into street, suite, city, state and ZIP columns, with a preview table" style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px;" loading="lazy" />
+<p style="font-size:14px;color:#6b7280;text-align:center;margin:8px 0 0;">Three pasted addresses, one of them without commas and one with the state spelled out.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">How to use it</h2>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">Drag your Excel or CSV file onto the upload area, or click <b>Choose file</b>. For a few addresses, open the <b>Paste addresses</b> tab and paste one per line.</li>
+<li style="margin:6px 0;">Make sure the right column is selected under <b>Address column</b>. The tool picks a column with "Address" in its header. If there isn't one, it picks the column that looks most like addresses.</li>
+<li style="margin:6px 0;">Untick any column you don't need under <b>Columns to add</b>.</li>
+<li style="margin:6px 0;">Click <b>Split addresses</b>, then <b>Download result</b>. For pasted addresses, use <b>Copy result</b> or <b>Save as Excel file</b>.</li>
+</ol>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">What you get</h2>
+<p>An .xlsx file with the same name as yours plus <code>_split</code> at the end, or a UTF-8 CSV if you choose CSV. The new columns get headers (Street, Line 2, City, State, ZIP) on your header row.</p>
+<p>A Check column at the end flags rows the tool could only split in part, for example when there is no state or no city. The screen also shows how many addresses split cleanly and the top 10 states by count.</p>
+
+<a href="#toolnest-address-split" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:28px 0;">Open the address splitter</a>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">Supported files and limits</h2>
+<ul style="padding-left:20px;margin:0;">
+<li style="margin:4px 0;">Files: .xlsx, .xlsm, .csv, .tsv, .txt. Old .xls files need to be saved as .xlsx in Excel first. An .xlsm file comes back as .xlsx, without its macros.</li>
+<li style="margin:4px 0;">The tool splits addresses by pattern rules only. It does not check them against USPS data, so a typo in a city name stays a typo. Take a look at rows marked in the Check column.</li>
+<li style="margin:4px 0;">When there are no commas, the tool relies on the street type (St, Ave...) to find the city. An address like "742 Evergreen Terrace Springfield" with no state and no ZIP can't be split.</li>
+<li style="margin:4px 0;">In my test in Chrome, splitting 100,000 addresses took under a second. Reading and saving a large Excel file takes longer.</li>
+<li style="margin:4px 0;">It also splits Korean and Japanese addresses. The format is detected automatically, or you can pick it.</li>
+</ul>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">FAQ</h2>
+<p style="margin:16px 0 4px;font-weight:700;">Are my addresses uploaded anywhere?</p>
+<p style="margin:0;">No. The file is read, split and saved inside this browser tab. Customer lists hold personal data, so the tool never sends anything to a server.</p>
+<p style="margin:16px 0 4px;font-weight:700;">Can I do this with Excel formulas instead?</p>
+<p style="margin:0;">Yes, if every address uses the same comma pattern. I've covered the formulas, and the addresses that break them, in <a href="{{post:guide-en}}" style="color:#2563eb;">How to separate city, state and ZIP from an address in Excel</a>.</p>
+<p style="margin:16px 0 4px;font-weight:700;">Does it work with Google Sheets?</p>
+<p style="margin:0;">Download your sheet as .xlsx or CSV, split it here, and import the result. For a short list, paste the addresses, click Copy result and paste into Sheets.</p>
+<p style="margin:16px 0 4px;font-weight:700;">What about PO boxes?</p>
+<p style="margin:0;">"PO Box 1234, Anchorage, AK 99501" comes out as Street "PO Box 1234", City "Anchorage", State "AK", ZIP "99501".</p>
+<p style="margin:20px 0 0;font-size:14px;color:#6b7280;">Need one file per state afterwards? The <a href="https://toolnest-en.blogspot.com/2026/12/excel-split.html" style="color:#2563eb;">Excel file splitter</a> can split your sheet by the State column. Questions and bug reports go to <a href="https://github.com/balohani/toolnest/issues" style="color:#2563eb;">GitHub Issues</a> rather than the comments.</p>
+
+<div style="text-align:center;margin:36px 0 24px;">
+<p style="margin:0 0 10px;font-size:15px;color:#374151;">If this saved you some time, you can buy me a coffee.</p>
+<a href="https://buymeacoffee.com/balohani" target="_blank" rel="noopener" style="display:inline-block;background:#ffdd00;color:#000;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px;">Buy Me a Coffee</a>
+</div>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;">Other languages: <a href="{{post:tool-ko}}" style="color:#2563eb;">한국어</a> · <a href="{{post:tool-ja}}" style="color:#2563eb;">日本語</a></p>
+
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Address Splitter (ToolNest)","description":"Free web tool that splits addresses in an Excel or CSV column into street, apartment/suite, city, state and ZIP columns. Files are processed only in your browser.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","inLanguage":"en","url":"{{post:tool-en}}","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>

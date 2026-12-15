@@ -1,0 +1,52 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.75;color:#1f2937;word-break:keep-all;">
+
+<p>엑셀에서 주소를 시도와 시군구로 나누는 방법은 세 가지입니다. <b>텍스트 나누기</b> 메뉴, LEFT·MID·FIND 함수, Microsoft 365에 있는 TEXTBEFORE·TEXTAFTER 함수입니다. 세 방법 모두 띄어쓰기를 기준으로 자릅니다. 그래서 주소가 어떻게 적혀 있느냐에 따라 결과가 맞기도 하고 틀리기도 합니다. 아래 예시는 A2 칸에 "서울특별시 강남구 테헤란로 152"가 들어 있다고 치고 썼습니다.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">먼저 띄어쓰기 정리하기</h2>
+<p>다른 시스템에서 내려받은 주소에는 띄어쓰기가 두 칸씩 들어간 경우가 꽤 있습니다. 이러면 함수가 엉뚱한 곳에서 자르게 됩니다. 빈 열에 아래 수식을 넣고 공백이 정리된 그 열로 작업하면 실수가 줄어듭니다.</p>
+<pre style="background:#f1f5f9;border-radius:8px;padding:10px 12px;font-size:14px;overflow-x:auto;white-space:pre;">=TRIM(A2)</pre>
+<p>TRIM은 앞뒤 공백을 지우고 단어 사이에 여러 칸 들어간 공백을 한 칸으로 줄입니다.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">방법 1. 텍스트 나누기</h2>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">주소 열 오른쪽에 빈 열을 여러 개 넣어 둡니다. 그래야 나눈 값이 옆 열 내용을 덮어쓰지 않습니다.</li>
+<li style="margin:6px 0;">주소 열을 선택하고 <b>데이터 → 텍스트 나누기</b>를 누릅니다.</li>
+<li style="margin:6px 0;"><b>구분 기호로 분리됨</b>을 고르고 다음 화면에서 <b>공백</b>에 체크합니다. <b>연속된 구분 기호를 하나로 처리</b>에도 체크합니다.</li>
+<li style="margin:6px 0;"><b>마침</b>을 누르면 단어마다 한 칸씩 나뉩니다.</li>
+</ol>
+<p>시도와 시군구는 깔끔하게 나오지만 그 뒤에 오는 도로명과 상세주소까지 단어마다 잘립니다. 주소가 "서울특별시 강남구 테헤란로 152, 강남파이낸스센터 10층"이라면 뒷부분이 네 칸으로 흩어져서 상세주소는 다시 이어 붙여야 합니다. 원래 주소가 남지 않는 것도 단점이라 주소 열을 복사해 둔 다음 나누는 편이 좋습니다.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">방법 2. LEFT, MID, FIND 함수 (모든 버전)</h2>
+<p>첫 번째 띄어쓰기 앞은 시도, 첫 번째와 두 번째 띄어쓰기 사이는 시군구라는 점을 이용합니다.</p>
+<p style="margin:12px 0 4px;font-weight:700;">시도</p>
+<pre style="background:#f1f5f9;border-radius:8px;padding:10px 12px;font-size:14px;overflow-x:auto;white-space:pre;">=LEFT(A2,FIND(" ",A2)-1)</pre>
+<p style="margin:12px 0 4px;font-weight:700;">시군구</p>
+<pre style="background:#f1f5f9;border-radius:8px;padding:10px 12px;font-size:14px;overflow-x:auto;white-space:pre;">=MID(A2,FIND(" ",A2)+1,FIND(" ",A2,FIND(" ",A2)+1)-FIND(" ",A2)-1)</pre>
+<p style="margin:12px 0 4px;font-weight:700;">나머지 주소</p>
+<pre style="background:#f1f5f9;border-radius:8px;padding:10px 12px;font-size:14px;overflow-x:auto;white-space:pre;">=MID(A2,FIND(" ",A2,FIND(" ",A2)+1)+1,LEN(A2))</pre>
+<p>결과는 차례로 <code>서울특별시</code>, <code>강남구</code>, <code>테헤란로 152</code>입니다. 띄어쓰기가 하나뿐인 주소에서는 두 번째 띄어쓰기를 찾지 못해 #VALUE! 오류가 납니다. IFERROR로 감싸 두면 오류 표시 대신 빈칸이나 원하는 값을 넣을 수 있습니다.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">방법 3. TEXTBEFORE, TEXTAFTER 함수 (Microsoft 365)</h2>
+<p>Microsoft 365 엑셀이라면 수식이 훨씬 짧아집니다.</p>
+<pre style="background:#f1f5f9;border-radius:8px;padding:10px 12px;font-size:14px;overflow-x:auto;white-space:pre;">시도:   =TEXTBEFORE(A2," ")
+시군구: =TEXTBEFORE(TEXTAFTER(A2," ")," ")
+나머지: =TEXTAFTER(A2," ",2)</pre>
+<p>TEXTAFTER에 세 번째로 넣은 2는 "두 번째 띄어쓰기 뒤"라는 뜻입니다. 단어마다 한 칸씩 나누고 싶으면 <code>=TEXTSPLIT(A2," ")</code> 하나만 넣으면 됩니다. 결과가 오른쪽 칸에 차례로 채워집니다.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">함수 결과가 틀어지는 주소</h2>
+<p>위 방법은 모두 시도도 한 단어, 시군구도 한 단어라고 보고 자릅니다. 실제 고객 명단에서는 아래 주소들이 섞여 있어서 몇 줄씩 틀리게 나옵니다.</p>
+<ul style="padding-left:20px;margin:0;">
+<li style="margin:6px 0;"><b>시와 구가 같이 있는 주소</b>: "경기도 수원시 영통구 매탄동"은 시군구가 "수원시"로만 나오고 "영통구"는 나머지 주소로 넘어갑니다. 수원, 성남, 고양, 용인, 청주, 천안, 전주, 포항, 창원 같은 도시 주소가 이런 경우입니다.</li>
+<li style="margin:6px 0;"><b>시도가 빠진 주소</b>: "수원시 팔달구 효원로 241"은 시도 칸에 "수원시"가 들어갑니다.</li>
+<li style="margin:6px 0;"><b>세종시</b>: "세종특별자치시 한누리대로 2130"은 시군구가 없어서 도로명이 시군구 칸에 들어갑니다.</li>
+<li style="margin:6px 0;"><b>줄임말과 예전 이름</b>: "서울", "서울시", "서울특별시"가 섞여 있으면 피벗 테이블에서 서로 다른 지역으로 따로 셉니다. 강원도와 강원특별자치도, 전라북도와 전북특별자치도도 마찬가지입니다.</li>
+</ul>
+<p>줄임말은 <b>찾기 및 바꾸기</b>(Ctrl+H)로 시도 열에서 "서울"을 "서울특별시"로 바꾸는 식으로 맞출 수 있습니다. 이때 <b>전체 셀 내용 일치</b>에 꼭 체크합니다. 체크하지 않으면 이미 "서울특별시"로 적힌 칸이 "서울특별시특별시"로 바뀝니다.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">수식 없이 한 번에 나누기</h2>
+<p>위 예외를 하나하나 수식으로 처리하기 번거롭다면 <a href="{{post:tool-ko}}" style="color:#2563eb;">주소 나누기 도구</a>에 파일을 넣으면 됩니다. "수원시 영통구"는 두 단어를 시군구 칸에 함께 넣습니다. 시도가 빠진 주소는 시군구 이름으로 시도를 채우고, "서울"과 "서울특별시"는 한 가지 이름으로 맞춥니다. 제대로 나뉘었는지 확실하지 않은 줄은 '확인' 열에 따로 적힙니다. 파일은 어디로도 올라가지 않고 브라우저 안에서만 처리됩니다.</p>
+<p>이렇게 만든 '시도' 열로 지역별 파일을 따로 만들어야 한다면 <a href="https://toolnest-kr.blogspot.com/2026/12/excel-split.html" style="color:#2563eb;">엑셀 파일 나누기</a> 도구를 이어서 쓰면 됩니다.</p>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;margin-top:32px;">Other languages: <a href="{{post:guide-en}}" style="color:#2563eb;">English</a> · <a href="{{post:guide-ja}}" style="color:#2563eb;">日本語</a></p>
+
+</div>
