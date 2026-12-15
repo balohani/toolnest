@@ -168,3 +168,14 @@ In whatever session he says it (the run's own session or any later one):
 4. After about 3 minutes `git pull` and confirm the items are `"published"` with URLs.
    Reply in Korean with the six live URLs. If they are not published after 5 checks 2 minutes apart,
    say the publish workflow probably failed and he can see the error under Actions -> "Publish to Blogger".
+5. Request Google indexing for the newly published URLs (준환 확정, 2026-12-15; same as extra/holyfather/RUNBOOK.md):
+   - In 준환's Chrome (Claude in Chrome), open
+     `https://search.google.com/search-console/inspect?resource_id=<encoded blog root>&id=<encoded post URL>`.
+     Properties are URL-prefix: `https://toolnest-kr.blogspot.com/`, `https://toolnest-en.blogspot.com/`,
+     `https://toolnest-jp.blogspot.com/` (all verified).
+   - When the result shows, click **색인 생성 요청** (Request indexing) and wait 1-2 minutes for
+     "색인 생성 요청됨". Do the tool posts first, then the guide posts.
+   - If the daily quota is hit, stop; the sitemaps are submitted, so the rest will be picked up later.
+   - Naver Search Advisor is blocked for the Chrome extension; skip it.
+   - If Chrome is not connected (PC off), skip and say so.
+   - Add one Korean line to the reply: "색인 요청: N/6건 완료" plus the reason if any were skipped.
