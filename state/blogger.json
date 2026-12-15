@@ -227,50 +227,56 @@
     "tool-ko": {
       "blog_id": "551660516564118654",
       "post_id": "7662594149747003447",
-      "status": "draft",
+      "status": "published",
       "slug": "address-split",
       "title": "엑셀 주소 나누기: 시도·시군구·상세주소 분리 (무료, 업로드 없음)",
-      "edit_url": "https://www.blogger.com/blog/post/edit/551660516564118654/7662594149747003447"
+      "edit_url": "https://www.blogger.com/blog/post/edit/551660516564118654/7662594149747003447",
+      "url": "https://toolnest-kr.blogspot.com/2026/12/address-split.html"
     },
     "tool-en": {
       "blog_id": "2899825018079566518",
       "post_id": "6258799169723087402",
-      "status": "draft",
+      "status": "published",
       "slug": "address-split",
       "title": "Split Addresses in Excel into Street, City, State and ZIP (Free Tool)",
-      "edit_url": "https://www.blogger.com/blog/post/edit/2899825018079566518/6258799169723087402"
+      "edit_url": "https://www.blogger.com/blog/post/edit/2899825018079566518/6258799169723087402",
+      "url": "https://toolnest-en.blogspot.com/2026/12/address-split.html"
     },
     "tool-ja": {
       "blog_id": "1739373568154005416",
       "post_id": "9085562792738711063",
-      "status": "draft",
+      "status": "published",
       "slug": "address-split",
       "title": "住所分割ツール|Excelの住所を都道府県・市区町村・番地に分ける(無料)",
-      "edit_url": "https://www.blogger.com/blog/post/edit/1739373568154005416/9085562792738711063"
+      "edit_url": "https://www.blogger.com/blog/post/edit/1739373568154005416/9085562792738711063",
+      "url": "https://toolnest-jp.blogspot.com/2026/12/address-split.html"
     },
     "guide-ko": {
       "blog_id": "551660516564118654",
       "post_id": "1259590636345530346",
-      "status": "draft",
+      "status": "published",
       "slug": "excel-address-formula",
       "title": "엑셀 함수로 주소에서 시도·시군구 분리하기 (LEFT·FIND, TEXTBEFORE)",
-      "edit_url": "https://www.blogger.com/blog/post/edit/551660516564118654/1259590636345530346"
+      "edit_url": "https://www.blogger.com/blog/post/edit/551660516564118654/1259590636345530346",
+      "url": "https://toolnest-kr.blogspot.com/2026/12/excel-address-formula.html"
     },
     "guide-en": {
       "blog_id": "2899825018079566518",
       "post_id": "2926798206771565661",
-      "status": "draft",
+      "status": "published",
       "slug": "excel-address-formula",
       "title": "How to Separate City, State and ZIP from an Address in Excel",
-      "edit_url": "https://www.blogger.com/blog/post/edit/2899825018079566518/2926798206771565661"
+      "edit_url": "https://www.blogger.com/blog/post/edit/2899825018079566518/2926798206771565661",
+      "url": "https://toolnest-en.blogspot.com/2026/12/excel-address-formula.html"
     },
     "guide-ja": {
       "blog_id": "1739373568154005416",
       "post_id": "9028209837934798965",
-      "status": "draft",
+      "status": "published",
       "slug": "excel-address-formula",
       "title": "Excelで住所から都道府県・市区町村を抽出する関数",
-      "edit_url": "https://www.blogger.com/blog/post/edit/1739373568154005416/9028209837934798965"
+      "edit_url": "https://www.blogger.com/blog/post/edit/1739373568154005416/9028209837934798965",
+      "url": "https://toolnest-jp.blogspot.com/2026/12/excel-address-formula.html"
     }
   }
 }
