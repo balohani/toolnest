@@ -278,5 +278,47 @@
       "edit_url": "https://www.blogger.com/blog/post/edit/1739373568154005416/9028209837934798965",
       "url": "https://toolnest-jp.blogspot.com/2026/12/excel-address-formula.html"
     }
+  },
+  "2026-12-18-excel-masking": {
+    "tool-ko": {
+      "blog_id": "551660516564118654",
+      "post_id": "7654353900376060746",
+      "status": "draft",
+      "slug": "excel-masking",
+      "title": "엑셀 개인정보 마스킹: 이름·전화번호·이메일 별표 처리 (무료, 업로드 없음)",
+      "edit_url": "https://www.blogger.com/blog/post/edit/551660516564118654/7654353900376060746"
+    },
+    "tool-en": {
+      "blog_id": "2899825018079566518",
+      "post_id": "5625246957927489536",
+      "status": "draft",
+      "slug": "excel-masking",
+      "title": "Mask Personal Data in Excel: Hide Names, Phone Numbers and Emails (Free)",
+      "edit_url": "https://www.blogger.com/blog/post/edit/2899825018079566518/5625246957927489536"
+    },
+    "tool-ja": {
+      "blog_id": "1739373568154005416",
+      "post_id": "5111785578257733938",
+      "status": "draft",
+      "slug": "excel-masking",
+      "title": "個人情報マスキングツール|Excelの氏名・電話番号を伏せ字に(無料)",
+      "edit_url": "https://www.blogger.com/blog/post/edit/1739373568154005416/5111785578257733938"
+    },
+    "guide-ko": {
+      "blog_id": "551660516564118654",
+      "post_id": "6236723393079644490",
+      "status": "draft",
+      "slug": "excel-mask-formula",
+      "title": "엑셀 이름·전화번호 가운데 별표 처리 함수 (REPLACE·REPT)",
+      "edit_url": "https://www.blogger.com/blog/post/edit/551660516564118654/6236723393079644490"
+    },
+    "guide-en": {
+      "blog_id": "2899825018079566518",
+      "post_id": "1963739600621447800",
+      "status": "draft",
+      "slug": "excel-mask-formula",
+      "title": "How to Mask Names, Phone Numbers and Emails in Excel",
+      "edit_url": "https://www.blogger.com/blog/post/edit/2899825018079566518/1963739600621447800"
+    }
   }
 }
