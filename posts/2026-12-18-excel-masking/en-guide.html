@@ -1,0 +1,42 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.75;color:#1f2937;">
+
+<p>To mask part of a value in Excel, build a new value from three pieces: the start you keep (LEFT), a run of asterisks for the hidden part (REPT), and the end you keep (RIGHT). For a phone number in A2, <code>="***-***-"&amp;RIGHT(A2,4)</code> turns 555-123-4567 into ***-***-4567. The formulas below all assume the value is in cell A2.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">Names</h2>
+<p>A common style for public lists is first name plus last initial. This formula keeps everything up to the space, plus the first letter after it:</p>
+<pre style="background:#f1f5f9;border-radius:8px;padding:10px 12px;font-size:14px;overflow-x:auto;white-space:pre;">=LEFT(A2,FIND(" ",A2))&amp;MID(A2,FIND(" ",A2)+1,1)&amp;"."</pre>
+<p>John Smith becomes John S. To hide more, keep only the first letter of each word and replace the rest with asterisks:</p>
+<pre style="background:#f1f5f9;border-radius:8px;padding:10px 12px;font-size:14px;overflow-x:auto;white-space:pre;">=LEFT(A2,1)&amp;REPT("*",FIND(" ",A2)-2)&amp;" "&amp;MID(A2,FIND(" ",A2)+1,1)&amp;REPT("*",LEN(A2)-FIND(" ",A2)-1)</pre>
+<p>That gives J*** S****. Both formulas expect exactly one space. A name with no space returns #VALUE!, and a middle name gets lumped in with the last name. If the names have stray spaces, clean them first with <code>=TRIM(A2)</code> in a helper column.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">Phone numbers</h2>
+<p>The formula at the top ignores how the number was typed and always returns ***-***- plus the last four digits. If you'd rather keep the original layout, replace the three digits of the middle group instead. This works when the number ends in the usual 123-4567 pattern:</p>
+<pre style="background:#f1f5f9;border-radius:8px;padding:10px 12px;font-size:14px;overflow-x:auto;white-space:pre;">=REPLACE(A2,LEN(A2)-7,3,"***")</pre>
+<p>(555) 123-4567 becomes (555) ***-4567, and 555-123-4567 becomes 555-***-4567. On a number with no dashes, like 5551234567, it hides the wrong digits, so use the first formula for those.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">SSNs and card numbers</h2>
+<p>Show only the last four digits. Microsoft's own help article on showing only the last four digits of ID numbers does the same.</p>
+<pre style="background:#f1f5f9;border-radius:8px;padding:10px 12px;font-size:14px;overflow-x:auto;white-space:pre;">="***-**-"&amp;RIGHT(A2,4)
+="****-****-****-"&amp;RIGHT(A2,4)</pre>
+<p>The first gives ***-**-6789 for an SSN, the second ****-****-****-3456 for a card number. If card numbers were typed in as plain numbers, the last digit is probably already wrong: Excel keeps only 15 significant digits, so the 16th is stored as 0. Next time, format the column as Text before you type or paste them.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">Emails</h2>
+<p>Keep the first two letters of the username and everything from the @ on:</p>
+<pre style="background:#f1f5f9;border-radius:8px;padding:10px 12px;font-size:14px;overflow-x:auto;white-space:pre;">=LEFT(A2,2)&amp;REPT("*",FIND("@",A2)-3)&amp;MID(A2,FIND("@",A2),100)</pre>
+<p>john@example.com becomes jo**@example.com. If the username is one letter long, REPT is asked for a negative number of asterisks and the cell shows #VALUE!. A two-letter username comes back unmasked, so scan the results.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">The step people skip: paste as values</h2>
+<p>Your new column is still made of formulas that read the original column. If you send the file now, the real names and numbers are still in it. Delete the original column and every formula turns into #REF!. So finish like this:</p>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">Select the masked column and copy it.</li>
+<li style="margin:6px 0;">Right-click the same cells and choose <b>Paste Special</b>, then <b>Values</b> (or the Values icon under Paste Options). The cells now hold text, not formulas.</li>
+<li style="margin:6px 0;">Delete the original column.</li>
+</ol>
+<p>Hiding the original column is not enough. Anyone who opens the file can select the columns around it and choose <b>Unhide</b>.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">Several columns at once</h2>
+<p>For a sheet with names, phones and emails, that is three formulas, three paste-as-values steps and three deleted columns. The <a href="{{post:tool-en}}" style="color:#2563eb;">Excel data masking tool</a> reads the column headers, picks a rule for each and gives you a new file where the values are already masked and saved as plain text. Nothing is uploaded; it runs in your browser.</p>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;margin-top:32px;">Other languages: <a href="{{post:guide-ko}}" style="color:#2563eb;">한국어</a> · <a href="{{post:guide-ja}}" style="color:#2563eb;">日本語</a></p>
+
+</div>

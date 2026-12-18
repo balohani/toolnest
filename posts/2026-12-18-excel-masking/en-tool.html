@@ -1,0 +1,73 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.75;color:#1f2937;">
+
+<div style="border:1px solid #dbeafe;background:#eff6ff;border-radius:12px;padding:16px 18px;margin:0 0 24px;">
+<p style="margin:0 0 6px;"><b>Free</b> · nothing to install · no upload (runs in your browser)</p>
+<p style="margin:0 0 14px;font-size:15px;color:#374151;">Mask names, phone numbers, emails, SSNs and addresses in an Excel or CSV file, with a separate rule for each column. John Smith becomes J*** S****, and (555) 123-4567 becomes (555) ***-4567.</p>
+<a href="#toolnest-excel-masking" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;">Open the masking tool</a>
+</div>
+
+<p>Before you post a winners list or send a customer sheet to a vendor, the names and phone numbers usually need to be partly hidden. Doing it with formulas means a different formula for every column, and they break on unusual entries: a one-word name, a number with no dashes, an email with a short username. With this tool you drop in the file and pick a rule for each column.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">What it does</h2>
+<ul style="padding-left:20px;margin:0 0 8px;">
+<li style="margin:4px 0;">Names: keeps the first letter of each word. John Smith becomes J*** S****, Mary-Jane O'Neil becomes M***-**** O'****.</li>
+<li style="margin:4px 0;">Phone numbers: hides the middle group and keeps the last four digits. (555) 123-4567, 555.123.4567 and +1 555-123-4567 all work, and so do numbers with no separators.</li>
+<li style="margin:4px 0;">Emails: keeps the first few letters of the username and the whole domain (john.smith@example.com becomes joh*******@example.com).</li>
+<li style="margin:4px 0;">SSNs, ID numbers, card and account numbers keep only the last four digits (123-45-6789 becomes ***-**-6789). Addresses keep only the city, state and ZIP. Dates of birth keep only the year.</li>
+<li style="margin:4px 0;">The tool looks at each column's header (Name, Phone, Email and so on) and its values, then picks a rule for that column. You can change any of these rules. Columns set to "Don't mask", cell formatting and other sheets stay as they were.</li>
+</ul>
+
+<div id="toolnest-excel-masking" data-lang="en" style="margin:24px 0;"></div><script src="https://cdn.jsdelivr.net/gh/balohani/toolnest@d15b4891756d703fded915f4b3512643926b93f4/tools/excel-masking/excel-masking.js"></script>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">Screenshots</h2>
+<img src="https://cdn.jsdelivr.net/gh/balohani/toolnest@d15b4891756d703fded915f4b3512643926b93f4/tools/excel-masking/docs/paste-en.png" alt="Name, phone, email and note columns pasted from Excel, with names, phone numbers and emails masked in the preview" style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px;" loading="lazy" />
+<p style="font-size:14px;color:#6b7280;text-align:center;margin:8px 0 0;">Four columns copied from Excel and pasted in. The Note column was set to "Don't mask", so only the other three changed.</p>
+<img src="https://cdn.jsdelivr.net/gh/balohani/toolnest@d15b4891756d703fded915f4b3512643926b93f4/tools/excel-masking/docs/screen-en.png" alt="Start screen of the masking tool with the Excel / CSV file and Paste cells tabs" style="display:block;width:100%;max-width:420px;height:auto;margin:20px auto 0;border:1px solid #e5e7eb;border-radius:10px;" loading="lazy" />
+<p style="font-size:14px;color:#6b7280;text-align:center;margin:8px 0 0;">The start screen. Pick a file or switch to the Paste cells tab.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">How to use it</h2>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">Drop an Excel or CSV file on the box, or click <b>Choose file</b>. For a few rows, copy the range in Excel and paste it into the <b>Paste cells</b> tab.</li>
+<li style="margin:6px 0;">Under <b>How to mask each column</b>, check the rule the tool picked for each column. Change any that are wrong, and set columns you want to keep to <b>Don't mask</b>.</li>
+<li style="margin:6px 0;">If you like, change the <b>Mask character</b> to ●, ○, X or #.</li>
+<li style="margin:6px 0;">Click <b>Mask data</b>, then <b>Download the masked file</b>. For pasted cells, use <b>Copy result</b> to paste straight back into Excel, or <b>Save as Excel file</b>.</li>
+</ol>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">What you get</h2>
+<p>You get a new file with the original name plus <code>_masked</code>, saved as .xlsx or CSV (UTF-8). Your original file is not changed.</p>
+<p>Masked cells are saved as plain text. Some cells may have formulas that point to a masked cell, such as <code>=A2&amp;" (VIP)"</code>. Excel stores the last result of those formulas, and that result still has the original name in it. So the tool deletes the stored result, and Excel works it out again when you open the file. The screen shows how many rows and cells were changed, plus the first 8 rows of the result.</p>
+
+<a href="#toolnest-excel-masking" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:28px 0;">Open the masking tool</a>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">Supported files and limits</h2>
+<ul style="padding-left:20px;margin:0;">
+<li style="margin:4px 0;">Input: .xlsx, .xlsm, .csv, .tsv, .txt.</li>
+<li style="margin:4px 0;">Old .xls files can't be read. Open the file in Excel and use Save As to make an .xlsx first. An .xlsm file comes back as .xlsx, so macros are dropped.</li>
+<li style="margin:4px 0;">One sheet per run. If several sheets have personal data, switch to the next sheet and run the tool again.</li>
+<li style="margin:4px 0;">If a masked column contains formulas, each one is replaced with its result, masked, as plain text. Formulas in other columns are kept.</li>
+<li style="margin:4px 0;">The rules follow fixed patterns. Unusual values can slip through, so look over the preview before you share the file.</li>
+<li style="margin:4px 0;">In Chrome, masking three columns (name, phone, email) on a 100,000-row sheet took under 0.3 seconds. Opening and saving a big file takes a little longer.</li>
+</ul>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">FAQ</h2>
+<p style="margin:16px 0 4px;font-weight:700;">Is my file uploaded anywhere?</p>
+<p style="margin:0;">No. Reading, masking and saving all happen in the browser tab you have open. A tool for hiding personal data has no business sending that data to a server, so this one never does.</p>
+<p style="margin:16px 0 4px;font-weight:700;">Can't I just hide the column in Excel?</p>
+<p style="margin:0;">Anyone who gets the file can right-click and choose Unhide. If the file is leaving your hands, the values themselves need to change.</p>
+<p style="margin:16px 0 4px;font-weight:700;">How do I do this with Excel formulas instead?</p>
+<p style="margin:0;">LEFT, REPT and RIGHT can do it. The formulas for names, phone numbers, SSNs and emails, plus the Paste Special step you must not skip, are in <a href="{{post:guide-en}}" style="color:#2563eb;">How to Mask Names, Phone Numbers and Emails in Excel</a>.</p>
+<p style="margin:16px 0 4px;font-weight:700;">Why does my phone number lose its formatting?</p>
+<p style="margin:0;">The tool keeps the layout: dashes, spaces and brackets stay where they were. But the cell is saved as text, so any number format Excel applied to it is gone.</p>
+<p style="margin:20px 0 0;font-size:14px;color:#6b7280;">To split the masked sheet into one file per team, use the <a href="https://toolnest-en.blogspot.com/2026/12/excel-split.html" style="color:#2563eb;">Excel split tool</a>. Questions and bug reports go to <a href="https://github.com/balohani/toolnest/issues" style="color:#2563eb;">GitHub Issues</a> rather than the comments.</p>
+
+<div style="text-align:center;margin:36px 0 24px;">
+<p style="margin:0 0 10px;font-size:15px;color:#374151;">If this saved you some time, you can buy me a coffee.</p>
+<a href="https://buymeacoffee.com/balohani" target="_blank" rel="noopener" style="display:inline-block;background:#ffdd00;color:#000;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px;">Buy Me a Coffee</a>
+</div>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;">Other languages: <a href="{{post:tool-ko}}" style="color:#2563eb;">한국어</a> · <a href="{{post:tool-ja}}" style="color:#2563eb;">日本語</a></p>
+
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Excel Data Masking (ToolNest)","description":"Free web tool that masks names, phone numbers, emails, SSNs and addresses in Excel and CSV files, column by column. Files never leave your browser.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","inLanguage":"en","url":"{{post:tool-en}}","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>

@@ -1,0 +1,43 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.8;color:#1f2937;">
+
+<p>Excelで文字の一部を伏せ字にするには、残す部分をLEFTやRIGHTで取り出し、隠す部分をREPTで作った「*」の並びに置き換えてつなげます。たとえば名前の1文字目だけを残すなら、名前がA2にあるとして <code>=LEFT(A2,1)&amp;REPT("*",LEN(A2)-1)</code> です。山田太郎は「山***」になります。以下の式も、どれも値がA2セルに入っているものとして書いています。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">氏名:下の名前だけを伏せる</h2>
+<p>「山田 太郎」のように姓と名の間にスペースがあるなら、スペースまでを残して後ろを伏せる方法がよく使われます。</p>
+<pre style="background:#f1f5f9;border-radius:8px;padding:10px 12px;font-size:14px;overflow-x:auto;white-space:pre;">=LEFT(A2,FIND(" ",A2))&amp;REPT("*",LEN(A2)-FIND(" ",A2))</pre>
+<p>結果は「山田 **」です。気をつけたいのはスペースの種類で、FIND(" ",A2)は半角スペースしか探しません。全角スペースで区切った名前だと#VALUE!エラーになります。全角と半角が混ざっている名簿なら、スペースの位置を探すときだけSUBSTITUTEで全角スペースを半角に置き換えます。</p>
+<pre style="background:#f1f5f9;border-radius:8px;padding:10px 12px;font-size:14px;overflow-x:auto;white-space:pre;">=LEFT(A2,FIND(" ",SUBSTITUTE(A2,"　"," ")))&amp;REPT("*",LEN(A2)-FIND(" ",SUBSTITUTE(A2,"　"," ")))</pre>
+<p>どちらのスペースでも「山田 **」「山田　**」のように元の区切りのまま名前が伏せられます。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">電話番号:真ん中の4桁を伏せる</h2>
+<p>090-1234-5678のようにハイフンが入っている番号は、最初のハイフンまでと最後の5文字(-5678)を残し、その間を伏せます。</p>
+<pre style="background:#f1f5f9;border-radius:8px;padding:10px 12px;font-size:14px;overflow-x:auto;white-space:pre;">=LEFT(A2,FIND("-",A2))&amp;REPT("*",LEN(A2)-FIND("-",A2)-5)&amp;RIGHT(A2,5)</pre>
+<p>090-1234-5678は「090-****-5678」、03-1234-5678は「03-****-5678」になります。市外局番の桁数が違っても同じ式で済みます。</p>
+<p>09012345678のようにハイフンなしの11桁なら、4文字目から4文字を置き換えます。</p>
+<pre style="background:#f1f5f9;border-radius:8px;padding:10px 12px;font-size:14px;overflow-x:auto;white-space:pre;">=REPLACE(A2,4,4,"****")</pre>
+<p>番号が全角数字で入っている場合は、先に<code>=ASC(A2)</code>で半角にしてから上の式を使います。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">メールアドレス:@の前を伏せる</h2>
+<p>@より前の先頭2文字だけを残し、@から後ろはそのままにします。</p>
+<pre style="background:#f1f5f9;border-radius:8px;padding:10px 12px;font-size:14px;overflow-x:auto;white-space:pre;">=LEFT(A2,2)&amp;REPT("*",FIND("@",A2)-3)&amp;MID(A2,FIND("@",A2),100)</pre>
+<p>yamada@example.jpは「ya****@example.jp」になります。@の前が1文字だとREPTに負の数が入って#VALUE!エラーになり、2文字だと何も伏せられずにそのまま出ます。結果に目を通してください。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">マイナンバーや口座番号:末尾4桁だけ残す</h2>
+<pre style="background:#f1f5f9;border-radius:8px;padding:10px 12px;font-size:14px;overflow-x:auto;white-space:pre;">=REPT("*",LEN(A2)-4)&amp;RIGHT(A2,4)</pre>
+<p>12桁のマイナンバーなら「********9012」です。ただ、マイナンバーは取り扱いのルールが厳しい番号です。共有するファイルに必要がないなら、伏せ字にするより列ごと消してしまうほうが確実です。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">最後に必ずやること:値の貼り付け</h2>
+<p>関数で作った列は、元の列を参照しているだけです。このままファイルを渡すと元の氏名や番号もファイルに残っていますし、元の列を削除すると式がすべて#REF!エラーになります。次の手順で仕上げてください。</p>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">伏せ字にした列を選んでコピーします。</li>
+<li style="margin:6px 0;">同じ場所で右クリックし、<b>貼り付けのオプション</b>から<b>値</b>を選びます。これでセルの中身が数式ではなく文字になります。</li>
+<li style="margin:6px 0;">元の氏名や番号が入っていた列を削除します。</li>
+</ol>
+<p>元の列を非表示にするだけでは隠したことになりません。受け取った人が<b>再表示</b>を選べば、すぐに見えてしまいます。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">列が多いときはツールでまとめて</h2>
+<p>氏名、電話番号、メールの列がそろった名簿だと、列ごとに式を作って値の貼り付けまでやるのはなかなか手間です。<a href="{{post:tool-ja}}" style="color:#2563eb;">個人情報マスキングツール</a>にファイルを入れると、見出しから氏名・電話番号・メールの列を見つけ、まとめて伏せ字にした新しいファイルを作ります。結果は最初から文字で入るので値の貼り付けは要りませんし、ファイルはブラウザの外に出ません。</p>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;margin-top:32px;">Other languages: <a href="{{post:guide-ko}}" style="color:#2563eb;">한국어</a> · <a href="{{post:guide-en}}" style="color:#2563eb;">English</a></p>
+
+</div>

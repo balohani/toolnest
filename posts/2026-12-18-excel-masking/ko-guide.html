@@ -1,0 +1,45 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.75;color:#1f2937;word-break:keep-all;">
+
+<p>엑셀에서 이름 가운데 글자를 별표로 바꾸려면 REPLACE 함수를 씁니다. 이름이 A2 칸에 있으면 <code>=REPLACE(A2,2,1,"*")</code> 한 줄로 홍길동이 홍*동이 됩니다. 다만 이름 길이가 제각각이거나 전화번호, 이메일까지 가려야 하면 수식이 조금씩 달라집니다. 아래 수식은 모두 가릴 값이 A2 칸에 있다고 보고 썼습니다.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">이름 가운데 글자 가리기</h2>
+<p>세 글자 이름만 있다면 위의 REPLACE 수식으로 충분합니다. REPLACE(A2,2,1,"*")는 A2의 두 번째 글자부터 한 글자를 *로 바꾸라는 뜻입니다.</p>
+<p>두 글자, 네 글자 이름이 섞여 있으면 첫 글자와 마지막 글자만 남기고, 가운데 글자 수만큼 별표를 넣습니다. 두 글자 이름은 남길 가운데가 없으니 뒷글자를 가립니다.</p>
+<pre style="background:#f1f5f9;border-radius:8px;padding:10px 12px;font-size:14px;overflow-x:auto;white-space:pre;">=IF(LEN(A2)&lt;=2, LEFT(A2,1)&amp;"*", LEFT(A2,1)&amp;REPT("*",LEN(A2)-2)&amp;RIGHT(A2,1))</pre>
+<p>이 수식이면 홍길동은 홍*동, 남궁민수는 남**수, 이순은 이*가 됩니다. REPT("*",3)을 쓰면 *가 3번 이어 붙어 ***이 됩니다.</p>
+<p>인터넷에서는 SUBSTITUTE(A2,MID(A2,2,1),"*")로 가운데 글자를 바꾸는 수식도 자주 나옵니다. 그런데 이 수식은 가운데 글자와 같은 글자를 전부 바꿔서 김민민이 김**가 됩니다. 자리를 정해서 바꾸는 REPLACE 쪽이 안전합니다.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">전화번호 가운데 자리 가리기</h2>
+<p>010-1234-5678처럼 하이픈이 들어 있는 번호는 첫 하이픈까지 남기고, 끝의 다섯 글자(-5678)도 남긴 채 그 사이를 가립니다.</p>
+<pre style="background:#f1f5f9;border-radius:8px;padding:10px 12px;font-size:14px;overflow-x:auto;white-space:pre;">=LEFT(A2,FIND("-",A2))&amp;REPT("*",LEN(A2)-FIND("-",A2)-5)&amp;RIGHT(A2,5)</pre>
+<p>010-1234-5678은 010-****-5678, 02-123-4567은 02-***-4567이 됩니다. 가운데 자리가 세 자리든 네 자리든 같은 수식을 쓸 수 있습니다.</p>
+<p>01012345678처럼 하이픈 없이 11자리로 적힌 번호는 네 번째 글자부터 네 글자를 별표로 바꿉니다.</p>
+<pre style="background:#f1f5f9;border-radius:8px;padding:10px 12px;font-size:14px;overflow-x:auto;white-space:pre;">=REPLACE(A2,4,4,"****")</pre>
+<p>칸에 1012345678처럼 맨 앞 0이 빠져 있다면 엑셀이 번호를 숫자로 저장했기 때문입니다. 이때는 TEXT 함수로 0을 되살린 뒤 가립니다.</p>
+<pre style="background:#f1f5f9;border-radius:8px;padding:10px 12px;font-size:14px;overflow-x:auto;white-space:pre;">=REPLACE(TEXT(A2,"00000000000"),4,4,"****")</pre>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">이메일 아이디 가리기</h2>
+<p>@ 앞의 아이디에서 앞 두 글자만 남기고 나머지를 가립니다. @ 뒤 도메인은 그대로 둡니다.</p>
+<pre style="background:#f1f5f9;border-radius:8px;padding:10px 12px;font-size:14px;overflow-x:auto;white-space:pre;">=LEFT(A2,2)&amp;REPT("*",FIND("@",A2)-3)&amp;MID(A2,FIND("@",A2),100)</pre>
+<p>hong@example.com은 ho**@example.com이 됩니다. 아이디가 한 글자면 REPT에 음수가 들어가서 #VALUE! 오류가 납니다. 두 글자 아이디는 하나도 가려지지 않고 그대로 나옵니다. 결과를 한 번 훑어보세요.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">주민등록번호 뒷자리 가리기</h2>
+<p>생년월일과 뒷자리 첫 숫자만 남기는 경우가 많습니다. 900101-1234567처럼 하이픈이 있으면 앞 8글자를 남깁니다.</p>
+<pre style="background:#f1f5f9;border-radius:8px;padding:10px 12px;font-size:14px;overflow-x:auto;white-space:pre;">=LEFT(A2,8)&amp;"******"</pre>
+<p>결과는 900101-1******입니다. 하이픈 없이 13자리로 적혀 있다면 LEFT(A2,7)로 바꿉니다.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">다 만든 뒤 꼭 할 일: 값 붙여넣기</h2>
+<p>수식으로 만든 열은 원래 열의 값을 가져다 씁니다. 이대로 보내면 원래 이름과 번호가 파일 안에 남아 있습니다. 그렇다고 원래 열을 지우면 수식 칸이 모두 #REF! 오류로 바뀝니다. 그래서 아래 순서로 정리해야 합니다.</p>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">가린 결과가 있는 열을 선택해 복사합니다.</li>
+<li style="margin:6px 0;">같은 자리에서 마우스 오른쪽 버튼을 누르고 <b>붙여넣기 옵션</b>에서 <b>값</b>을 고릅니다. 이제 칸에는 수식 대신 가린 결과 값이 들어 있습니다.</li>
+<li style="margin:6px 0;">원래 이름, 번호가 있던 열을 삭제합니다.</li>
+</ol>
+<p>원래 열을 숨기기만 하면 안 됩니다. 파일을 받은 사람이 <b>숨기기 취소</b>를 누르면 바로 다시 보입니다.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">열이 많으면 도구로 한 번에</h2>
+<p>이름, 연락처, 이메일 열이 다 있는 명단이라면 열마다 수식을 만들고 값 붙여넣기까지 하는 데 손이 꽤 갑니다. <a href="{{post:tool-ko}}" style="color:#2563eb;">개인정보 마스킹 도구</a>에 파일을 넣으면 열 제목에 따라 이름, 전화번호, 이메일 열이 자동으로 골라지고, 한 번에 가린 새 파일이 만들어집니다. 결과가 처음부터 수식이 아닌 값으로 들어가서 값 붙여넣기를 따로 할 필요가 없습니다. 파일은 브라우저 밖으로 나가지 않습니다.</p>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;margin-top:32px;">Other languages: <a href="{{post:guide-en}}" style="color:#2563eb;">English</a> · <a href="{{post:guide-ja}}" style="color:#2563eb;">日本語</a></p>
+
+</div>

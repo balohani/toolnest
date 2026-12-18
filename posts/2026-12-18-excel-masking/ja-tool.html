@@ -1,0 +1,73 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.8;color:#1f2937;">
+
+<div style="border:1px solid #dbeafe;background:#eff6ff;border-radius:12px;padding:16px 18px;margin:0 0 24px;">
+<p style="margin:0 0 6px;"><b>無料</b> · インストール不要 · アップロードなし(ブラウザ内で処理)</p>
+<p style="margin:0 0 14px;font-size:15px;color:#374151;">ExcelやCSVファイルに入っている氏名、電話番号、メールアドレス、住所を、列ごとに伏せ字(*)にします。山田 太郎は「山* 太*」、090-1234-5678は「090-****-5678」になります。</p>
+<a href="#toolnest-excel-masking" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;">個人情報マスキングを使う</a>
+</div>
+
+<p>当選者の一覧を公開するときや、顧客リストを外部に渡すときは、氏名や電話番号の一部を隠す必要があります。関数でやると列ごとに式が違ううえ、姓と名の間のスペースが全角か半角か、電話番号にハイフンがあるかないかで、うまく伏せられないことがあります。ファイルを読み込んで列ごとに伏せ方を選ぶだけで済むように、このツールを作りました。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">主な機能</h2>
+<ul style="padding-left:20px;margin:0 0 8px;">
+<li style="margin:4px 0;">氏名は姓と名をそれぞれ伏せます。2文字なら1文字目を、3文字以上なら最初と最後の文字を残すので、山田 太郎は「山* 太*」、長谷川 一郎は「長*川 一*」、スペースのない山田太郎は「山**郎」です。全角スペースでも半角スペースでも区切りとして扱います。</li>
+<li style="margin:4px 0;">電話番号は真ん中の番号だけを伏せます。090-1234-5678も03-1234-5678も、ハイフンなしの09012345678も伏せられます。全角数字(０９０-１２３４-５６７８)は半角に直してから伏せます。</li>
+<li style="margin:4px 0;">メールアドレスは、@の前は先頭の数文字だけを残し、@から後ろはそのままです(yamada@example.jp → ya****@example.jp)。</li>
+<li style="margin:4px 0;">マイナンバーなどのID番号、カード番号、口座番号は末尾4桁だけ残します。住所は都道府県と市区町村まで、生年月日は年だけ残します。「すべて伏せる」「先頭と末尾の文字数を指定」も選べます。</li>
+<li style="margin:4px 0;">ツールが見出し(氏名、電話番号、メールなど)と中身から、列ごとの伏せ方を自動で選びます。伏せる設定にした列だけが変わり、ほかの列や書式、ほかのシートはそのまま残ります。</li>
+</ul>
+
+<div id="toolnest-excel-masking" data-lang="ja" style="margin:24px 0;"></div><script src="https://cdn.jsdelivr.net/gh/balohani/toolnest@d15b4891756d703fded915f4b3512643926b93f4/tools/excel-masking/excel-masking.js"></script>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">画面</h2>
+<img src="https://cdn.jsdelivr.net/gh/balohani/toolnest@d15b4891756d703fded915f4b3512643926b93f4/tools/excel-masking/docs/paste-ja.png" alt="Excelからコピーした氏名、電話番号、メールアドレス、備考の4列を貼り付けて伏せ字にした画面" style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px;" loading="lazy" />
+<p style="font-size:14px;color:#6b7280;text-align:center;margin:8px 0 0;">Excelでコピーした4列を貼り付けたところです。備考の列は「伏せない」になっているので、残りの3列だけが変わっています。</p>
+<img src="https://cdn.jsdelivr.net/gh/balohani/toolnest@d15b4891756d703fded915f4b3512643926b93f4/tools/excel-masking/docs/screen-ja.png" alt="個人情報マスキングツールの最初の画面。Excel・CSVファイルとセルを貼り付けのタブがある" style="display:block;width:100%;max-width:420px;height:auto;margin:20px auto 0;border:1px solid #e5e7eb;border-radius:10px;" loading="lazy" />
+<p style="font-size:14px;color:#6b7280;text-align:center;margin:8px 0 0;">最初の画面です。ファイルを選ぶか、「セルを貼り付け」タブに切り替えます。</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">使い方</h2>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">ExcelかCSVのファイルをドラッグするか、<b>ファイルを選択</b>を押します。数行だけなら、Excelで範囲をコピーして<b>セルを貼り付け</b>タブに貼り付けます。</li>
+<li style="margin:6px 0;"><b>列ごとの伏せ方</b>で、自動で選ばれた伏せ方が合っているか確かめます。違う列は選び直し、伏せたくない列は<b>伏せない</b>を選びます。</li>
+<li style="margin:6px 0;">必要なら<b>伏せ字に使う文字</b>を*、●、○、X、#から選びます。</li>
+<li style="margin:6px 0;"><b>マスキングする</b>を押し、<b>結果ファイルをダウンロード</b>を押します。貼り付けた場合は<b>結果をコピー</b>でExcelにそのまま貼り付けるか、<b>Excelファイルで保存</b>を押します。</li>
+</ol>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">できあがるファイル</h2>
+<p>元のファイル名の後ろに<code>_マスキング</code>が付いた新しいファイルが保存されます。元のファイルは変わりません。形式はExcel(.xlsx)かCSV(UTF-8、BOM付き)から選べます。</p>
+<p>伏せたセルは文字列として保存されます。ほかのセルに<code>=A2&amp;"様"</code>のような、伏せたセルを参照する数式があると、保存されている計算結果に元の氏名が残ってしまいます。ツールはこの計算結果を消し、Excelで開いたときに計算し直されるようにします。画面には、変わった行数とセル数、それに結果の最初の8行が表示されます。</p>
+
+<a href="#toolnest-excel-masking" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:28px 0;">個人情報マスキングを使う</a>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">対応ファイルと制限</h2>
+<ul style="padding-left:20px;margin:0;">
+<li style="margin:4px 0;">読み込めるファイル: .xlsx、.xlsm、.csv、.tsv、.txt。CSVはUTF-8でもShift_JISでも文字化けせずに読み込みます。</li>
+<li style="margin:4px 0;">古い.xlsファイルは、Excelで.xlsxに保存し直してから選んでください。.xlsmは.xlsxで保存されるので、マクロは消えます。</li>
+<li style="margin:4px 0;">1回に処理するのは1シートです。複数のシートに個人情報がある場合は、シートを切り替えてもう一度実行してください。</li>
+<li style="margin:4px 0;">伏せた列に数式があると、その計算結果を伏せ字にした文字に置き換えます。ほかの列の数式はそのままです。</li>
+<li style="margin:4px 0;">伏せ方は決まったルールに沿っているので、変わった書き方の値は伏せ漏れが出ることがあります。共有する前にプレビューで結果を確かめてください。</li>
+<li style="margin:4px 0;">Chromeで10万行のシートの氏名・電話番号・メールの3列を伏せたところ、0.3秒もかかりませんでした。ファイルが大きいと、読み込みと保存に少し時間がかかります。</li>
+</ul>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">よくある質問</h2>
+<p style="margin:16px 0 4px;font-weight:700;">個人情報が入ったファイルがサーバーに送られませんか?</p>
+<p style="margin:0;">送られません。読み込みから伏せ字の処理、保存まで、いま開いているブラウザの中で終わります。個人情報を隠すためのツールがデータを外に送ったら本末転倒なので、どこにも送らない作りにしました。</p>
+<p style="margin:16px 0 4px;font-weight:700;">Excelで列を非表示にするだけではだめですか?</p>
+<p style="margin:0;">受け取った人が右クリックで「再表示」を選べば、すぐに見えてしまいます。外に渡すファイルなら、値そのものを変える必要があります。</p>
+<p style="margin:16px 0 4px;font-weight:700;">関数で伏せ字にする方法も知りたいです。</p>
+<p style="margin:0;">LEFT、REPT、FINDなどの関数でもできます。氏名、電話番号、メール、マイナンバーごとの式と、最後に必ずやる「値の貼り付け」は<a href="{{post:guide-ja}}" style="color:#2563eb;">Excelで名前や電話番号の一部を伏せ字にする関数</a>にまとめました。</p>
+<p style="margin:16px 0 4px;font-weight:700;">*ではなく●や○で伏せられますか?</p>
+<p style="margin:0;"><b>伏せ字に使う文字</b>で●か○を選んでください。山田 太郎は「山● 太●」になります。</p>
+<p style="margin:20px 0 0;font-size:14px;color:#6b7280;">伏せ字にした一覧を部署ごとのファイルに分けたいときは、<a href="https://toolnest-jp.blogspot.com/2026/12/excel-split.html" style="color:#2563eb;">Excelファイル分割ツール</a>が使えます。質問や不具合の報告は、コメントではなく<a href="https://github.com/balohani/toolnest/issues" style="color:#2563eb;">GitHub Issues</a>にお願いします。</p>
+
+<div style="text-align:center;margin:36px 0 24px;">
+<p style="margin:0 0 10px;font-size:15px;color:#374151;">役に立ったら、コーヒー1杯分の応援をいただけるとうれしいです。</p>
+<a href="https://buymeacoffee.com/balohani" target="_blank" rel="noopener" style="display:inline-block;background:#ffdd00;color:#000;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px;">Buy Me a Coffee</a>
+</div>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;">Other languages: <a href="{{post:tool-ko}}" style="color:#2563eb;">한국어</a> · <a href="{{post:tool-en}}" style="color:#2563eb;">English</a></p>
+
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"個人情報マスキング (ToolNest)","description":"ExcelやCSVの氏名、電話番号、メールアドレス、住所を列ごとに伏せ字にする無料のWebツール。ファイルはブラウザの中だけで処理されます。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","inLanguage":"ja","url":"{{post:tool-ja}}","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+</script>

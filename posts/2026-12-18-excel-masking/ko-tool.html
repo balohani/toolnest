@@ -1,0 +1,74 @@
+<div style="max-width:720px;margin:0 auto;font-size:16px;line-height:1.75;color:#1f2937;word-break:keep-all;">
+
+<div style="border:1px solid #dbeafe;background:#eff6ff;border-radius:12px;padding:16px 18px;margin:0 0 24px;">
+<p style="margin:0 0 6px;"><b>무료</b> · 설치 없음 · 파일 업로드 없음 (브라우저 안에서만 처리)</p>
+<p style="margin:0 0 14px;font-size:15px;color:#374151;">엑셀이나 CSV 파일에 든 이름, 전화번호, 이메일, 주민등록번호, 주소를 열마다 별표(*)로 가려 주는 도구입니다. 홍길동은 홍*동, 010-1234-5678은 010-****-5678이 됩니다.</p>
+<a href="#toolnest-excel-masking" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;">개인정보 마스킹 바로 쓰기</a>
+</div>
+
+<p>이벤트 당첨자 명단을 올리거나 고객 목록을 다른 팀에 넘길 때는 이름 가운데 글자와 전화번호 가운데 자리를 가려야 합니다. 엑셀 함수로 하려면 열마다 수식을 따로 짜야 하고, 두 글자 이름이나 02로 시작하는 번호처럼 모양이 다른 값은 결과가 틀어지기 쉽습니다. 그래서 파일을 넣고 열마다 가릴 방식만 고르면 끝나도록 이 도구를 만들었습니다.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">주요 기능</h2>
+<ul style="padding-left:20px;margin:0 0 8px;">
+<li style="margin:4px 0;">이름은 가운데 글자를 가립니다. 홍길동은 홍*동, 남궁민수는 남**수, 두 글자 이름인 이순은 이*가 됩니다. 영어 이름은 단어마다 첫 글자만 남깁니다(John Smith → J*** S****).</li>
+<li style="margin:4px 0;">전화번호는 가운데 자리만 가립니다. 010-1234-5678, 02-123-4567, 01012345678처럼 하이픈이 있든 없든 모두 처리합니다. 엑셀이 맨 앞 0을 없애서 1012345678로 저장된 번호도 010****5678로 가려집니다.</li>
+<li style="margin:4px 0;">이메일은 아이디 앞 몇 글자와 @ 뒤 도메인을 남깁니다(hong@example.com → ho**@example.com). 주민등록번호는 생년월일과 뒷자리 첫 숫자만 남깁니다(900101-1******).</li>
+<li style="margin:4px 0;">카드·계좌번호는 뒤 4자리만, 주소는 시도와 시군구까지만, 생년월일은 연도만 남깁니다. '전부 가리기'와 '앞뒤 몇 글자만 남기기'도 고를 수 있습니다.</li>
+<li style="margin:4px 0;">열 제목('이름', '연락처', '이메일' 등)과 내용에 맞춰 가릴 방식이 자동으로 정해집니다. 가리기로 한 열만 바뀌고, 나머지 열과 서식, 다른 시트는 그대로입니다.</li>
+</ul>
+
+<div id="toolnest-excel-masking" data-lang="ko" style="margin:24px 0;"></div><script src="https://cdn.jsdelivr.net/gh/balohani/toolnest@d15b4891756d703fded915f4b3512643926b93f4/tools/excel-masking/excel-masking.js"></script>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">화면</h2>
+<img src="https://cdn.jsdelivr.net/gh/balohani/toolnest@d15b4891756d703fded915f4b3512643926b93f4/tools/excel-masking/docs/file-ko.png" alt="회원 명단 엑셀 파일을 넣고 회원명, 휴대폰, 주소, 주민등록번호 열을 가린 결과 화면" style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px;" loading="lazy" />
+<p style="font-size:14px;color:#6b7280;text-align:center;margin:8px 0 0;">회원 명단 파일을 넣은 화면입니다. 금액 열은 자동으로 '가리지 않음'이 선택됐고, 가림 문자는 ○로 바꿔서 돌렸습니다.</p>
+<img src="https://cdn.jsdelivr.net/gh/balohani/toolnest@d15b4891756d703fded915f4b3512643926b93f4/tools/excel-masking/docs/paste-ko.png" alt="엑셀에서 복사한 이름, 연락처, 이메일, 메모 네 열을 붙여 넣고 가린 화면" style="display:block;width:100%;max-width:420px;height:auto;margin:20px auto 0;border:1px solid #e5e7eb;border-radius:10px;" loading="lazy" />
+<p style="font-size:14px;color:#6b7280;text-align:center;margin:8px 0 0;">엑셀에서 셀 여러 개를 복사해 붙여 넣은 화면입니다. 메모 열은 그대로 두고 나머지 세 열만 가렸습니다.</p>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">사용 방법</h2>
+<ol style="padding-left:22px;margin:0;">
+<li style="margin:6px 0;">엑셀이나 CSV 파일을 끌어다 놓거나 <b>파일 선택</b>을 누릅니다. 몇 줄만 가릴 거라면 엑셀에서 셀을 복사해 <b>셀 붙여넣기</b> 탭에 넣으면 됩니다.</li>
+<li style="margin:6px 0;"><b>열마다 가리는 방식</b>에서 자동으로 골라진 방식이 맞는지 확인합니다. 방식이 잘못 골라진 열은 목록에서 바꾸고, 가리지 않을 열은 <b>가리지 않음</b>으로 둡니다.</li>
+<li style="margin:6px 0;">필요하면 <b>가림 문자</b>를 *, ●, ○, X, # 중에서 고릅니다.</li>
+<li style="margin:6px 0;"><b>마스킹하기</b>를 누른 다음 <b>결과 파일 다운로드</b>를 누릅니다. 셀을 붙여 넣어서 썼다면 <b>결과 복사</b>를 눌러 엑셀에 바로 붙이거나 <b>엑셀 파일로 저장</b>을 누릅니다.</li>
+</ol>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">결과물</h2>
+<p>원래 파일 이름 뒤에 <code>_마스킹</code>이 붙은 새 파일이 저장되고 원본 파일은 바뀌지 않습니다. 저장 형식은 엑셀(.xlsx)과 CSV 중에서 고를 수 있습니다. CSV는 UTF-8로 저장돼서 엑셀에서 열어도 한글이 깨지지 않습니다.</p>
+<p>가린 칸에는 수식이 아니라 가린 글자 자체가 들어갑니다. 다른 칸에 <code>=A2&amp;"님"</code>처럼 가린 칸을 쓰는 수식이 있을 수도 있습니다. 이런 수식에는 원래 이름이 든 계산 결과가 저장돼 있어서 이 값도 함께 지웁니다. 지운 값은 엑셀에서 파일을 열 때 다시 계산됩니다.</p>
+<p>화면에는 몇 행에서 몇 칸이 바뀌었는지가 나오고, 처음 8행은 결과를 미리 볼 수 있습니다.</p>
+
+<a href="#toolnest-excel-masking" style="display:block;text-align:center;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:28px 0;">개인정보 마스킹 도구 열기</a>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">지원 파일과 제한</h2>
+<ul style="padding-left:20px;margin:0;">
+<li style="margin:4px 0;">넣을 수 있는 파일: .xlsx, .xlsm, .csv, .tsv, .txt. CSV 파일은 UTF-8이든 CP949(EUC-KR)든 모두 열 수 있습니다.</li>
+<li style="margin:4px 0;">옛날 .xls 파일은 엑셀에서 .xlsx로 다시 저장한 뒤 넣어 주세요. .xlsm 파일을 넣으면 결과가 .xlsx로 저장돼서 매크로는 빠집니다.</li>
+<li style="margin:4px 0;">한 번에 시트 하나씩만 가릴 수 있습니다. 시트가 여러 개라면 시트를 바꿔 가며 한 번씩 돌려 주세요.</li>
+<li style="margin:4px 0;">가린 열 안에 수식이 있던 칸은 수식이 지워지고, 그 계산 결과를 가린 값이 대신 들어갑니다. 다른 열의 수식은 그대로입니다.</li>
+<li style="margin:4px 0;">값마다 정해진 규칙대로 가리기 때문에 모양이 특이한 값은 생각과 다르게 가려질 수 있습니다. 저장하기 전에 화면의 미리보기를 한 번 확인해 주세요.</li>
+<li style="margin:4px 0;">크롬에서 10만 행짜리 시트의 이름, 전화번호, 이메일 세 열을 가리는 데 0.3초가 안 걸렸습니다. 파일이 크면 읽고 저장하는 데 시간이 조금 더 걸립니다.</li>
+</ul>
+
+<h2 style="font-size:21px;margin:32px 0 12px;">자주 묻는 질문</h2>
+<p style="margin:16px 0 4px;font-weight:700;">개인정보가 든 파일인데 서버로 올라가나요?</p>
+<p style="margin:0;">아니요. 파일을 읽고 가리고 저장하는 과정이 모두 지금 보고 계신 브라우저 안에서 끝납니다. 개인정보를 가리는 도구가 정작 파일을 밖으로 보내면 말이 안 되니까요. 그래서 파일이 어디로도 나가지 않게 만들었습니다.</p>
+<p style="margin:16px 0 4px;font-weight:700;">엑셀에서 열을 숨기면 되지 않나요?</p>
+<p style="margin:0;">숨긴 열은 받는 사람이 '숨기기 취소'를 누르면 바로 다시 보입니다. 다른 사람에게 넘길 파일이라면 값 자체를 바꿔야 합니다.</p>
+<p style="margin:16px 0 4px;font-weight:700;">함수로 직접 할 수는 없나요?</p>
+<p style="margin:0;">REPLACE, LEFT, REPT 같은 함수로도 가릴 수 있습니다. 항목별 수식과, 다 만든 뒤 꼭 해야 하는 '값 붙여넣기'는 <a href="{{post:guide-ko}}" style="color:#2563eb;">엑셀 이름·전화번호 가운데 별표 처리 함수</a> 글에 정리해 두었습니다.</p>
+<p style="margin:16px 0 4px;font-weight:700;">별표 대신 ○로 가릴 수 있나요?</p>
+<p style="margin:0;"><b>가림 문자</b>에서 ○나 ●를 고르면 됩니다. 홍길동은 홍○동이 됩니다.</p>
+<p style="margin:20px 0 0;font-size:14px;color:#6b7280;">가린 명단을 부서별 파일로 나눠야 한다면 <a href="https://toolnest-kr.blogspot.com/2026/12/excel-split.html" style="color:#2563eb;">엑셀 파일 나누기</a>를 이어서 쓰면 됩니다. 궁금한 점이나 오류는 댓글 말고 <a href="https://github.com/balohani/toolnest/issues" style="color:#2563eb;">GitHub Issues</a>에 남겨 주세요.</p>
+
+<div style="text-align:center;margin:36px 0 24px;">
+<p style="margin:0 0 10px;font-size:15px;color:#374151;">도움이 됐다면 커피 한 잔으로 응원해 주세요. 큰 힘이 됩니다.</p>
+<a href="https://buymeacoffee.com/balohani" target="_blank" rel="noopener" style="display:inline-block;background:#ffdd00;color:#000;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px;">Buy Me a Coffee</a>
+</div>
+
+<p style="font-size:14px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px;">Other languages: <a href="{{post:tool-en}}" style="color:#2563eb;">English</a> · <a href="{{post:tool-ja}}" style="color:#2563eb;">日本語</a></p>
+
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"개인정보 마스킹 (ToolNest)","description":"엑셀·CSV 파일의 이름, 전화번호, 이메일, 주민등록번호, 주소를 열마다 별표로 가리는 무료 웹 도구. 파일은 브라우저 안에서만 처리됩니다.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","inLanguage":"ko","url":"{{post:tool-ko}}","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
+</script>
