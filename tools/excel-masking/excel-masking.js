@@ -61,7 +61,7 @@
       unsupported: "지원하지 않는 파일입니다: ",
       error: "오류: ",
       suffix: "_마스킹",
-      note: "원본 파일은 그대로 두고, 가린 결과를 새 파일로 받습니다. 수식이 있던 칸은 계산 결과를 가린 글자로 바뀝니다.",
+      note: "원본 파일은 그대로 두고, 가린 결과를 새 파일로 받습니다. 가린 열에 수식이 있던 칸은 계산 결과를 가린 글자로 바뀝니다. 다른 칸의 수식이 가린 칸을 참조하면 저장된 계산 결과를 지우고, 엑셀에서 열 때 다시 계산되게 합니다.",
       privacy: "파일은 서버로 전송되지 않고 이 브라우저 안에서만 처리됩니다.",
       r: {
         none: "가리지 않음", name: "이름 (홍*동)", phone: "전화번호 (010-****-5678)", email: "이메일 (ab****@naver.com)",
@@ -107,7 +107,7 @@
       unsupported: "Unsupported file: ",
       error: "Error: ",
       suffix: "_masked",
-      note: "Your original file is not changed; you download a masked copy. Cells that held a formula get the masked text of their result.",
+      note: "Your original file is not changed; you download a masked copy. A formula cell in a masked column becomes the masked text of its result. Formulas elsewhere that refer to a masked cell lose their stored result, and Excel recalculates them when the file opens.",
       privacy: "Files are never uploaded. Everything happens inside this browser.",
       r: {
         none: "Don't mask", name: "Name (J*** S****)", phone: "Phone ((555) ***-4567)", email: "Email (jo****@gmail.com)",
@@ -153,7 +153,7 @@
       unsupported: "対応していないファイルです: ",
       error: "エラー: ",
       suffix: "_マスキング",
-      note: "元のファイルは変更せず、伏せ字にしたコピーをダウンロードします。数式があったセルは、計算結果を伏せ字にした文字に置き換わります。",
+      note: "元のファイルは変更せず、伏せ字にしたコピーをダウンロードします。伏せた列の数式セルは、計算結果を伏せ字にした文字に置き換わります。ほかのセルの数式が伏せたセルを参照している場合は、保存されている計算結果を消し、Excelで開いたときに再計算されるようにします。",
       privacy: "ファイルはサーバーに送信されず、このブラウザの中だけで処理されます。",
       r: {
         none: "伏せない", name: "氏名(山* 太*)", phone: "電話番号(090-****-5678)", email: "メール(ya****@gmail.com)",
@@ -607,6 +607,7 @@
         var isDateFmt = typeof v === "number" && cell.numFmt && /[yd]/i.test(String(cell.numFmt).replace(/"[^"]*"/g, ""));
         var m = maskValue(v, rules[k], { ch: opt.ch, first: opt.first, last: opt.last, dateNumber: isDateFmt });
         if (m === v) return;
+        if (opt.originals) opt.originals.push(textOf(v));
         cell.value = m;
         // a masked value is text: drop number/date formats so Excel shows it as written
         if (cell.numFmt) cell.numFmt = "@";
@@ -615,6 +616,37 @@
     }
     if (!rows) throw userError("NO_ROWS");
     return { rows: rows, cols: cols.length, cells: cells };
+  }
+
+  // Formulas elsewhere that point at a masked cell (=A2&"님") keep a cached result with the original value.
+  // Drop those cached results; Excel recalculates them when the file is opened.
+  function scrubFormulaResults(wb, originals) {
+    var set = originals.filter(function (x) { return x && x.length >= 2; });
+    if (!set.length) return 0;
+    var n = 0;
+    wb.worksheets.forEach(function (ws) {
+      ws.eachRow({ includeEmpty: false }, function (row) {
+        row.eachCell({ includeEmpty: false }, function (cell) {
+          var v = cell.value;
+          if (!v || typeof v !== "object" || (v.formula === undefined && v.sharedFormula === undefined)) return;
+          var r = textOf(v.result);
+          if (!r) return;
+          for (var i = 0; i < set.length; i++) {
+            if (r.indexOf(set[i]) >= 0) {
+              var nv = {};
+              if (v.formula !== undefined) nv.formula = v.formula; else nv.sharedFormula = v.sharedFormula;
+              if (v.shareType) nv.shareType = v.shareType;
+              if (v.ref) nv.ref = v.ref;
+              cell.value = nv;
+              n++;
+              return;
+            }
+          }
+        });
+      });
+    });
+    if (n) { wb.calcProperties = wb.calcProperties || {}; wb.calcProperties.fullCalcOnLoad = true; }
+    return n;
   }
 
   function csvField(v) {
@@ -972,7 +1004,9 @@
       }).then(function (wb2) {
         var ws2 = wb2.getWorksheet(sheetName) || wb2.worksheets[0];
         var counts;
-        try { counts = maskWorksheet(ws2, hr, rl, opt); } catch (e) { if (e.message === "NO_ROWS") throw userError(t.no_rows); throw e; }
+        var originals = [];
+        try { counts = maskWorksheet(ws2, hr, rl, { ch: opt.ch, first: opt.first, last: opt.last, originals: originals }); } catch (e) { if (e.message === "NO_ROWS") throw userError(t.no_rows); throw e; }
+        scrubFormulaResults(wb2, originals);
         showResult(counts, state.grid, sheetGrid(ws2, hr + PREVIEW_ROWS + 50), hr, rl);
         if (rC.checked) {
           offer(sheetToCsv(ws2), baseName() + t.suffix + ".csv", "text/csv;charset=utf-8");
@@ -1023,7 +1057,7 @@
   var api = {
     version: VERSION, mount: mount, maskValue: maskValue, guessRule: guessRule, guessHeaderRow: guessHeaderRow,
     columnInfo: columnInfo, maskGrid: maskGrid, maskWorksheet: maskWorksheet, parsePaste: parsePaste,
-    openFile: openFile, sheetGrid: sheetGrid, sheetToCsv: sheetToCsv, RULES: RULES,
+    openFile: openFile, sheetGrid: sheetGrid, scrubFormulaResults: scrubFormulaResults, sheetToCsv: sheetToCsv, RULES: RULES,
     _decodeBytes: decodeBytes, _T: T
   };
   window.ToolNestExcelMasking = api;

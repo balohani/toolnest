@@ -188,6 +188,30 @@ eq(M.guessRule("", ["사과", "배", "포도"]), "none", "content none");
   eq(s.getCell("A1").value, "이름", "header kept");
 }
 
+// ---------------------------------------------------------------- formulas that copy a masked value
+{
+  const wb = new ExcelJS.Workbook();
+  const ws = wb.addWorksheet("s");
+  ws.addRow(["이름", "인사말", "합계"]);
+  ws.addRow(["홍길동", { formula: 'A2&" 님"', result: "홍길동 님" }, { formula: "1+1", result: 2 }]);
+  wb.addWorksheet("t").addRow([{ formula: "s!A2", result: "홍길동" }]);
+  const buf = await wb.xlsx.writeBuffer();
+  const o = await M.openFile(ExcelJS, "f.xlsx", buf);
+  const originals = [];
+  M.maskWorksheet(o.wb.worksheets[0], 1, { 1: "name" }, { ch: "*", originals });
+  eq(originals, ["홍길동"], "originals collected");
+  eq(M.scrubFormulaResults(o.wb, originals), 2, "two cached results dropped");
+  const out = await o.wb.xlsx.writeBuffer();
+  const wb2 = new ExcelJS.Workbook(); await wb2.xlsx.load(out);
+  const s = wb2.getWorksheet("s");
+  eq(s.getCell("B2").formula, 'A2&" 님"', "formula kept");
+  ok(s.getCell("B2").result === undefined, "cached result removed");
+  eq(s.getCell("C2").result, 2, "unrelated result kept");
+  ok(wb2.getWorksheet("t").getCell("A1").result === undefined, "cross-sheet cached result removed");
+  ok(o.wb.calcProperties.fullCalcOnLoad === true, "full calc on load set");
+  fs.writeFileSync(path.join(process.env.TMPDIR || "/tmp", "tn-mask-scrub.xlsx"), Buffer.from(out));
+}
+
 // ---------------------------------------------------------------- csv (cp949, shift_jis, utf-8 bom)
 {
   const iconvKo = new TextEncoder(); // utf-8 only in node; build cp949 bytes by hand via known mapping is heavy, so use a decoded sample
