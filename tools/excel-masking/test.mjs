@@ -78,6 +78,10 @@ eq(m("東京都千代田区丸の内1-9-1", "address"), "東京都千代田区**
 eq(m("〒530-0001 大阪府大阪市北区梅田3-1-1", "address"), "〒530-0001 大阪府大阪市北区*******", "jp ward");
 eq(m("北海道札幌市中央区北1条西2丁目", "address"), "北海道札幌市中央区*******", "jp hokkaido");
 eq(m("350 5th Ave, Suite 3000, New York, NY 10118", "address"), "*** *** ***, ***** ****, New York, NY 10118", "us address");
+eq(m("1600 Amphitheatre Pkwy, Mountain View, CA 94043", "address"), "**** ************ ****, Mountain View, CA 94043", "us 3 parts");
+eq(m("350 5th Ave, New York NY 10118", "address"), "*** *** ***, New York NY 10118", "us 2 parts");
+eq(m("1600 Amphitheatre Pkwy Mountain View CA 94043", "address"), "**** ************ **** ******** **** CA 94043", "us no commas");
+eq(m("221B Baker Street London", "address"), "**** ***** ****** ******", "latin unknown");
 eq(m("서울", "address"), "서*", "one word: half hidden");
 
 // ---------------------------------------------------------------- birth dates

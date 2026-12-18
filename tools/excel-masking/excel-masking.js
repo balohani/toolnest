@@ -282,13 +282,16 @@
       var head = m ? m[0] : "";
       if (head && head.length < s.length) return head + maskAllHard(s.slice(head.length), ch);
     }
-    // US style with commas: keep the last two parts (City, ST ZIP)
-    if (!/[가-힣\u3040-\u30FF\u4E00-\u9FFF]/.test(s) && s.indexOf(",") >= 0) {
+    // US style: keep "City, ST ZIP" (the last two comma parts, or the last one when there are two), mask the street
+    if (!/[가-힣\u3040-\u30FF\u4E00-\u9FFF]/.test(s)) {
       var parts = s.split(",");
-      if (parts.length >= 3) {
-        var keep = parts.slice(-2).join(",");
-        return parts.slice(0, -2).map(function (p) { return maskAllHard(p, ch); }).join(",") + "," + keep;
+      if (parts.length >= 2) {
+        var k = parts.length >= 3 ? 2 : 1;
+        return parts.slice(0, -k).map(function (p) { return maskAllHard(p, ch); }).join(",") + "," + parts.slice(-k).join(",");
       }
+      var tail = s.match(/\s([A-Z]{2}\s+\d{5}(-\d{4})?)$/);
+      if (tail) return maskAllHard(s.slice(0, tail.index), ch) + s.slice(tail.index);
+      return maskAllHard(s, ch);
     }
     // Korean style: keep the first two words (서울특별시 강남구), plus the 3rd when the 2nd is a city with wards (수원시 영통구)
     var words = s.split(/(\s+)/), out = [], kept = 0, limit = 2;
