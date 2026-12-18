@@ -160,7 +160,7 @@
       "slug": "excel-masking",
       "name_ko": "개인정보 마스킹",
       "path": "tools/excel-masking",
-      "embed": "<div id=\"toolnest-excel-masking\" data-lang=\"ko\"></div><script src=\"https://cdn.jsdelivr.net/gh/balohani/toolnest@d15b4891756d703fded915f4b3512643926b93f4/tools/excel-masking/excel-masking.js\"></script>",
+      "embed": "<div id=\"toolnest-excel-masking\" data-lang=\"ko\"></div><script src=\"https://cdn.jsdelivr.net/gh/balohani/toolnest@af694c6ba0b4738c631969c3ddd850edaa71fd2d/tools/excel-masking/excel-masking.js\"></script>",
       "status": "drafted",
       "added": "2026-12-18",
       "run_id": "2026-12-18-excel-masking"
