@@ -1,9 +1,10 @@
 # ToolNest automation runbook
 
-This is what the scheduled Claude run does, twice a week (Tue and Fri, KST).
+This is what the scheduled Claude run does, once a week (Fri, KST).
 Read this whole file before doing anything. Talk to 준환 **only in Korean**.
+Where this file and the skills (`toolnest-idea`, `toolnest-post`) disagree, this file wins.
 
-The run ends with **drafts** on the three blogs and a Korean report.
+The run ends with **drafts** on the blogs and a Korean report.
 It never publishes. 준환 publishes by running the "Publish to Blogger" workflow.
 
 ## Fixed facts
@@ -19,6 +20,35 @@ It never publishes. 준환 publishes by running the "Publish to Blogger" workflo
 - Use the account skills `toolnest-idea`, `toolnest-post`, and `humanizer` if they are available.
   If not, follow the rules in this file; they are enough.
 
+## Strategy (준환 확정, 2026-12-20)
+
+Why this changed: after 3 weeks and about 30 Excel posts per blog, Google showed 0 impressions and
+Search Console listed most posts as "Crawled - currently not indexed" (Google read them and chose not to
+index them yet). What works for small free-tool sites, from case studies we checked:
+the tool itself is the page (people want to do, not read), a few deep pages beat many thin templated ones,
+each tool needs one clear reason to exist (ToolNest's is: files never leave the device),
+and early links come from build stories and listings, not from waiting.
+
+So every run follows these rules:
+1. **Fewer, better posts.** One tool per week. One tool post per chosen language. No separate guide post
+   by default; put guide material (manual method, common questions) into the tool post's FAQ.
+   A guide post is allowed only when there is clear separate search demand for a different question,
+   and then at most one, in the main language only.
+2. **Blue ocean only.** The tool must answer something people really search for, where page one has no
+   good dedicated free tool (only generic tools, forum threads, paid apps, or tools that upload files).
+   Prefer topics where "nothing is uploaded" is a real advantage (ID cards, personal data, private chats,
+   work files).
+3. **Not only Excel.** Excel is one category among many. Do not pick another Excel tool if the last two
+   tools were Excel.
+4. **Never help 준환's competitors.** No tools for overseas purchase-agency / cross-border resellers
+   (해외구매대행 셀러): no reseller margin or customs-for-sellers calculators, product-name checkers for
+   open markets, KC/전안법 item checkers for sellers, sourcing helpers. Consumer-side tools are fine.
+5. **Languages by evidence.** Publish only in the languages where you found demand evidence. Korean-only
+   is fine. Do not write EN/JA posts just to fill the blogs.
+6. **Evidence first.** 준환 wants to be convinced before anything ships. The report must say why this
+   tool, with the concrete evidence (who asks for it, what ranks now and why it is beatable), and must
+   separate checked facts from guesses. Never invent search volumes.
+
 ## 0. Start
 
 1. Clone this repo with push access. Read `state/registry.json` and `state/blogger.json`.
@@ -29,8 +59,12 @@ It never publishes. 준환 publishes by running the "Publish to Blogger" workflo
 
 ## 1. Pick the tool
 
-Follow `toolnest-idea` (scorecard, hard filters, demand check with web search).
+Follow `toolnest-idea` (scorecard, hard filters, demand check with web search), plus the Strategy rules
+above. For the demand check, search in each language and look at who actually ranks: a dedicated free
+browser tool on page one means it is not a blue ocean.
 Skip every slug already in `registry.json` (tools and `rejected_ideas`).
+Decide the category (see "Categories" below) and the languages to publish, and write the evidence down;
+it goes into the registry entry (`why`) and the report.
 Pick the top idea scoring 30+. If none reaches 30, take the best 26+ and say so in the report.
 Record the other strong candidates in `rejected_ideas` only if they failed a hard filter;
 keep good ones out so a later run can pick them.
@@ -57,19 +91,27 @@ Commit and push the tool first. Then use the commit SHA for the embed:
 
 ## 3. Write the posts
 
-Six posts per run, in `posts/<run_id>/`:
+One tool post per chosen language, in `posts/<run_id>/` (`ko-tool.html`, `en-tool.html`, `ja-tool.html`,
+only the languages chosen). Optional guide post only under Strategy rule 1.
 
-| key | what | files |
-|---|---|---|
-| `tool` | the tool post, ToolNest template (`toolnest-post`) with the embed | `ko-tool.html`, `en-tool.html`, `ja-tool.html` |
-| `guide` | one guide post answering a real search question around the tool's task, linking to the tool post | `ko-guide.html`, `en-guide.html`, `ja-guide.html` |
+**Tool post layout (tool first).** Model: `posts/2026-12-20-id-watermark/ko-tool.html`.
+1. Short summary box: free · no install · files never uploaded, plus one or two sentences on what it does.
+2. **The embed right after the box** (use `data-hide-title="1"`), so the tool is on the first screen on a phone.
+3. Two short paragraphs: the real situation, and why the privacy point matters for this task.
+4. What it can do (3 to 5 items, concrete numbers and examples).
+5. Before/after or result images made from a sample generated by the browser test (2 or 3 images,
+   descriptive alt text). Never use real personal data or real ID designs in samples; mark samples as fake.
+6. How to use (3 or 4 steps, button names in [brackets] exactly as on screen), then the saved result.
+7. Supported files and cautions. 8. FAQ (4 or 5 real questions, including the manual way to do it if
+   people search for that). 9. GitHub Issues line, Buy Me a Coffee box, JSON-LD.
+If only some languages are published, leave out the "Other languages" line or link only the existing ones.
 
 Rules:
-- Pick the guide topic from real search evidence (questions people ask), not a reworded tool post.
 - Localize, do not translate. Native search phrase per language.
 - Apply `humanizer` to every file. Korean in 합니다체.
 - Body HTML only (no `<html>`, `<head>`), inline styles, mobile friendly.
 - Include the `WebApplication` JSON-LD in tool posts. No fake ratings.
+- Labels: exactly **one** label per post, the category name (see "Categories"). No extra tags.
 - Links between new posts use placeholders, filled in at publish time:
   `{{post:tool-ko}}`, `{{post:tool-en}}`, `{{post:tool-ja}}`, `{{post:guide-ko}}`, ...
   Each post links to its other two language versions, and each guide links to its tool post.
@@ -85,7 +127,19 @@ Rules:
   {"key": "guide", "lang": "ko", "file": "ko-guide.html", "slug": "instagram-caption-length", "title": "...", "labels": ["..."]}
  ]}
 ```
-Tool and guide use different slugs. The same slug is used across the three languages.
+Tool and guide use different slugs. The same slug is used across languages.
+
+### Categories (블로그 메뉴)
+
+Each blog has a Labels gadget titled 카테고리 / Categories / カテゴリ that lists the labels as a menu.
+Every live post must carry exactly one category label, so the menu shows only categories.
+- The category list is `state/categories.json` (per language). Existing: 엑셀/Excel, 개인정보 보호/Privacy/個人情報保護.
+- Put Excel tools in Excel. When a tool fits an existing category, use it. When it starts a new kind
+  (e.g. images, documents, chat, dates), add a new short category name for each published language to
+  `state/categories.json` in the same commit. The "Category labels" workflow then normalizes all live posts,
+  and the new category appears in the menu by itself after the post is published (Blogger lists labels
+  of published posts only). No layout change is needed.
+- Record the category in the registry entry (`"category": {"ko": "..."}`).
 
 ### 3b. Natural sentences (준환 확정, 2026-12-14; same rules as extra/holyfather/RUNBOOK.md)
 
@@ -104,10 +158,10 @@ language (English "hit hardest" -> Korean "가장 아팠다", "price in" -> "가
   Keep it only where a long sentence needs a breath.
 - Only call an expression "common" after checking real native articles with search.
 
-After writing all six files, run an **independent sentence review** before step 4. Spawn fresh agents
+After writing all post files, run an **independent sentence review** before step 4. Spawn fresh agents
 and give them only the post text (HTML tags removed). Do not give them this file, the skills, or the
-rules above: a reviewer who knows the rule list only looks for the list. Two agents in total:
-one for the two Korean posts, one for the four English and Japanese posts. Use this prompt as is
+rules above: a reviewer who knows the rule list only looks for the list. One agent for the Korean post(s),
+and one more only if English or Japanese posts are being published. Use this prompt as is
 (for EN/JA replace the first sentence with "Below are English and Japanese blog posts about a free
 browser tool; judge each as a native reader of that language", and keep the rest in Korean):
 
@@ -131,7 +185,7 @@ Put the result in the report's 문장 검수 line.
 2. Commit `posts/<run_id>/`, `registry.json`, and `REPORT.md` inside the run folder, then push.
    The push starts the "Upload drafts to Blogger" workflow.
 3. The Actions API is not reachable from Claude sessions. Instead, wait about 3 minutes, then
-   `git pull` and confirm `state/blogger.json` has six drafts for this run (the workflow commits it).
+   `git pull` and confirm `state/blogger.json` has a draft for every item of this run (the workflow commits it).
    Retry the check up to 5 times, 2 minutes apart. If the drafts never appear, say in the report that
    the upload workflow probably failed and 준환 should open Actions -> "Upload drafts to Blogger" to see the error.
 
@@ -143,15 +197,15 @@ Put the result in the report's 문장 검수 line.
 [툴네스트] <툴 이름> 임시저장 완료 (실행 ID: <run_id>)
 
 툴: <무엇을 하는 툴인지 1~2줄>
+왜 이 툴인지: <수요 근거 1줄 + 경쟁이 약한 근거 1줄. 확인한 사실과 추측을 구분>
+카테고리 / 언어: <카테고리 이름> / <발행 언어와 그 이유 짧게>
 툴 글: <글 내용 요약 1줄>
-가이드 글: <가이드 주제와 내용 요약 1줄>
 테스트: 통과 / 문제 있음(<한 줄>)
 문장 검수: 한국어 <지적 N, 반영 M> / 영어·일본어 <지적 N, 반영 M>, 대표 예시 1개
 확인 필요: <영어·일본어 등 애매한 점이 있으면 한 줄, 없으면 "없음">
 
 임시저장 글
-- 툴 글: 한국어 <edit_url> / 영어 <edit_url> / 일본어 <edit_url>
-- 가이드 글: 한국어 <edit_url> / 영어 <edit_url> / 일본어 <edit_url>
+- <언어>: <edit_url> (발행하는 언어만)
 
 발행하려면 "발행해"라고만 답해 주세요.
 ```
@@ -166,7 +220,7 @@ In whatever session he says it (the run's own session or any later one):
 3. For each, create the empty file `approve/<run_id>`, commit, push. That starts the
    "Publish to Blogger" workflow, which publishes with English permalinks and fills in the cross links.
 4. After about 3 minutes `git pull` and confirm the items are `"published"` with URLs.
-   Reply in Korean with the six live URLs. If they are not published after 5 checks 2 minutes apart,
+   Reply in Korean with the live URLs. If they are not published after 5 checks 2 minutes apart,
    say the publish workflow probably failed and he can see the error under Actions -> "Publish to Blogger".
 5. Request Google indexing for the newly published URLs (준환 확정, 2026-12-15; same as extra/holyfather/RUNBOOK.md):
    - In 준환's Chrome (Claude in Chrome), open
@@ -178,4 +232,7 @@ In whatever session he says it (the run's own session or any later one):
    - If the daily quota is hit, stop; the sitemaps are submitted, so the rest will be picked up later.
    - Naver Search Advisor is blocked for the Chrome extension; skip it.
    - If Chrome is not connected (PC off), skip and say so.
-   - Add one Korean line to the reply: "색인 요청: N/6건 완료" plus the reason if any were skipped.
+   - Add one Korean line to the reply: "색인 요청: N/M건 완료" plus the reason if any were skipped.
+6. The "Category labels" workflow runs by itself after publishing. Check that the new post shows under its
+   category in the blog menu; if the category is new and missing from the menu, open Layout and make sure
+   the Labels gadget is set to show all labels.
