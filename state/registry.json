@@ -34,6 +34,11 @@
             "ja": "https://toolnest-jp.blogspot.com/2026/12/blog-post_304.html"
           }
         ]
+      },
+      "category": {
+        "ko": "엑셀",
+        "en": "Excel",
+        "ja": "Excel"
       }
     },
     {
@@ -58,6 +63,11 @@
             "ja": "https://toolnest-jp.blogspot.com/2026/12/excel-save-one-sheet.html"
           }
         ]
+      },
+      "category": {
+        "ko": "엑셀",
+        "en": "Excel",
+        "ja": "Excel"
       }
     },
     {
@@ -82,6 +92,11 @@
             "ja": "https://toolnest-jp.blogspot.com/2026/12/excel-compare-two-columns.html"
           }
         ]
+      },
+      "category": {
+        "ko": "엑셀",
+        "en": "Excel",
+        "ja": "Excel"
       }
     },
     {
@@ -106,6 +121,11 @@
             "ja": "https://toolnest-jp.blogspot.com/2026/12/import-vcf-contacts.html"
           }
         ]
+      },
+      "category": {
+        "ko": "엑셀",
+        "en": "Excel",
+        "ja": "Excel"
       }
     },
     {
@@ -130,6 +150,11 @@
             "ja": "https://toolnest-jp.blogspot.com/2026/12/csv-utf8-vs-csv.html"
           }
         ]
+      },
+      "category": {
+        "ko": "엑셀",
+        "en": "Excel",
+        "ja": "Excel"
       }
     },
     {
@@ -154,6 +179,11 @@
             "ja": "https://toolnest-jp.blogspot.com/2026/12/excel-address-formula.html"
           }
         ]
+      },
+      "category": {
+        "ko": "엑셀",
+        "en": "Excel",
+        "ja": "Excel"
       }
     },
     {
@@ -178,6 +208,32 @@
             "ja": "https://toolnest-jp.blogspot.com/2026/12/excel-mask-formula.html"
           }
         ]
+      },
+      "category": {
+        "ko": "엑셀",
+        "en": "Excel",
+        "ja": "Excel"
+      }
+    },
+    {
+      "slug": "id-watermark",
+      "name_ko": "신분증 사본 워터마크",
+      "path": "tools/id-watermark",
+      "embed": "<div id=\"toolnest-id-watermark\" data-lang=\"ko\"></div><script src=\"https://cdn.jsdelivr.net/gh/balohani/toolnest@e91db1c0c64e6c77941345b9e9d696109a392576/tools/id-watermark/id-watermark.js\"></script>",
+      "status": "drafted",
+      "added": "2026-12-20",
+      "run_id": "2026-12-20-id-watermark",
+      "category": {
+        "ko": "개인정보 보호"
+      },
+      "langs": [
+        "ko"
+      ],
+      "why": "신분증 사본에 제출 용도 워터마크를 넣으라는 안내(보안뉴스, 링커리어)는 많은데 전용 무료 도구가 없고, 일반 워터마크 도구는 사진을 서버에 올려야 함. 영어·일본어 수요 근거는 약해서 한국어만 발행.",
+      "posts": {
+        "tool": {
+          "ko": ""
+        }
       }
     }
   ],
