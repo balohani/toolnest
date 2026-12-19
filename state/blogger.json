@@ -283,50 +283,56 @@
     "tool-ko": {
       "blog_id": "551660516564118654",
       "post_id": "7654353900376060746",
-      "status": "draft",
+      "status": "published",
       "slug": "excel-masking",
       "title": "엑셀 개인정보 마스킹: 이름·전화번호·이메일 별표 처리 (무료, 업로드 없음)",
-      "edit_url": "https://www.blogger.com/blog/post/edit/551660516564118654/7654353900376060746"
+      "edit_url": "https://www.blogger.com/blog/post/edit/551660516564118654/7654353900376060746",
+      "url": "https://toolnest-kr.blogspot.com/2026/12/excel-masking.html"
     },
     "tool-en": {
       "blog_id": "2899825018079566518",
       "post_id": "5625246957927489536",
-      "status": "draft",
+      "status": "published",
       "slug": "excel-masking",
       "title": "Mask Personal Data in Excel: Hide Names, Phone Numbers and Emails (Free)",
-      "edit_url": "https://www.blogger.com/blog/post/edit/2899825018079566518/5625246957927489536"
+      "edit_url": "https://www.blogger.com/blog/post/edit/2899825018079566518/5625246957927489536",
+      "url": "https://toolnest-en.blogspot.com/2026/12/excel-masking.html"
     },
     "tool-ja": {
       "blog_id": "1739373568154005416",
       "post_id": "5111785578257733938",
-      "status": "draft",
+      "status": "published",
       "slug": "excel-masking",
       "title": "個人情報マスキングツール|Excelの氏名・電話番号を伏せ字に(無料)",
-      "edit_url": "https://www.blogger.com/blog/post/edit/1739373568154005416/5111785578257733938"
+      "edit_url": "https://www.blogger.com/blog/post/edit/1739373568154005416/5111785578257733938",
+      "url": "https://toolnest-jp.blogspot.com/2026/12/excel-masking.html"
     },
     "guide-ko": {
       "blog_id": "551660516564118654",
       "post_id": "6236723393079644490",
-      "status": "draft",
+      "status": "published",
       "slug": "excel-mask-formula",
       "title": "엑셀 이름·전화번호 가운데 별표 처리 함수 (REPLACE·REPT)",
-      "edit_url": "https://www.blogger.com/blog/post/edit/551660516564118654/6236723393079644490"
+      "edit_url": "https://www.blogger.com/blog/post/edit/551660516564118654/6236723393079644490",
+      "url": "https://toolnest-kr.blogspot.com/2026/12/excel-mask-formula.html"
     },
     "guide-en": {
       "blog_id": "2899825018079566518",
       "post_id": "1963739600621447800",
-      "status": "draft",
+      "status": "published",
       "slug": "excel-mask-formula",
       "title": "How to Mask Names, Phone Numbers and Emails in Excel",
-      "edit_url": "https://www.blogger.com/blog/post/edit/2899825018079566518/1963739600621447800"
+      "edit_url": "https://www.blogger.com/blog/post/edit/2899825018079566518/1963739600621447800",
+      "url": "https://toolnest-en.blogspot.com/2026/12/excel-mask-formula.html"
     },
     "guide-ja": {
       "blog_id": "1739373568154005416",
       "post_id": "5788306224736357876",
-      "status": "draft",
+      "status": "published",
       "slug": "excel-mask-formula",
       "title": "Excelで名前や電話番号の一部を伏せ字にする関数",
-      "edit_url": "https://www.blogger.com/blog/post/edit/1739373568154005416/5788306224736357876"
+      "edit_url": "https://www.blogger.com/blog/post/edit/1739373568154005416/5788306224736357876",
+      "url": "https://toolnest-jp.blogspot.com/2026/12/excel-mask-formula.html"
     }
   }
 }
