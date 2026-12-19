@@ -219,8 +219,8 @@
       "slug": "id-watermark",
       "name_ko": "신분증 사본 워터마크",
       "path": "tools/id-watermark",
-      "embed": "<div id=\"toolnest-id-watermark\" data-lang=\"ko\"></div><script src=\"https://cdn.jsdelivr.net/gh/balohani/toolnest@e91db1c0c64e6c77941345b9e9d696109a392576/tools/id-watermark/id-watermark.js\"></script>",
-      "status": "drafted",
+      "embed": "<div id=\"toolnest-id-watermark\" data-lang=\"ko\"></div><script src=\"https://cdn.jsdelivr.net/gh/balohani/toolnest@a9303626fde7f586653cfdc35639041e56c8eb07/tools/id-watermark/id-watermark.js\"></script>",
+      "status": "published",
       "added": "2026-12-20",
       "run_id": "2026-12-20-id-watermark",
       "category": {
@@ -232,7 +232,7 @@
       "why": "신분증 사본에 제출 용도 워터마크를 넣으라는 안내(보안뉴스, 링커리어)는 많은데 전용 무료 도구가 없고, 일반 워터마크 도구는 사진을 서버에 올려야 함. 영어·일본어 수요 근거는 약해서 한국어만 발행.",
       "posts": {
         "tool": {
-          "ko": ""
+          "ko": "https://toolnest-kr.blogspot.com/2026/12/id-card-watermark.html"
         }
       }
     }
