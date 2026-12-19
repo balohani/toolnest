@@ -56,6 +56,15 @@ def run_lang(browser, lang, card, tmp):
     page.wait_for_selector(P + "box")
     check(page.locator(P + "run").is_disabled(), f"{lang}: save disabled before a photo")
 
+    # sample button: loads a fake card without any file
+    page.locator(P + "drop button").nth(1).click()
+    page.wait_for_selector(P + "stage canvas", state="visible")
+    w0, h0 = page.evaluate("() => { const c = document.querySelector('" + P + "cv'); return [c.width, c.height]; }")
+    check((w0, h0) == (1600, 1000), f"{lang}: sample card size {(w0, h0)}")
+    check(not page.locator(P + "run").is_disabled(), f"{lang}: save enabled with sample")
+    if SHOTS and lang == "ko":
+        page.locator(P + "stage").screenshot(path=str(HERE / "docs" / "sample-ko.png"))
+
     page.set_input_files(P + "box input[type=file]", str(card))
     page.wait_for_selector(P + "stage canvas", state="visible")
     where, purpose, prefix = FIELDS[lang]

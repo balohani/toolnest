@@ -23,6 +23,9 @@
       title: "신분증 사본 워터마크 넣기 (제출용 표시·가리기)",
       drop: "신분증이나 서류 사진을 끌어다 놓거나",
       pick: "사진 선택",
+      sample: "견본으로 먼저 해보기",
+      sample_name: "연습용 가짜 신분증",
+      card: ["신분증 견본 (SAMPLE)", "사진", "이름  홍길동", "번호  900101-1234567", "주소  ○○시 ○○구 견본로 1", "연습용 가짜 견본입니다"],
       where: "제출처",
       where_ph: "예) ○○은행, ○○회사 인사팀",
       purpose: "용도",
@@ -56,6 +59,9 @@
       title: "Watermark an ID Copy (\"for this use only\" + redact)",
       drop: "Drop a photo of your ID or document here, or",
       pick: "Choose photo",
+      sample: "Try it with a sample first",
+      sample_name: "fake practice ID",
+      card: ["SAMPLE ID CARD", "Photo", "Name  John Doe", "No.  123-45-6789", "Address  1 Sample St, Springfield", "Fake card for practice"],
       where: "Given to",
       where_ph: "e.g. ACME Bank, HR team at ACME",
       purpose: "Purpose",
@@ -89,6 +95,9 @@
       title: "身分証コピーに透かしを入れる(提出用表示・黒塗り)",
       drop: "身分証や書類の写真をドラッグするか",
       pick: "写真を選択",
+      sample: "見本で試してみる",
+      sample_name: "練習用の偽の身分証",
+      card: ["身分証 見本 (SAMPLE)", "写真", "氏名  山田 太郎", "番号  1234 5678 9012", "住所  ○○県○○市見本町1-1", "練習用の偽の見本です"],
       where: "提出先",
       where_ph: "例)○○銀行、○○株式会社 人事部",
       purpose: "用途",
@@ -217,6 +226,25 @@
     return { text: text, fontPx: px };
   }
 
+  /** A clearly fake practice card (1600x1000), drawn in the browser. */
+  function sampleCard(lang) {
+    var t = T[lang] || T.en, c = document.createElement("canvas");
+    c.width = 1600; c.height = 1000;
+    var x = c.getContext("2d"), f = "system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo','Hiragino Sans',sans-serif";
+    x.fillStyle = "#ecf2f8"; x.fillRect(0, 0, 1600, 1000);
+    x.strokeStyle = "#788caa"; x.lineWidth = 6;
+    x.beginPath(); x.moveTo(80, 40); x.arcTo(1560, 40, 1560, 960, 40); x.arcTo(1560, 960, 40, 960, 40);
+    x.arcTo(40, 960, 40, 40, 40); x.arcTo(40, 40, 1560, 40, 40); x.closePath(); x.stroke();
+    x.fillStyle = "#1e293b"; x.font = "700 70px " + f; x.textBaseline = "top";
+    x.fillText(t.card[0], 100, 90);
+    x.fillStyle = "#cbd5e1"; x.fillRect(100, 260, 360, 460);
+    x.fillStyle = "#64748b"; x.font = "700 52px " + f; x.textAlign = "center"; x.fillText(t.card[1], 280, 460);
+    x.textAlign = "left"; x.fillStyle = "#0f172a";
+    x.fillText(t.card[2], 540, 300); x.fillText(t.card[3], 540, 420); x.fillText(t.card[4], 540, 540);
+    x.fillStyle = "#64748b"; x.font = "700 36px " + f; x.fillText(t.card[5], 540, 800);
+    return c;
+  }
+
   // ------------------------------------------------------------------ UI
   var CSS =
     "." + P + "box{max-width:720px;margin:0 auto;border:1px solid #e5e7eb;border-radius:14px;padding:18px;background:#fff;font-size:15px;line-height:1.6;color:#1f2937;box-sizing:border-box;text-align:left}" +
@@ -280,8 +308,9 @@
     var inFile = document.createElement("input");
     inFile.type = "file"; inFile.accept = "image/*"; inFile.style.display = "none";
     var bPick = el("button", "btn2", t.pick); bPick.type = "button";
+    var bSample = el("button", "btn2", t.sample); bSample.type = "button";
     var fileInfo = el("div", "file");
-    drop.appendChild(bPick); drop.appendChild(inFile); drop.appendChild(fileInfo);
+    drop.appendChild(bPick); drop.appendChild(bSample); drop.appendChild(inFile); drop.appendChild(fileInfo);
     box.appendChild(drop);
     var stageSlot = document.createElement("div");
     box.appendChild(stageSlot);
@@ -388,6 +417,13 @@
     }
 
     bPick.addEventListener("click", function () { inFile.click(); });
+    bSample.addEventListener("click", function () {
+      say("");
+      img = sampleCard(lang); rot = 0; o.masks = []; buildSource();
+      fileInfo.textContent = t.sample_name + " · 1600×1000";
+      stage.style.display = ""; bSave.disabled = false;
+      sync();
+    });
     inFile.addEventListener("change", function () { load(inFile.files && inFile.files[0]); inFile.value = ""; });
     drop.addEventListener("dragover", function (e) { e.preventDefault(); drop.classList.add("on"); });
     drop.addEventListener("dragleave", function () { drop.classList.remove("on"); });
@@ -458,7 +494,7 @@
   }
 
   var api = { version: VERSION, watermarkText: watermarkText, fileName: fileName, formatDate: formatDate,
-    fitSize: fitSize, normRect: normRect, render: render, todayIso: todayIso, mount: mount, MAX_SIDE: MAX_SIDE };
+    fitSize: fitSize, normRect: normRect, render: render, sampleCard: sampleCard, todayIso: todayIso, mount: mount, MAX_SIDE: MAX_SIDE };
   if (typeof window !== "undefined") {
     window.ToolNestIdWatermark = api;
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountAll);
