@@ -1,0 +1,9 @@
+{
+  "_note": "Blog categories. Every live post gets exactly ONE of these as its Blogger label; the Labels gadget on each blog lists them as the category menu. Add a new name here when a tool starts a new category, then push (the 'Category labels' workflow runs). Posts without a known category get the default.",
+  "default": {"ko": "엑셀", "en": "Excel", "ja": "Excel"},
+  "categories": {
+    "ko": ["엑셀", "개인정보 보호"],
+    "en": ["Excel", "Privacy"],
+    "ja": ["Excel", "個人情報保護"]
+  }
+}

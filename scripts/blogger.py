@@ -5,6 +5,7 @@ Commands
   drafts  [--run RUN_ID]   Upload every not-yet-uploaded item of a post package as a DRAFT.
   publish --run RUN_ID     Publish the drafts of one package with an English permalink.
   check                    Verify credentials and print the three blog IDs.
+  labels                   Give every live post exactly one category label (see state/categories.json).
 
 Credentials come from environment variables (GitHub Actions secrets):
   BLOGGER_CLIENT_ID, BLOGGER_CLIENT_SECRET, BLOGGER_REFRESH_TOKEN
@@ -168,6 +169,37 @@ def cmd_publish(args):
         print("URL mismatch (post is live, check manually): " + ", ".join(problems))
 
 
+CATS = ROOT / "state" / "categories.json"
+
+
+def cmd_labels(_):
+    """One category label per live post, so the blog's Labels gadget works as a category menu.
+    A post that already carries a known category keeps only that one (extra tags are dropped).
+    A post with no known category gets the default category of its blog (Excel)."""
+    cats = json.loads(CATS.read_text("utf-8"))
+    tok = token()
+    for lang, bid in blog_ids(tok).items():
+        known = cats["categories"][lang]
+        default = cats["default"][lang]
+        page = None
+        while True:
+            q = {"status": "live", "fetchBodies": "false", "maxResults": "100"}
+            if page:
+                q["pageToken"] = page
+            res = call(tok, "GET", f"/blogs/{bid}/posts", query=q)
+            for post in res.get("items", []):
+                have = post.get("labels", [])
+                mine = [l for l in have if l in known]
+                want = [mine[0]] if mine else [default]
+                if have == want:
+                    continue
+                call(tok, "PATCH", f'/blogs/{bid}/posts/{post["id"]}', {"labels": want})
+                print(f'{lang} {post.get("url", post["id"])}: {have} -> {want}')
+            page = res.get("nextPageToken")
+            if not page:
+                break
+
+
 def cmd_publish_approved(_):
     """Publish every run that has an approval file approve/<run_id> and still has drafts.
     준환 approves by saying "발행해" to Claude, which commits that file."""
@@ -188,13 +220,14 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("check")
     sub.add_parser("publish-approved")
+    sub.add_parser("labels")
     d = sub.add_parser("drafts")
     d.add_argument("--run")
     p = sub.add_parser("publish")
     p.add_argument("--run", required=True)
     args = ap.parse_args()
     {"check": cmd_check, "drafts": cmd_drafts, "publish": cmd_publish,
-     "publish-approved": cmd_publish_approved}[args.cmd](args)
+     "publish-approved": cmd_publish_approved, "labels": cmd_labels}[args.cmd](args)
 
 
 if __name__ == "__main__":
