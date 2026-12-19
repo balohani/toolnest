@@ -161,9 +161,24 @@
       "name_ko": "개인정보 마스킹",
       "path": "tools/excel-masking",
       "embed": "<div id=\"toolnest-excel-masking\" data-lang=\"ko\"></div><script src=\"https://cdn.jsdelivr.net/gh/balohani/toolnest@af694c6ba0b4738c631969c3ddd850edaa71fd2d/tools/excel-masking/excel-masking.js\"></script>",
-      "status": "drafted",
+      "status": "published",
       "added": "2026-12-18",
-      "run_id": "2026-12-18-excel-masking"
+      "run_id": "2026-12-18-excel-masking",
+      "posts": {
+        "tool": {
+          "ko": "https://toolnest-kr.blogspot.com/2026/12/excel-masking.html",
+          "en": "https://toolnest-en.blogspot.com/2026/12/excel-masking.html",
+          "ja": "https://toolnest-jp.blogspot.com/2026/12/excel-masking.html"
+        },
+        "guides": [
+          {
+            "topic": "엑셀 함수로 이름·전화번호 가운데 별표 처리",
+            "ko": "https://toolnest-kr.blogspot.com/2026/12/excel-mask-formula.html",
+            "en": "https://toolnest-en.blogspot.com/2026/12/excel-mask-formula.html",
+            "ja": "https://toolnest-jp.blogspot.com/2026/12/excel-mask-formula.html"
+          }
+        ]
+      }
     }
   ],
   "rejected_ideas": []
