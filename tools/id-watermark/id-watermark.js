@@ -48,7 +48,7 @@
       load_err: "사진을 열지 못했습니다. 다른 형식으로 저장한 뒤 다시 넣어 주세요.",
       privacy: "사진은 서버로 전송되지 않고 이 브라우저 안에서만 처리됩니다. 저장한 사진에는 촬영 위치 같은 정보가 남지 않습니다.",
       suffix: "제출용",
-      file_base: "신분증사본",
+      file_base: "사본",
       default_line: "제출용",
       no_other_text: "타 용도 사용 불가"
     },
@@ -81,7 +81,7 @@
       load_err: "Could not open the photo. Save it in another format and try again.",
       privacy: "Your photo is not uploaded. Everything happens in this browser, and the saved photo carries no location or camera data.",
       suffix: "watermarked",
-      file_base: "ID-copy",
+      file_base: "copy",
       default_line: "Copy for submission only",
       no_other_text: "Not valid for any other use"
     },
@@ -114,7 +114,7 @@
       load_err: "写真を開けませんでした。別の形式で保存してから入れ直してください。",
       privacy: "写真はサーバーに送られず、このブラウザの中だけで処理されます。保存した写真に撮影場所などの情報は残りません。",
       suffix: "提出用",
-      file_base: "身分証コピー",
+      file_base: "コピー",
       default_line: "提出用",
       no_other_text: "他の用途には使用不可"
     }
@@ -161,7 +161,7 @@
     return parts.join(" · ");
   }
 
-  /** Safe download name: "신분증사본_○○은행_20261220.jpg". */
+  /** Safe download name: "사본_○○은행_20261220.jpg". */
   function fileName(o, lang) {
     var t = T[lang] || T.en;
     var where = clean(o.where).replace(/[\\\/:*?"<>|]+/g, "").replace(/\s+/g, "-").slice(0, 30);

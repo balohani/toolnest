@@ -16,9 +16,9 @@ FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 fails = []
 
 FIELDS = {
-    "ko": ("○○은행", "계좌 개설", "신분증사본_○○은행_"),
-    "en": ("ACME Bank", "account opening", "ID-copy_ACME-Bank_"),
-    "ja": ("○○銀行", "口座開設", "身分証コピー_○○銀行_"),
+    "ko": ("○○은행", "계좌 개설", "사본_○○은행_"),
+    "en": ("ACME Bank", "account opening", "copy_ACME-Bank_"),
+    "ja": ("○○銀行", "口座開設", "コピー_○○銀行_"),
 }
 
 

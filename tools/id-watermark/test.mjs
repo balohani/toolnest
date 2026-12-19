@@ -28,10 +28,10 @@ eq(W.formatDate("bad", "ko"), "", "date bad");
 eq(W.todayIso(new Date(2026, 0, 5)), "2026-01-05", "todayIso pads");
 
 // file names
-eq(W.fileName({ where: "○○은행", date: "2026-12-20" }, "ko"), "신분증사본_○○은행_20261220.jpg", "file ko");
-eq(W.fileName({ where: 'A/B:C*D?"E<F>G|H 은행', date: "" }, "ko"), "신분증사본_ABCDEFGH-은행.jpg", "file strips bad chars");
-eq(W.fileName({ where: "", date: "2026-12-20" }, "en"), "ID-copy_20261220.jpg", "file en");
-eq(W.fileName({ where: "あ".repeat(50), date: "" }, "ja"), "身分証コピー_" + "あ".repeat(30) + ".jpg", "file long name cut");
+eq(W.fileName({ where: "○○은행", date: "2026-12-20" }, "ko"), "사본_○○은행_20261220.jpg", "file ko");
+eq(W.fileName({ where: 'A/B:C*D?"E<F>G|H 은행', date: "" }, "ko"), "사본_ABCDEFGH-은행.jpg", "file strips bad chars");
+eq(W.fileName({ where: "", date: "2026-12-20" }, "en"), "copy_20261220.jpg", "file en");
+eq(W.fileName({ where: "あ".repeat(50), date: "" }, "ja"), "コピー_" + "あ".repeat(30) + ".jpg", "file long name cut");
 
 // sizes
 eq(W.fitSize(4000, 3000), { w: 2400, h: 1800 }, "fit landscape");
