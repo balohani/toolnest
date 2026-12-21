@@ -1,0 +1,7 @@
+# 썸네일에 쓴 사진 (다시 쓰지 않는다)
+모두 워드프레스 사진 모음의 CC0 사진(상업적 사용·편집 가능, 출처 표시 의무 없음).
+
+| 쓴 날 | 글 | 사진 | 찍은 사람 |
+|---|---|---|---|
+| 2026-12-21 | #26 달러 강세 | https://wordpress.org/photos/photo/416a282c7f/ (뉴욕 야경) | Manjil Aryal |
+| 2026-12-21 | #27 달러인덱스 보는 법 | https://wordpress.org/photos/photo/14463f8aa9/ (동전) | Javier Casares |

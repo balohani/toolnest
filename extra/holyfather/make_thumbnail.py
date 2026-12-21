@@ -6,6 +6,7 @@
          bars : 사례별 등락 막대, 오르면 빨강 내리면 파랑 (--data 등락률들)
          dots : N번 중 M번 (--data M,N)
          versus : 두 가지 비교 막대, 음수가 있으면 오름 빨강·내림 파랑 (--data 값1,값2 --names "이름1" "이름2" [--unit %])
+         photo : 사진 배경 (--photo 파일 [--focus 0.5,0.6 사진에서 가운데 둘 위치]) --data 는 쓰지 않는다
 --data 에는 그 글에서 실제로 쓴 숫자만 넣는다.
 """
 import argparse, glob
@@ -44,10 +45,21 @@ def draw(ax, style, d, acc, names, unit):
             ax.text(L, y + 45, nm, fontsize=34, fontweight='bold', color='#fff', va='center')
             ax.text(408 + w, y + 45, (f'{v:+g}{unit}' if signed else f'{v:g}{unit}').replace('-', '−'), fontsize=42, fontweight='black', color='#fff', va='center')
 
-def make(out, style, label, lines, stat, data, color='red', names=(), unit=''):
+def photo_bg(ax, path, focus):
+    import numpy as np
+    from PIL import Image
+    im = Image.open(path).convert('RGB'); w, h = im.size; n = min(w, h)
+    x = min(max(int(w * focus[0] - n / 2), 0), w - n); y = min(max(int(h * focus[1] - n / 2), 0), h - n)
+    a = np.asarray(im.crop((x, y, x + n, y + n)).resize((1200, 1200), Image.LANCZOS)).astype(float)
+    t = np.linspace(0, 1, 1200); d = np.interp(t, [0, .2, .6, 1], [.5, .68, .62, .25])[:, None, None]  # 글자 뒤만 더 어둡게
+    a = a * (1 - d) + np.array([15, 20, 28]) * d
+    ax.imshow(a.astype('uint8'), extent=(0, 1200, 0, 1200), zorder=0, aspect='auto')
+
+def make(out, style, label, lines, stat, data, color='red', names=(), unit='', photo=None, focus=(.5, .5)):
     acc = ACC[color]; fig = plt.figure(figsize=(12, 12), dpi=100, facecolor=BG)
     ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 1200); ax.set_ylim(0, 1200); ax.axis('off')
-    if data: draw(ax, style, data, acc, names, unit)
+    if style == 'photo': photo_bg(ax, photo, focus); ax.set_xlim(0, 1200); ax.set_ylim(0, 1200)
+    elif data: draw(ax, style, data, acc, names, unit)
     rr = fig.canvas.get_renderer()
     def fit(x, y, s, size, pad=0, **k):
         t = ax.text(x, y, s, fontsize=size, va='center', **k)
@@ -63,7 +75,8 @@ def make(out, style, label, lines, stat, data, color='red', names=(), unit=''):
     fig.savefig(out, facecolor=BG); plt.close(fig)
 
 if __name__ == '__main__':
-    p = argparse.ArgumentParser(); p.add_argument('out'); p.add_argument('--style', default='line', choices=['line', 'bars', 'dots', 'versus'])
+    p = argparse.ArgumentParser(); p.add_argument('out'); p.add_argument('--style', default='line', choices=['line', 'bars', 'dots', 'versus', 'photo'])
     p.add_argument('--label', required=True); p.add_argument('--lines', nargs='+', required=True); p.add_argument('--stat', default='')
     p.add_argument('--data', default=''); p.add_argument('--color', default='red', choices=list(ACC)); p.add_argument('--names', nargs='*', default=[]); p.add_argument('--unit', default='')
-    a = p.parse_args(); make(a.out, a.style, a.label, a.lines, a.stat, [float(x) for x in a.data.split(',')] if a.data else None, a.color, a.names, a.unit)
+    p.add_argument('--photo'); p.add_argument('--focus', default='0.5,0.5')
+    a = p.parse_args(); make(a.out, a.style, a.label, a.lines, a.stat, [float(x) for x in a.data.split(',')] if a.data else None, a.color, a.names, a.unit, a.photo, tuple(float(x) for x in a.focus.split(',')))
