@@ -1,5 +1,5 @@
 """홀리파더 썸네일(대표이미지) 만들기. 1200x1200 PNG. 바탕은 검은색으로 통일하고 아래 그림을 글마다 바꾼다.
-목록·검색·카톡 공유에서 가로로 잘릴 수 있어서 글자는 가운데 안전 영역에 모은다.
+블로그 목록은 가운데 76%만 보여 준다(양옆·위아래 약 145px씩 잘림). 글자와 막대는 모두 L~R(165~1035) 안에 둔다.
 
 사용: python3 make_thumbnail.py out.png --style line --label 국제정세 --lines "달러 강세," "미국 주식 빠질까?" --stat "반년 뒤 8번 중 6번 상승" --data 98.4,99.1,... --color red
 --style  line : 가격 흐름 (--data 값들)
@@ -15,6 +15,7 @@ from matplotlib import font_manager as fm
 from matplotlib.patches import FancyBboxPatch, Circle
 for f in glob.glob('/usr/share/fonts/opentype/noto/NotoSansCJK-*.ttc'): fm.fontManager.addfont(f)
 plt.rcParams['font.family'] = 'Noto Sans CJK KR'; plt.rcParams['axes.unicode_minus'] = False
+L, R = 165, 1035
 BG = '#191f28'; RED = '#ff5c6a'; BLUE = '#64a8ff'
 ACC = {'red': RED, 'blue': BLUE, 'yellow': '#ffc94d', 'green': '#4fd1a5'}
 
@@ -24,40 +25,40 @@ def box(ax, x, y, w, h, c, r=14, **k):
 def draw(ax, style, d, acc, names, unit):
     if style == 'line':
         lo, hi, n = min(d), max(d), len(d)
-        xs = [i * 1200 / (n - 1) for i in range(n)]; ys = [60 + (v - lo) / (hi - lo) * 330 for v in d]
+        xs = [i * 1200 / (n - 1) for i in range(n)]; ys = [150 + (v - lo) / (hi - lo) * 240 for v in d]
         ax.fill_between(xs, ys, 0, color=acc, alpha=.13, lw=0); ax.plot(xs, ys, color=acc, lw=7, alpha=.8, solid_capstyle='round')
     elif style == 'bars':
-        n = len(d); w = 1040 / n; up = max(max(d), 0); dn = max(-min(d), 0); k = 330 / (up + dn); z = 60 + dn * k
+        n = len(d); w = (R - L) / n; up = max(max(d), 0); dn = max(-min(d), 0); k = 230 / (up + dn); z = 155 + dn * k
         for i, v in enumerate(d):
-            h = max(abs(v) * k, 6); box(ax, 80 + i * w + w * .14, z if v >= 0 else z - h, w * .72, h, RED if v >= 0 else BLUE, 10)
-        ax.plot([80, 1120], [z, z], color='#fff', lw=2, alpha=.35)
+            h = max(abs(v) * k, 6); box(ax, L + i * w + w * .14, z if v >= 0 else z - h, w * .72, h, RED if v >= 0 else BLUE, 10)
+        ax.plot([L, R], [z, z], color='#fff', lw=2, alpha=.35)
     elif style == 'dots':
         m, n = int(d[0]), int(d[1]); per = n if n <= 10 else (n + 1) // 2 if n <= 20 else (n + 2) // 3; rows = -(-n // per)
-        s = min(1040 / per, 330 / rows); R = s * .36
+        s = min((R - L) / per, 250 / rows); q = s * .36
         for i in range(n):
-            ax.add_patch(Circle((80 + s / 2 + (i % per) * s, 385 - s / 2 - (i // per) * s), R, fc=acc if i < m else '#4e5968', ec='none'))
+            ax.add_patch(Circle((L + s / 2 + (i % per) * s, 385 - s / 2 - (i // per) * s), q, fc=acc if i < m else '#4e5968', ec='none'))
     elif style == 'versus':
         big = max(abs(v) for v in d); signed = min(d) < 0
         for i, (v, nm) in enumerate(zip(d, names)):
-            y = 285 - i * 165; w = max(abs(v) / big * 560, 14); box(ax, 330, y, w, 90, (RED if v >= 0 else BLUE) if signed else (acc if i == 0 else '#6b7684'), 18)
-            ax.text(80, y + 45, nm, fontsize=34, fontweight='bold', color='#fff', va='center')
-            ax.text(350 + w, y + 45, (f'{v:+g}{unit}' if signed else f'{v:g}{unit}').replace('-', '−'), fontsize=42, fontweight='black', color='#fff', va='center')
+            y = 295 - i * 130; w = max(abs(v) / big * 430, 14); box(ax, 390, y, w, 90, (RED if v >= 0 else BLUE) if signed else (acc if i == 0 else '#6b7684'), 18)
+            ax.text(L, y + 45, nm, fontsize=34, fontweight='bold', color='#fff', va='center')
+            ax.text(408 + w, y + 45, (f'{v:+g}{unit}' if signed else f'{v:g}{unit}').replace('-', '−'), fontsize=42, fontweight='black', color='#fff', va='center')
 
 def make(out, style, label, lines, stat, data, color='red', names=(), unit=''):
     acc = ACC[color]; fig = plt.figure(figsize=(12, 12), dpi=100, facecolor=BG)
     ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 1200); ax.set_ylim(0, 1200); ax.axis('off')
     if data: draw(ax, style, data, acc, names, unit)
-    r = fig.canvas.get_renderer()
-    def fit(x, y, s, size, **k):
+    rr = fig.canvas.get_renderer()
+    def fit(x, y, s, size, pad=0, **k):
         t = ax.text(x, y, s, fontsize=size, va='center', **k)
-        while t.get_window_extent(r).width > 1040: size -= 2; t.set_fontsize(size)
+        while t.get_window_extent(rr).width > R - L - pad: size -= 2; t.set_fontsize(size)
         return t
-    fit(80, 885, label, 32, fontweight='bold', color=BLUE if label == '미국주식 기초' else '#ffffff', alpha=.85)
-    ax.text(1120, 885, '홀리파더', fontsize=26, color='#ffffff', alpha=.6, ha='right', va='center')
+    fit(L, 885, label, 32, fontweight='bold', color=BLUE if label == '미국주식 기초' else '#ffffff', alpha=.85)
+    ax.text(R, 885, '홀리파더', fontsize=26, color='#ffffff', alpha=.6, ha='right', va='center')
     y = 770
-    for s in lines: fit(80, y, s, 88, fontweight='black', color='#ffffff'); y -= 145
+    for s in lines: fit(L, y, s, 88, fontweight='black', color='#ffffff'); y -= 145
     if stat:
-        t = fit(100, y - 5, stat, 54, fontweight='bold', color=BG); b = t.get_window_extent(r)
+        t = fit(L + 20, y - 5, stat, 54, pad=40, fontweight='bold', color=BG); b = t.get_window_extent(rr)
         box(ax, b.x0 - 18, y - 53, b.width + 36, 96, '#ffffff', 22); t.set_zorder(5)
     fig.savefig(out, facecolor=BG); plt.close(fig)
 
