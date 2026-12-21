@@ -1,7 +1,10 @@
 # 썸네일에 쓴 사진 (다시 쓰지 않는다)
-모두 워드프레스 사진 모음의 CC0 사진(상업적 사용·편집 가능, 출처 표시 의무 없음).
+워드프레스 사진 모음(CC0) 또는 픽셀스 사진(상업적 사용·편집 가능, 출처 표시 의무 없음).
 
 | 쓴 날 | 글 | 사진 | 찍은 사람 |
 |---|---|---|---|
 | 2026-12-21 | #26 달러 강세 | https://wordpress.org/photos/photo/90866ee523/ (100달러 지폐) | midhun0928 |
 | 2026-12-21 | #27 달러인덱스 보는 법 | https://wordpress.org/photos/photo/14463f8aa9/ (동전) | Javier Casares |
+| 2026-12-21 | #25 미국 증시 급등 | https://www.pexels.com/photo/6770775/ (오르는 차트 화면) | 픽셀스 |
+| 2026-12-21 | #24 산타랠리 | https://wordpress.org/photos/photo/2486aff49b/ (크리스마스 장식) | mbigul |
+| 2026-12-21 | #22 유가 | https://wordpress.org/photos/photo/55064d398d/ (바다 위 석유 시추선, 회사 이름 흐리게 처리) | smhsmh |
