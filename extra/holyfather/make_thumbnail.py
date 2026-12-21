@@ -1,4 +1,4 @@
-"""홀리파더 썸네일(대표이미지) 만들기. 1200x1200 PNG. 바탕은 검은색으로 통일하고 아래 그림을 글마다 바꾼다.
+"""홀리파더 썸네일(대표이미지) 만들기. 1200x1200. 사진 배경은 반드시 .jpg로 저장한다(2MB 가까운 PNG는 티스토리 목록에서 "이미지를 불러올 수 없습니다"로 나온 적이 있음). 바탕은 검은색으로 통일하고 아래 그림을 글마다 바꾼다.
 블로그 목록은 가운데 76%만 보여 준다(양옆·위아래 약 145px씩 잘림). 글자와 막대는 모두 L~R(165~1035) 안에 둔다.
 
 사용: python3 make_thumbnail.py out.png --style line --label 국제정세 --lines "달러 강세," "미국 주식 빠질까?" --stat "반년 뒤 8번 중 6번 상승" --data 98.4,99.1,... --color red
@@ -72,7 +72,7 @@ def make(out, style, label, lines, stat, data, color='red', names=(), unit='', p
     if stat:
         t = fit(L + 20, y - 5, stat, 54, pad=40, fontweight='bold', color=BG); b = t.get_window_extent(rr)
         box(ax, b.x0 - 18, y - 53, b.width + 36, 96, '#ffffff', 22); t.set_zorder(5)
-    fig.savefig(out, facecolor=BG); plt.close(fig)
+    fig.savefig(out, facecolor=BG, **({'pil_kwargs': {'quality': 88, 'optimize': True}} if out.lower().endswith(('.jpg', '.jpeg')) else {})); plt.close(fig)
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('out'); p.add_argument('--style', default='line', choices=['line', 'bars', 'dots', 'versus', 'photo'])
