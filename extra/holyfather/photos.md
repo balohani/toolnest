@@ -8,4 +8,4 @@
 | 2026-12-21 | #25 미국 증시 급등 | https://www.pexels.com/photo/6770775/ (오르는 차트 화면) | 픽셀스 |
 | 2026-12-21 | #24 산타랠리 | https://wordpress.org/photos/photo/2486aff49b/ (크리스마스 장식) | mbigul |
 | 2026-12-21 | #22 유가 | https://wordpress.org/photos/photo/55064d398d/ (바다 위 석유 시추선, 회사 이름 흐리게 처리) | smhsmh |
-| 2026-12-22 | 미국증시 휴장일(미등록) | https://www.pexels.com/photo/35013837/ (12월 달력 천) | 픽셀스 |
+| 2026-12-22 | #28 미국증시 휴장일 | https://www.pexels.com/photo/35013837/ (12월 달력 천) | 픽셀스 |
