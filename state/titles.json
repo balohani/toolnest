@@ -1,0 +1,137 @@
+{
+  "note": "Title changes by keyword-first rule (AUTOMATION.md 1a), 2026-12-24. Matched by current title (NFKC).",
+  "ko": [
+    {
+      "old": "엑셀 파일 나누기: 시트별·부서별·행 개수별로 분리 (무료, 설치 없음)",
+      "new": "엑셀 시트별로 파일 저장, 부서별·행 개수별로도 나누기"
+    },
+    {
+      "old": "엑셀 시트 하나만 따로 저장하는 방법 (수식 링크 주의)",
+      "new": "엑셀 시트 하나만 따로 저장하는 법 (수식 깨짐 주의)"
+    },
+    {
+      "old": "엑셀 두 파일 비교: 바뀐 셀·추가·삭제된 행 찾기 (무료, 설치 없음)",
+      "new": "엑셀 두 파일 비교, 바뀐 셀과 추가·삭제된 행 한 번에 찾기"
+    },
+    {
+      "old": "엑셀 두 열 비교해서 없는 값 찾기 (COUNTIF, 조건부 서식)",
+      "new": "엑셀 두 열 비교 없는 값 찾기 (COUNTIF·조건부 서식)"
+    },
+    {
+      "old": "엑셀 연락처 VCF 변환: 아이폰·갤럭시에 한 번에 저장 (무료, 업로드 없음)",
+      "new": "엑셀 연락처 핸드폰으로 옮기기, 아이폰·갤럭시에 한 번에 저장"
+    },
+    {
+      "old": "VCF 파일 아이폰·갤럭시 연락처로 가져오는 방법 (한꺼번에 추가)",
+      "new": "아이폰 vcf 파일 가져오기, 갤럭시는 이렇게 (연락처 한꺼번에 추가)"
+    },
+    {
+      "old": "CSV 인코딩 변환: 한글 깨짐 해결, UTF-8 ↔ EUC-KR(CP949) (무료, 업로드 없음)",
+      "new": "CSV 한글 깨짐 해결, 엑셀에서 열 때 깨지는 글자 바로 고치기"
+    },
+    {
+      "old": "엑셀 CSV UTF-8과 CSV(쉼표로 구분) 차이: 언제 무엇으로 저장할까",
+      "new": "CSV UTF-8 차이, 엑셀에서 어떤 걸로 저장해야 할까"
+    },
+    {
+      "old": "엑셀 주소 나누기: 시도·시군구·상세주소 분리 (무료, 업로드 없음)",
+      "new": "엑셀 주소 분리, 시도·시군구·상세주소 한 번에 나누기"
+    },
+    {
+      "old": "엑셀 함수로 주소에서 시도·시군구 분리하기 (LEFT·FIND, TEXTBEFORE)",
+      "new": "엑셀 주소 분리 함수, 시군구만 뽑기 (LEFT·FIND·TEXTBEFORE)"
+    },
+    {
+      "old": "엑셀 개인정보 마스킹: 이름·전화번호·이메일 별표 처리 (무료, 업로드 없음)",
+      "new": "엑셀 마스킹 처리, 이름·전화번호·이메일 별표로 한 번에 가리기"
+    },
+    {
+      "old": "엑셀 이름·전화번호 가운데 별표 처리 함수 (REPLACE·REPT)",
+      "new": "엑셀 이름 가운데 별표 함수, 전화번호도 같이 (REPLACE·REPT)"
+    },
+    {
+      "old": "신분증 사본 워터마크 넣기: 제출용 문구·주민번호 가리기 (무료, 업로드 없음)",
+      "new": "신분증 사본 워터마크 넣기, 주민번호 뒷자리 가리기까지 (사진 업로드 없음)"
+    }
+  ],
+  "en": [
+    {
+      "old": "Split an Excel File into Multiple Files by Sheet, Column or Rows (Free)",
+      "new": "Split Excel Sheet into Multiple Files by Sheet, Column Value or Rows (Free)"
+    },
+    {
+      "old": "How to Save One Excel Sheet as a Separate File",
+      "new": "How to Save One Excel Sheet as a New File"
+    },
+    {
+      "old": "Excel to VCF Converter: Import Contacts to iPhone or Android (Free)",
+      "new": "Excel to VCF Converter Online Free: Contacts to iPhone or Android"
+    },
+    {
+      "old": "How to Import a VCF File to iPhone or Android Contacts (All at Once)",
+      "new": "How to Import VCF to iPhone (and Android), All Contacts at Once"
+    },
+    {
+      "old": "Mask Personal Data in Excel: Hide Names, Phone Numbers and Emails (Free)",
+      "new": "Mask Sensitive Data in Excel: Hide Names, Phone Numbers, Emails (Free)"
+    },
+    {
+      "old": "How to Merge Excel Files With Different Column Orders (Match by Header)",
+      "new": "How to Merge Excel Files With Different Columns (Match by Header)"
+    }
+  ],
+  "ja": [
+    {
+      "old": "Excelファイル分割ツール|シートごと・列の値ごとに別ファイル保存(無料)",
+      "new": "エクセルのシートを分割して一括保存｜列の値ごと・行数ごとも（無料）"
+    },
+    {
+      "old": "Excelのシートを1枚だけ別ファイルで保存する方法",
+      "new": "エクセルのシートを別ファイルに保存する方法（1枚だけ）"
+    },
+    {
+      "old": "Excelファイル比較ツール|2つのファイルの違い・変更箇所を抽出(無料)",
+      "new": "エクセル比較ツール｜2つのファイルの違いを色付けで抽出（無料）"
+    },
+    {
+      "old": "Excelで2つの列を比較して一致しないデータを探す方法(COUNTIF)",
+      "new": "エクセルで2つの列を比較して違うデータを抽出する方法（COUNTIF）"
+    },
+    {
+      "old": "Excel連絡先をVCFに変換|iPhone・Androidに一括登録(無料)",
+      "new": "エクセルをvcfに変換｜iPhone・Androidの連絡先に一括登録（無料）"
+    },
+    {
+      "old": "VCFファイルをiPhone・Androidの連絡先に一括で取り込む方法",
+      "new": "vcfファイルをiPhoneにインポートする方法（Androidも一括取り込み）"
+    },
+    {
+      "old": "CSV文字コード変換|文字化けを直すUTF-8・Shift_JIS変換(無料)",
+      "new": "CSV文字化け変換ツール｜UTF-8・Shift_JISを切り替えて直す（無料）"
+    },
+    {
+      "old": "ExcelのCSV UTF-8とCSV(コンマ区切り)の違い|どちらで保存するか",
+      "new": "CSV UTF-8とCSVの違い｜エクセルではどちらで保存する？"
+    },
+    {
+      "old": "住所分割ツール|Excelの住所を都道府県・市区町村・番地に分ける(無料)",
+      "new": "エクセルで住所を分割｜都道府県・市区町村・番地以降に分ける（無料）"
+    },
+    {
+      "old": "Excelで住所から都道府県・市区町村を抽出する関数",
+      "new": "エクセルで住所から都道府県を抽出する関数（市区町村も）"
+    },
+    {
+      "old": "個人情報マスキングツール|Excelの氏名・電話番号を伏せ字に(無料)",
+      "new": "エクセルの個人情報を伏字に｜氏名・電話番号をまとめてマスキング（無料）"
+    },
+    {
+      "old": "Excelで名前や電話番号の一部を伏せ字にする関数",
+      "new": "エクセルで一部を伏字にする関数（名前・電話番号）"
+    },
+    {
+      "old": "ExcelでCSVが文字化けする原因と直し方(元データを壊さない3つの方法)",
+      "new": "CSV文字化けの直し方｜エクセルで開くと化ける原因と3つの方法"
+    }
+  ]
+}

@@ -200,6 +200,42 @@ def cmd_labels(_):
                 break
 
 
+def cmd_titles(_):
+    """Rename live posts listed in state/titles.json ({lang: [{old, new}]}), matched by current title.
+    Titles are compared after NFKC normalization, so half/full-width variants still match."""
+    import unicodedata
+    norm = lambda t: unicodedata.normalize("NFKC", t or "").strip()
+    spec = json.loads((ROOT / "state" / "titles.json").read_text("utf-8"))
+    tok = token()
+    missing = []
+    for lang, bid in blog_ids(tok).items():
+        todo = {norm(x["old"]): x["new"] for x in spec.get(lang, [])}
+        done = {norm(x["new"]) for x in spec.get(lang, [])}
+        page = None
+        while True:
+            q = {"status": "live", "fetchBodies": "false", "maxResults": "100"}
+            if page:
+                q["pageToken"] = page
+            res = call(tok, "GET", f"/blogs/{bid}/posts", query=q)
+            for post in res.get("items", []):
+                cur = norm(post.get("title"))
+                if cur in todo:
+                    call(tok, "PATCH", f'/blogs/{bid}/posts/{post["id"]}', {"title": todo.pop(cur)})
+                    print(f'{lang} renamed: {post.get("url")}')
+                elif cur in done:
+                    for k, v in list(todo.items()):
+                        if norm(v) == cur:
+                            todo.pop(k)
+                    print(f'{lang} already: {post.get("url")}')
+            page = res.get("nextPageToken")
+            if not page:
+                break
+        missing += [f"{lang}: {t}" for t in todo]
+    if missing:
+        print("NOT FOUND:\n" + "\n".join(missing))
+        sys.exit(1)
+
+
 def cmd_publish_approved(_):
     """Publish every run that has an approval file approve/<run_id> and still has drafts.
     준환 approves by saying "발행해" to Claude, which commits that file."""
@@ -221,13 +257,14 @@ def main():
     sub.add_parser("check")
     sub.add_parser("publish-approved")
     sub.add_parser("labels")
+    sub.add_parser("titles")
     d = sub.add_parser("drafts")
     d.add_argument("--run")
     p = sub.add_parser("publish")
     p.add_argument("--run", required=True)
     args = ap.parse_args()
     {"check": cmd_check, "drafts": cmd_drafts, "publish": cmd_publish,
-     "publish-approved": cmd_publish_approved, "labels": cmd_labels}[args.cmd](args)
+     "publish-approved": cmd_publish_approved, "labels": cmd_labels, "titles": cmd_titles}[args.cmd](args)
 
 
 if __name__ == "__main__":

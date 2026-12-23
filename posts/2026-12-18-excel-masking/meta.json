@@ -1,71 +1,71 @@
 {
- "run_id": "2026-12-18-excel-masking",
- "items": [
-  {
-   "key": "tool",
-   "lang": "ko",
-   "file": "ko-tool.html",
-   "slug": "excel-masking",
-   "title": "엑셀 개인정보 마스킹: 이름·전화번호·이메일 별표 처리 (무료, 업로드 없음)",
-   "labels": [
-    "엑셀",
-    "무료 도구"
-   ]
-  },
-  {
-   "key": "tool",
-   "lang": "en",
-   "file": "en-tool.html",
-   "slug": "excel-masking",
-   "title": "Mask Personal Data in Excel: Hide Names, Phone Numbers and Emails (Free)",
-   "labels": [
-    "Excel",
-    "Free tools"
-   ]
-  },
-  {
-   "key": "tool",
-   "lang": "ja",
-   "file": "ja-tool.html",
-   "slug": "excel-masking",
-   "title": "個人情報マスキングツール|Excelの氏名・電話番号を伏せ字に(無料)",
-   "labels": [
-    "Excel",
-    "無料ツール"
-   ]
-  },
-  {
-   "key": "guide",
-   "lang": "ko",
-   "file": "ko-guide.html",
-   "slug": "excel-mask-formula",
-   "title": "엑셀 이름·전화번호 가운데 별표 처리 함수 (REPLACE·REPT)",
-   "labels": [
-    "엑셀",
-    "엑셀 함수"
-   ]
-  },
-  {
-   "key": "guide",
-   "lang": "en",
-   "file": "en-guide.html",
-   "slug": "excel-mask-formula",
-   "title": "How to Mask Names, Phone Numbers and Emails in Excel",
-   "labels": [
-    "Excel",
-    "Excel formulas"
-   ]
-  },
-  {
-   "key": "guide",
-   "lang": "ja",
-   "file": "ja-guide.html",
-   "slug": "excel-mask-formula",
-   "title": "Excelで名前や電話番号の一部を伏せ字にする関数",
-   "labels": [
-    "Excel",
-    "Excel関数"
-   ]
-  }
- ]
+  "run_id": "2026-12-18-excel-masking",
+  "items": [
+    {
+      "key": "tool",
+      "lang": "ko",
+      "file": "ko-tool.html",
+      "slug": "excel-masking",
+      "title": "엑셀 마스킹 처리, 이름·전화번호·이메일 별표로 한 번에 가리기",
+      "labels": [
+        "엑셀",
+        "무료 도구"
+      ]
+    },
+    {
+      "key": "tool",
+      "lang": "en",
+      "file": "en-tool.html",
+      "slug": "excel-masking",
+      "title": "Mask Sensitive Data in Excel: Hide Names, Phone Numbers, Emails (Free)",
+      "labels": [
+        "Excel",
+        "Free tools"
+      ]
+    },
+    {
+      "key": "tool",
+      "lang": "ja",
+      "file": "ja-tool.html",
+      "slug": "excel-masking",
+      "title": "エクセルの個人情報を伏字に｜氏名・電話番号をまとめてマスキング（無料）",
+      "labels": [
+        "Excel",
+        "無料ツール"
+      ]
+    },
+    {
+      "key": "guide",
+      "lang": "ko",
+      "file": "ko-guide.html",
+      "slug": "excel-mask-formula",
+      "title": "엑셀 이름 가운데 별표 함수, 전화번호도 같이 (REPLACE·REPT)",
+      "labels": [
+        "엑셀",
+        "엑셀 함수"
+      ]
+    },
+    {
+      "key": "guide",
+      "lang": "en",
+      "file": "en-guide.html",
+      "slug": "excel-mask-formula",
+      "title": "How to Mask Names, Phone Numbers and Emails in Excel",
+      "labels": [
+        "Excel",
+        "Excel formulas"
+      ]
+    },
+    {
+      "key": "guide",
+      "lang": "ja",
+      "file": "ja-guide.html",
+      "slug": "excel-mask-formula",
+      "title": "エクセルで一部を伏字にする関数（名前・電話番号）",
+      "labels": [
+        "Excel",
+        "Excel関数"
+      ]
+    }
+  ]
 }
