@@ -9,4 +9,4 @@
 | 2026-12-21 | #24 산타랠리 | https://wordpress.org/photos/photo/2486aff49b/ (크리스마스 장식) | mbigul |
 | 2026-12-21 | #22 유가 | https://wordpress.org/photos/photo/55064d398d/ (바다 위 석유 시추선, 회사 이름 흐리게 처리) | smhsmh |
 | 2026-12-22 | #28 미국증시 휴장일 | https://www.pexels.com/photo/35013837/ (12월 달력 천) | 픽셀스 |
-| 2026-12-23 | CPI PCE 차이(미등록) | https://wordpress.org/photos/photo/29665084e2/ (비닐 포장 파프리카와 가격표) | topher1kenobe |
+| 2026-12-23 | #29 CPI PCE 차이 | https://wordpress.org/photos/photo/29665084e2/ (비닐 포장 파프리카와 가격표) | topher1kenobe |
