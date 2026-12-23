@@ -59,7 +59,7 @@ So every run follows these rules:
 
 ## 1. Pick the tool
 
-Follow `toolnest-idea` (scorecard, hard filters, demand check with web search), plus the Strategy rules
+Follow `toolnest-idea` (scorecard, hard filters, demand check with web search), step 1a below, plus the Strategy rules
 above. For the demand check, search in each language and look at who actually ranks: a dedicated free
 browser tool on page one means it is not a blue ocean.
 Skip every slug already in `registry.json` (tools and `rejected_ideas`).
@@ -68,6 +68,40 @@ it goes into the registry entry (`why`) and the report.
 Pick the top idea scoring 30+. If none reaches 30, take the best 26+ and say so in the report.
 Record the other strong candidates in `rejected_ideas` only if they failed a hard filter;
 keep good ones out so a later run can pick them.
+
+## 1a. Keyword first, title second (준환 확정, 2026-12-23)
+
+Why: the first 13 Korean titles named what the tool does in the builder's words ("CSV 인코딩 변환",
+"엑셀 연락처 VCF 변환"), while people type the problem ("csv 한글 깨짐", "엑셀 연락처 핸드폰으로 옮기기").
+Checked with Google autocomplete on 2026-12-22. All three blogs get traffic from Google, so the main
+evidence is Google's, checked **per language**: KR (`hl=ko&gl=kr`), EN (`hl=en&gl=us`), JA (`hl=ja&gl=jp`).
+
+Do this **before** choosing the tool and **before** writing, for every language you plan to publish:
+1. Write 3 to 5 ways a normal person would describe the problem (not the tool's feature name).
+2. Run them through Google autocomplete. In Claude in Chrome, open
+   `https://www.google.com/search?q=test&hl=ko` (or `hl=en` / `hl=ja`) and, in that tab, call
+   `fetch('/complete/search?client=chrome&hl=ko&gl=kr&q='+encodeURIComponent('phrase '))`
+   (change `hl`/`gl` per language). Several phrases can go in one script.
+3. If two phrasings compete, compare them in Google Trends for that country
+   (`https://trends.google.com/trends/explore?geo=KR&q=phrase1,phrase2`). Trends gives a ratio, not volume.
+4. If `state/keywords.md` exists (Naver keyword tool numbers that 준환 exports about once a month),
+   use its Korean numbers as extra evidence. Naver numbers are Naver searches, not Google traffic:
+   use them to compare phrasings, never as a visitor estimate. If the file is older than 30 days or
+   has no row for this topic, add a line to the report asking 준환 to look up the listed phrases next time.
+5. Pick one main keyword per language: a specific problem people type, with a clear answer.
+   Avoid one-word broad terms and phrases that look for a price, a live chart, or an app store page.
+   Then look at page one for that keyword (this is also the blue-ocean check in step 1).
+6. Title: the main keyword **first and unchanged**, then what our page adds (free, no upload, a number).
+   Keep it short so it is not cut in results; drop filler like "(무료, 업로드 없음)" if the title is long,
+   and say it in the first sentence instead. Use the same keyword naturally in the first paragraph,
+   one heading, and the search description. Do not repeat it.
+7. One main keyword per post. If it overlaps an existing post, improve that post instead of making a new one.
+8. In the report, give the chosen keyword per language, the autocomplete/Trends/Naver evidence,
+   and 3 title candidates. 준환 may pick another.
+- Autocomplete shows what people type, not how often. Never write "많이 찾는다" from autocomplete alone.
+- If Claude in Chrome is not available, do the step with WebSearch only, and write
+  "키워드: 자동완성 확인 못 함" in the report.
+- Record the chosen keywords in the registry entry (`keywords`: {"ko": "...", "en": "...", "ja": "..."}).
 
 ## 2. Build the tool
 
@@ -198,6 +232,7 @@ Put the result in the report's 문장 검수 line.
 
 툴: <무엇을 하는 툴인지 1~2줄>
 왜 이 툴인지: <수요 근거 1줄 + 경쟁이 약한 근거 1줄. 확인한 사실과 추측을 구분>
+키워드: <언어별 메인 키워드와 근거(자동완성·트렌드·네이버)> / 제목 후보 3개
 카테고리 / 언어: <카테고리 이름> / <발행 언어와 그 이유 짧게>
 툴 글: <글 내용 요약 1줄>
 테스트: 통과 / 문제 있음(<한 줄>)
