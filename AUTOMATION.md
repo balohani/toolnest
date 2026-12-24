@@ -120,6 +120,10 @@ languages and exercise the main flow. If headless Chromium cannot run here, say 
 While exercising the main flow, save a phone-width screenshot (about 420 px wide, JPEG) after **each step**
 in each published language (`tools/<slug>/docs/step-<n>-<lang>.jpg`). These are the post's step images (see 3a).
 Use only fake sample data in them.
+Also record one short GIF of the main flow (3 to 5 seconds, about 420 px wide, under 2 MB, loops):
+`tools/<slug>/docs/demo-<lang>.gif` (e.g. take 10 to 20 frames with Playwright and join them with Pillow).
+Then mark each step screenshot: a red box (3 px, #e53935) around the button or area to press, and a red
+circled number (①②③…) next to it, drawn with Pillow. The number matches the step number in the post.
 If the tool cannot be made to work in two attempts, drop it, add it to `rejected_ideas` with the
 reason, and take the next idea (at most one swap).
 
@@ -172,7 +176,8 @@ Tool and guide use different slugs. The same slug is used across languages.
 same topics are mostly images (e.g. 13 step screenshots and about 2,500 characters). So, in every language:
 - Read `state/post-styles.md` for the post's category before writing (tone, length, image count). If the category
   is missing there, follow that file's rule to add it (structure only, at most 2 blogs, no page 2).
-- **Images carry the explanation.** One screenshot per step of "How to use", taken by the browser test (step 2) with
+- **The demo GIF goes right under the embed**, so a reader sees the tool working before reading anything.
+- **Images carry the explanation.** One marked screenshot (red box + circled number) per step of "How to use", taken by the browser test (step 2) with
   the sample data: e.g. 1) the empty tool, 2) file chosen, 3) the key action, 4) the options, 5) the result, 6) the saved file.
   Plus before/after. 6 to 10 images per post. Never more than 3 text paragraphs in a row without an image.
 - **Text is short.** Under each image 1 to 3 short lines. Whole post about 2,500 Korean characters or less, FAQ included;
