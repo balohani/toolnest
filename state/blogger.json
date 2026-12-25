@@ -345,5 +345,23 @@
       "edit_url": "https://www.blogger.com/blog/post/edit/551660516564118654/2568793101583600692",
       "url": "https://toolnest-kr.blogspot.com/2026/12/id-card-watermark.html"
     }
+  },
+  "2026-12-25-vcf-to-excel": {
+    "tool-ko": {
+      "blog_id": "551660516564118654",
+      "post_id": "707613968116119234",
+      "status": "draft",
+      "slug": "phone-contacts-excel",
+      "title": "핸드폰 연락처 엑셀로 저장, 갤럭시·아이폰 VCF 파일 그대로 변환",
+      "edit_url": "https://www.blogger.com/blog/post/edit/551660516564118654/707613968116119234"
+    },
+    "tool-ja": {
+      "blog_id": "1739373568154005416",
+      "post_id": "5802566837692480945",
+      "status": "draft",
+      "slug": "phone-contacts-excel",
+      "title": "iPhone 連絡先をエクセルの一覧表に、vcfファイルを無料で変換(Androidも)",
+      "edit_url": "https://www.blogger.com/blog/post/edit/1739373568154005416/5802566837692480945"
+    }
   }
 }
