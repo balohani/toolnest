@@ -11,3 +11,4 @@
 | 2026-12-22 | #28 미국증시 휴장일 | https://www.pexels.com/photo/35013837/ (12월 달력 천) | 픽셀스 |
 | 2026-12-23 | #29 CPI PCE 차이 | https://wordpress.org/photos/photo/29665084e2/ (비닐 포장 파프리카와 가격표) | topher1kenobe |
 | 2026-12-24 | 해외주식 양도소득세 | https://www.pexels.com/photo/5942520/ (계산기와 달러 지폐) | 픽셀스 |
+| 2026-12-25 | QQQ QQQM 차이 (미등록) | https://wordpress.org/photos/photo/612692cdc3/ (빨간 돼지저금통) | appealdahal |
