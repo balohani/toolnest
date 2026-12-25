@@ -37,14 +37,18 @@ fig.savefig('compare-card.png',facecolor='white'); plt.close(fig)
 # 2 누적 수익률
 rows=[r.split(',') for r in open('data.txt').read().strip().split(';')]
 q=[float(r[1]) for r in rows]; m=[float(r[2]) for r in rows]; lb=[r[0] for r in rows]
-fig=plt.figure(figsize=(W,6.4),dpi=DPI); ax=fig.add_axes([0.10,0.12,0.80,0.62])
-for s in ['top','right','left']: ax.spines[s].set_visible(False)
+fig=plt.figure(figsize=(W,6.6),dpi=DPI); ax=fig.add_axes([0.10,0.12,0.80,0.60])
+for s_ in ['top','right','left']: ax.spines[s_].set_visible(False)
 ax.spines['bottom'].set_color('#d1d6db'); ax.tick_params(colors=SUB,labelsize=12,length=0); ax.grid(axis='y',color=GRID); ax.set_axisbelow(True)
-x=range(len(q)); ax.plot(x,q,color=GRAY,lw=4,alpha=.55,label=f'QQQ  +{q[-1]:.1f}%'); ax.plot(x,m,color=BLUE,lw=1.8,label=f'QQQM  +{m[-1]:.1f}%')
+x=range(len(q))
+ax.plot(x,q,color='#b0b8c1',lw=11,alpha=.55,solid_capstyle='round',label=f'QQQ  +{q[-1]:.1f}%  (굵은 회색 선)')
+ax.plot(x,m,color=BLUE,lw=2,label=f'QQQM  +{m[-1]:.1f}%  (가는 파란 선)')
+i=lb.index('23-05'); ax.annotate('두 선이 처음부터 끝까지\n거의 그대로 겹칩니다',(i,q[i]),xytext=(i-3,q[i]+42),fontsize=13,color=INK,ha='right',arrowprops=dict(arrowstyle='-',color='#8b95a1'))
 tk=[i for i,l in enumerate(lb) if l.endswith('-12')]; ax.set_xticks(tk); ax.set_xticklabels([f"'{lb[i][:2]}년 말" for i in tk])
-yt=[0,50,100,150]; ax.set_yticks(yt); ax.set_yticklabels([f'+{v}%' if v else '0' for v in yt]); ax.legend(frameon=False,fontsize=15,loc='upper left')
-head(fig,'6년 2개월 동안 차이는 0.8%p',"QQQM이 나온 2020년 10월 13일에 똑같이 샀다면 (배당 재투자, 2026년 12월 23일까지)")
-src(fig,'자료: 야후 금융 수정종가(배당 반영)로 직접 계산, 월말 기준')
+yt=[0,50,100,150]; ax.set_yticks(yt); ax.set_yticklabels([f'+{v}%' if v else '0' for v in yt]); ax.set_ylim(-20,175)
+ax.legend(frameon=False,fontsize=13.5,loc='upper left')
+head(fig,'6년 2개월 동안 두 ETF는 거의 똑같이 움직였다',"2020년 10월 13일(QQQM 상장일)에 샀다면 (배당 재투자, 2026년 12월 23일까지)")
+src(fig,'자료: 야후 파이낸스 수정종가(배당 반영)로 직접 계산, 월말 기준. 끝 시점 차이 0.8%p')
 fig.savefig('six-years.png',facecolor='white'); plt.close(fig)
 
 # 3 해마다 차이
