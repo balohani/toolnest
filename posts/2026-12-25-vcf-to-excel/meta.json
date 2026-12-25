@@ -1,0 +1,25 @@
+{
+  "run_id": "2026-12-25-vcf-to-excel",
+  "items": [
+    {
+      "key": "tool",
+      "lang": "ko",
+      "file": "ko-tool.html",
+      "slug": "phone-contacts-excel",
+      "title": "핸드폰 연락처 엑셀로 저장, 갤럭시·아이폰 VCF 파일 그대로 변환",
+      "labels": [
+        "스마트폰"
+      ]
+    },
+    {
+      "key": "tool",
+      "lang": "ja",
+      "file": "ja-tool.html",
+      "slug": "phone-contacts-excel",
+      "title": "iPhone 連絡先をエクセルの一覧表に、vcfファイルを無料で変換(Androidも)",
+      "labels": [
+        "スマホ"
+      ]
+    }
+  ]
+}
