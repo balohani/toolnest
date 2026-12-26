@@ -350,18 +350,20 @@
     "tool-ko": {
       "blog_id": "551660516564118654",
       "post_id": "707613968116119234",
-      "status": "draft",
+      "status": "published",
       "slug": "phone-contacts-excel",
       "title": "핸드폰 연락처 엑셀로 저장, 갤럭시·아이폰 VCF 파일 그대로 변환",
-      "edit_url": "https://www.blogger.com/blog/post/edit/551660516564118654/707613968116119234"
+      "edit_url": "https://www.blogger.com/blog/post/edit/551660516564118654/707613968116119234",
+      "url": "https://toolnest-kr.blogspot.com/2026/12/phone-contacts-excel.html"
     },
     "tool-ja": {
       "blog_id": "1739373568154005416",
       "post_id": "5802566837692480945",
-      "status": "draft",
+      "status": "published",
       "slug": "phone-contacts-excel",
       "title": "iPhone 連絡先をエクセルの一覧表に、vcfファイルを無料で変換(Androidも)",
-      "edit_url": "https://www.blogger.com/blog/post/edit/1739373568154005416/5802566837692480945"
+      "edit_url": "https://www.blogger.com/blog/post/edit/1739373568154005416/5802566837692480945",
+      "url": "https://toolnest-jp.blogspot.com/2026/12/phone-contacts-excel.html"
     }
   }
 }
