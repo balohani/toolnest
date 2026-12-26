@@ -368,10 +368,11 @@
     "tool-en": {
       "blog_id": "2899825018079566518",
       "post_id": "4000112246421979510",
-      "status": "draft",
+      "status": "published",
       "slug": "phone-contacts-excel",
       "title": "VCF to Excel: Turn iPhone or Android Contacts into a Spreadsheet (No Upload)",
-      "edit_url": "https://www.blogger.com/blog/post/edit/2899825018079566518/4000112246421979510"
+      "edit_url": "https://www.blogger.com/blog/post/edit/2899825018079566518/4000112246421979510",
+      "url": "https://toolnest-en.blogspot.com/2026/12/phone-contacts-excel.html"
     }
   }
 }
