@@ -20,6 +20,16 @@
       "labels": [
         "スマホ"
       ]
+    },
+    {
+      "key": "tool",
+      "lang": "en",
+      "file": "en-tool.html",
+      "slug": "phone-contacts-excel",
+      "title": "VCF to Excel: Turn iPhone or Android Contacts into a Spreadsheet (No Upload)",
+      "labels": [
+        "Smartphone"
+      ]
     }
   ]
 }

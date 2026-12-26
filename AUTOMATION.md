@@ -34,8 +34,13 @@ So every run follows these rules:
    by default; put guide material (manual method, common questions) into the tool post's FAQ.
    A guide post is allowed only when there is clear separate search demand for a different question,
    and then at most one, in the main language only.
-2. **Blue ocean only.** The tool must answer something people really search for, where page one has no
-   good dedicated free tool (only generic tools, forum threads, paid apps, or tools that upload files).
+2. **Blue ocean only, judged once per topic (준환 확정, 2026-12-26).** The tool must answer something people
+   really search for, where page one has no strong dedicated free tool. Judge this at topic selection,
+   for the topic as a whole, not language by language: if strong competitors own the topic, drop the topic.
+   A "strong" competitor is a well-known, polished tool or site (e.g. iLovePDF, Smallpdf, Adobe, big
+   converter brands) on page one. Weak competitors do not block a topic: little-known web tools, ad-heavy or
+   clunky pages, generic tools, forum threads, paid apps, or tools that upload files. When in doubt and the
+   competitors look obscure, build it.
    Prefer topics where "nothing is uploaded" is a real advantage (ID cards, personal data, private chats,
    work files).
 3. **Not only Excel.** Excel is one category among many. Do not pick another Excel tool if the last two
@@ -43,8 +48,10 @@ So every run follows these rules:
 4. **Never help 준환's competitors.** No tools for overseas purchase-agency / cross-border resellers
    (해외구매대행 셀러): no reseller margin or customs-for-sellers calculators, product-name checkers for
    open markets, KC/전안법 item checkers for sellers, sourcing helpers. Consumer-side tools are fine.
-5. **Languages by evidence.** Publish only in the languages where you found demand evidence. Korean-only
-   is fine. Do not write EN/JA posts just to fill the blogs.
+5. **All three languages by default (준환 확정, 2026-12-26).** Once a topic passes rule 2, publish the tool
+   post in Korean, English and Japanese. Do not drop a language because that language has its own competitors.
+   Skip a language only when the problem itself does not exist there (e.g. a Korean-only document such as
+   주민등록등본), and say so in the report.
 6. **Evidence first.** 준환 wants to be convinced before anything ships. The report must say why this
    tool, with the concrete evidence (who asks for it, what ranks now and why it is beatable), and must
    separate checked facts from guesses. Never invent search volumes.
