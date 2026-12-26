@@ -5,7 +5,7 @@ Commands
   drafts  [--run RUN_ID]   Upload every not-yet-uploaded item of a post package as a DRAFT.
   publish --run RUN_ID     Publish the drafts of one package with an English permalink.
   check                    Verify credentials and print the three blog IDs.
-  labels                   Give every live post exactly one category label (see state/categories.json).
+  labels                   Give every live post one category label, plus its sub-category if any (see state/categories.json).
 
 Credentials come from environment variables (GitHub Actions secrets):
   BLOGGER_CLIENT_ID, BLOGGER_CLIENT_SECRET, BLOGGER_REFRESH_TOKEN
@@ -174,13 +174,15 @@ CATS = ROOT / "state" / "categories.json"
 
 def cmd_labels(_):
     """One category label per live post, so the blog's Labels gadget works as a category menu.
-    A post that already carries a known category keeps only that one (extra tags are dropped).
+    A post that already carries a known category keeps only that one (extra tags are dropped),
+    plus any sub-category listed for it under "subs" (e.g. "사장님 도구" + "사장님 도구 - 기름탱크").
     A post with no known category gets the default category of its blog (Excel)."""
     cats = json.loads(CATS.read_text("utf-8"))
     tok = token()
     for lang, bid in blog_ids(tok).items():
         known = cats["categories"][lang]
         default = cats["default"][lang]
+        subs = cats.get("subs", {}).get(lang, {})
         page = None
         while True:
             q = {"status": "live", "fetchBodies": "false", "maxResults": "100"}
@@ -190,8 +192,9 @@ def cmd_labels(_):
             for post in res.get("items", []):
                 have = post.get("labels", [])
                 mine = [l for l in have if l in known]
-                want = [mine[0]] if mine else [default]
-                if have == want:
+                main_cat = mine[0] if mine else default
+                want = [main_cat] + [l for l in have if l in subs.get(main_cat, [])]
+                if set(have) == set(want):
                     continue
                 call(tok, "PATCH", f'/blogs/{bid}/posts/{post["id"]}', {"labels": want})
                 print(f'{lang} {post.get("url", post["id"])}: {have} -> {want}')

@@ -1,9 +1,45 @@
 {
-  "_note": "Blog categories. Every live post gets exactly ONE of these as its Blogger label; the Labels gadget on each blog lists them as the category menu. Add a new name here when a tool starts a new category, then push (the 'Category labels' workflow runs). Posts without a known category get the default.",
-  "default": {"ko": "엑셀", "en": "Excel", "ja": "Excel"},
+  "_note": "Blog categories. Every live post gets exactly ONE of these as its Blogger label; the Labels gadget on each blog lists them as the category menu. Add a new name here when a tool starts a new category, then push (the 'Category labels' workflow runs). Posts without a known category get the default. \"subs\" lists sub-categories by trade: a post may carry its main category plus ONE of that category's subs. Name a sub \"<main> - <trade>\" so it sorts right under the main one in the menu.",
+  "default": {
+    "ko": "엑셀",
+    "en": "Excel",
+    "ja": "Excel"
+  },
   "categories": {
-    "ko": ["엑셀", "개인정보 보호", "스마트폰"],
-    "en": ["Excel", "Privacy", "Smartphone"],
-    "ja": ["Excel", "個人情報保護", "スマホ"]
+    "ko": [
+      "엑셀",
+      "개인정보 보호",
+      "스마트폰",
+      "사장님 도구"
+    ],
+    "en": [
+      "Excel",
+      "Privacy",
+      "Smartphone",
+      "Business Tools"
+    ],
+    "ja": [
+      "Excel",
+      "個人情報保護",
+      "スマホ",
+      "現場ツール"
+    ]
+  },
+  "subs": {
+    "ko": {
+      "사장님 도구": [
+        "사장님 도구 - 기름탱크"
+      ]
+    },
+    "en": {
+      "Business Tools": [
+        "Business Tools - Fuel Tanks"
+      ]
+    },
+    "ja": {
+      "現場ツール": [
+        "現場ツール - タンク"
+      ]
+    }
   }
 }
