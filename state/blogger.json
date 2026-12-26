@@ -379,26 +379,29 @@
     "tool-ko": {
       "blog_id": "551660516564118654",
       "post_id": "8076488615067359345",
-      "status": "draft",
+      "status": "published",
       "slug": "fuel-tank-dipstick-chart",
       "title": "기름탱크 용량 계산, 높이만 재면 남은 리터가 나옵니다",
-      "edit_url": "https://www.blogger.com/blog/post/edit/551660516564118654/8076488615067359345"
+      "edit_url": "https://www.blogger.com/blog/post/edit/551660516564118654/8076488615067359345",
+      "url": "https://toolnest-kr.blogspot.com/2026/12/fuel-tank-dipstick-chart.html"
     },
     "tool-en": {
       "blog_id": "2899825018079566518",
       "post_id": "7187793487693358708",
-      "status": "draft",
+      "status": "published",
       "slug": "fuel-tank-dipstick-chart",
       "title": "Fuel Tank Dipstick Chart: Make One for Any Tank (Gallons or Litres)",
-      "edit_url": "https://www.blogger.com/blog/post/edit/2899825018079566518/7187793487693358708"
+      "edit_url": "https://www.blogger.com/blog/post/edit/2899825018079566518/7187793487693358708",
+      "url": "https://toolnest-en.blogspot.com/2026/12/fuel-tank-dipstick-chart.html"
     },
     "tool-ja": {
       "blog_id": "1739373568154005416",
       "post_id": "1959863774164963538",
-      "status": "draft",
+      "status": "published",
       "slug": "fuel-tank-dipstick-chart",
       "title": "横型タンクの容量計算、高さを測るだけで残量が分かる早見表",
-      "edit_url": "https://www.blogger.com/blog/post/edit/1739373568154005416/1959863774164963538"
+      "edit_url": "https://www.blogger.com/blog/post/edit/1739373568154005416/1959863774164963538",
+      "url": "https://toolnest-jp.blogspot.com/2026/12/fuel-tank-dipstick-chart.html"
     }
   }
 }
