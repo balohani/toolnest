@@ -1,6 +1,6 @@
 # ToolNest automation runbook
 
-This is what the scheduled Claude run does, once a week (Fri, KST).
+This is what the scheduled Claude run does, twice a week (Tue and Fri, KST).
 Read this whole file before doing anything. Talk to 준환 **only in Korean**.
 Where this file and the skills (`toolnest-idea`, `toolnest-post`) disagree, this file wins.
 
@@ -20,6 +20,23 @@ It never publishes. 준환 publishes by running the "Publish to Blogger" workflo
 - Use the account skills `toolnest-idea`, `toolnest-post`, and `humanizer` if they are available.
   If not, follow the rules in this file; they are enough.
 
+## Purpose and weekly rhythm (준환 확정, 2026-12-27) — read this first
+
+**Purpose:** solve one real annoyance so well that people save the tool, come back to it, or send it to someone.
+The rules below are the minimum for that, not the whole job. If following a rule makes the tool or post worse, follow the
+purpose and say why in one line of the report. The only fixed lines: no publishing without 준환's approval, no invented facts,
+user data never leaves the device, nothing that helps 준환's competitors (rule 4).
+
+- **Tuesday: a tool for shop owners and trades** who are not used to software. A different trade each time. Things they can print,
+  post on a wall or send by phone work better than a bare calculator.
+- **Friday: anything except shop-owner tools.** Smartphone, documents and privacy, everyday life, or a field we have not tried.
+- Before choosing, look at the last four tools. Avoid the same trade, the same field, or the same kind of screen again.
+- A clearly better idea may break the Tuesday/Friday split; give the reason in the report.
+- Trades and fields named in this file are examples. Look beyond them.
+- Nothing worth making? Skip, and name one or two weak older posts worth merging or rewriting instead.
+- **Results check, first Tuesday run of each month (from February 2027):** read Search Console for the three blogs (indexed pages, impressions, clicks) and
+  compare Tuesday tools with Friday tools. Report in three lines and suggest which side to do more of.
+
 ## Strategy (준환 확정, 2026-12-20)
 
 Why this changed: after 3 weeks and about 30 Excel posts per blog, Google showed 0 impressions and
@@ -30,7 +47,7 @@ each tool needs one clear reason to exist (ToolNest's is: files never leave the 
 and early links come from build stories and listings, not from waiting.
 
 So every run follows these rules:
-1. **Fewer, better posts.** One tool per week. One tool post per chosen language. No separate guide post
+1. **Fewer, better posts.** One tool per run. One tool post per chosen language. No separate guide post
    by default; put guide material (manual method, common questions) into the tool post's FAQ.
    A guide post is allowed only when there is clear separate search demand for a different question,
    and then at most one, in the main language only.
@@ -48,10 +65,8 @@ So every run follows these rules:
 4. **Never help 준환's competitors.** No tools for overseas purchase-agency / cross-border resellers
    (해외구매대행 셀러): no reseller margin or customs-for-sellers calculators, product-name checkers for
    open markets, KC/전안법 item checkers for sellers, sourcing helpers. Consumer-side tools are fine.
-5. **All three languages by default (준환 확정, 2026-12-26).** Once a topic passes rule 2, publish the tool
-   post in Korean, English and Japanese. Do not drop a language because that language has its own competitors.
-   Skip a language only when the problem itself does not exist there (e.g. a Korean-only document such as
-   주민등록등본), and say so in the report.
+5. **Languages follow the user (준환 확정, 2026-12-27).** If the problem exists abroad too, publish in Korean, English and Japanese.
+   If the tool is for Korean shop owners or a Korean-only document or rule, publish in Korean only. Say which in the report.
 6. **Evidence first.** 준환 wants to be convinced before anything ships. The report must say why this
    tool, with the concrete evidence (who asks for it, what ranks now and why it is beatable), and must
    separate checked facts from guesses. Never invent search volumes.
