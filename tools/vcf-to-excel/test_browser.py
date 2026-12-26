@@ -16,7 +16,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 DOCS = HERE / "docs"
 P = ".tn-vcf-to-excel-"
 SHOTS = "--shots" in sys.argv
-SHOT_LANGS = ("ko", "ja")
+SHOT_LANGS = ("ko", "ja", "en")
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 FONT_R = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
 RED = (229, 57, 53)
@@ -220,6 +220,10 @@ def run_lang(browser, lang, tmp):
 
 
 EXPORT = {
+    "en": ("Make a VCF file on your phone", [
+        ("iPhone", ["Contacts app", "Lists", "Touch and hold All Contacts", "Export"]),
+        ("Android", ["Contacts app", "Menu", "Export", "Choose where to save"])],
+        "Menu names can differ a little by phone model and version."),
     "ko": ("휴대폰에서 VCF 파일 만들기", [
         ("갤럭시", ["연락처 앱", "︙ 옵션 더보기", "설정", "연락처 내보내기", "내보내기"]),
         ("아이폰", ["연락처 앱", "목록", "모든 연락처 길게 누르기", "내보내기"])],
