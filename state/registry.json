@@ -267,6 +267,31 @@
           "en": "https://toolnest-en.blogspot.com/2026/12/phone-contacts-excel.html"
         }
       }
+    },
+    {
+      "slug": "oil-tank-chart",
+      "name_ko": "기름탱크 눈금표 만들기",
+      "path": "tools/oil-tank-chart",
+      "embed": "<div id=\"toolnest-oil-tank-chart\" data-lang=\"ko\"></div><script src=\"https://cdn.jsdelivr.net/gh/balohani/toolnest@a06580d4b27091f3bdf621e682d0f32b3a4f4aab/tools/oil-tank-chart/oil-tank-chart.js\"></script>",
+      "status": "drafted",
+      "added": "2026-12-27",
+      "run_id": "2026-12-27-oil-tank-chart",
+      "category": {
+        "ko": "사장님 도구 - 기름탱크",
+        "en": "Business Tools - Fuel Tanks",
+        "ja": "現場ツール - タンク"
+      },
+      "langs": [
+        "ko",
+        "en",
+        "ja"
+      ],
+      "keywords": {
+        "ko": "기름탱크 용량 계산",
+        "en": "fuel tank dipstick chart",
+        "ja": "横型タンク 容量計算"
+      },
+      "why": "구글 첫 화면에 탱크 부피 계산기는 세 언어 모두 이미 있음(미국은 탱크 회사 계산기로 강함). 용량을 몰라도 계산되고 탱크 이름을 넣어 A4로 뽑는 점이 다름. 검색 유입보다 레벨게이지 문의와 거래처 영업용(준환 확정, 2026-12-27)."
     }
   ],
   "rejected_ideas": []

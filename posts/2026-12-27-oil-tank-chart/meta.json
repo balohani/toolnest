@@ -1,0 +1,38 @@
+{
+  "run_id": "2026-12-27-oil-tank-chart",
+  "items": [
+    {
+      "key": "tool",
+      "lang": "ko",
+      "file": "ko-tool.html",
+      "slug": "fuel-tank-dipstick-chart",
+      "title": "기름탱크 용량 계산, 높이만 재면 남은 리터가 나옵니다",
+      "labels": [
+        "사장님 도구",
+        "사장님 도구 - 기름탱크"
+      ]
+    },
+    {
+      "key": "tool",
+      "lang": "en",
+      "file": "en-tool.html",
+      "slug": "fuel-tank-dipstick-chart",
+      "title": "Fuel Tank Dipstick Chart: Make One for Any Tank (Gallons or Litres)",
+      "labels": [
+        "Business Tools",
+        "Business Tools - Fuel Tanks"
+      ]
+    },
+    {
+      "key": "tool",
+      "lang": "ja",
+      "file": "ja-tool.html",
+      "slug": "fuel-tank-dipstick-chart",
+      "title": "横型タンクの容量計算、高さを測るだけで残量が分かる早見表",
+      "labels": [
+        "現場ツール",
+        "現場ツール - タンク"
+      ]
+    }
+  ]
+}

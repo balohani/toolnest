@@ -182,16 +182,10 @@ Tool and guide use different slugs. The same slug is used across languages.
 
 준환's friend (a normal reader) found the posts too hard: too much text, too many numbers. Top-ranking blogs for the
 same topics are mostly images (e.g. 13 step screenshots and about 2,500 characters). So, in every language:
-- Read `state/post-styles.md` for the post's category before writing (tone, length, image count). If the category
-  is missing there, follow that file's rule to add it (structure only, at most 2 blogs, no page 2).
-- **The demo GIF goes right under the embed**, so a reader sees the tool working before reading anything.
-- **Images carry the explanation.** One marked screenshot (red box + circled number) per step of "How to use", taken by the browser test (step 2) with
-  the sample data: e.g. 1) the empty tool, 2) file chosen, 3) the key action, 4) the options, 5) the result, 6) the saved file.
-  Plus before/after. 6 to 10 images per post. Never more than 3 text paragraphs in a row without an image.
-- **Text is short.** Under each image 1 to 3 short lines. Whole post about 2,500 Korean characters or less, FAQ included;
-  each FAQ answer 1 or 2 lines. At most one number per paragraph; put the rest in an image or a small table.
-- Explain any technical word the first time in plain words, or replace it with the word people search for.
-- English and Japanese versions follow the same limits (EN about 600 words, JA about 2,500 characters).
+- Follow the tool post layout in section 3 (model: `posts/2026-12-27-oil-tank-chart/`) for length and image count.
+- Images carry the explanation: a drawing that makes one point, the screen to fill in, the finished result. Take screens with the
+  browser test and fake sample data. Text under a heading stays at one to three short paragraphs.
+- Replace technical words with the word people search for, or explain them once in plain words.
 
 ### Categories (블로그 메뉴)
 
