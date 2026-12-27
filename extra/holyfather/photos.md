@@ -13,3 +13,4 @@
 | 2026-12-24 | 해외주식 양도소득세 | https://www.pexels.com/photo/5942520/ (계산기와 달러 지폐) | 픽셀스 |
 | 2026-12-25 | #31 QQQ QQQM 차이 | https://wordpress.org/photos/photo/612692cdc3/ (빨간 돼지저금통) | appealdahal |
 | 2026-12-26 | #32 VIX지수 보는법 | https://wordpress.org/photos/photo/934642d6c9/ (롤러코스터 레일) | michelleames |
+| 2026-12-27 | 미국주식 23시간 거래 | https://wordpress.org/photos/photo/2476ac0f9f/ (벽시계 여섯 개) | dilip2615 |
