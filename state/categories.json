@@ -28,17 +28,20 @@
   "subs": {
     "ko": {
       "사장님 도구": [
-        "사장님 도구 - 기름탱크"
+        "사장님 도구 - 기름탱크",
+        "사장님 도구 - 가게"
       ]
     },
     "en": {
       "Business Tools": [
-        "Business Tools - Fuel Tanks"
+        "Business Tools - Fuel Tanks",
+        "Business Tools - Shops"
       ]
     },
     "ja": {
       "現場ツール": [
-        "現場ツール - タンク"
+        "現場ツール - タンク",
+        "現場ツール - お店"
       ]
     }
   }
