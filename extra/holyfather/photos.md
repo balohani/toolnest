@@ -16,3 +16,4 @@
 | 2026-12-27 | 미국주식 23시간 거래 | https://wordpress.org/photos/photo/2476ac0f9f/ (벽시계 여섯 개) | dilip2615 |
 | 2026-12-28 | #34 SCHD 1억 배당금 | https://www.pexels.com/photo/9755390/ (동전이 든 유리병과 새싹) | 픽셀스 |
 | 2026-12-29 | #35 미국 선물옵션 만기일 | https://www.pexels.com/photo/1095602/ (모래시계) | 픽셀스 |
+| 2026-12-30 | #36 환율우대 50 95 차이 | https://www.pexels.com/photo/35404568/ (길거리 환율 전광판, 숫자는 흐리게 처리) | 픽셀스 |
