@@ -41,7 +41,7 @@ with sync_playwright() as p:
         t = g.locator("input.t"); t.nth(0).fill('<img src=x onerror=alert(1)>'); t.nth(1).fill(""); assert g.locator("#toolnest-big-letter-print img").count() == 0
         t.nth(0).fill("  "); assert pages() == 0
         # the screen to fill in, with step numbers
-        g.evaluate("localStorage.clear()"); g.reload(); g.wait_for_timeout(200)
+        g.evaluate("localStorage.clear();scrollTo(0,0);history.scrollRestoration='manual'"); g.reload(); g.wait_for_timeout(200); g.evaluate("scrollTo(0,0);document.querySelector('.lang').style.visibility='hidden'")
         box = {k: g.locator(s).first.bounding_box() for k, s in {"1": "input.t", "2": "[data-r=far]", "3": ".z"}.items()}
         g.evaluate("""b=>{for(const k in b){const r=b[k],e=document.createElement('div');e.style.cssText=`position:absolute;left:${r.x-4}px;top:${r.y+scrollY-4}px;width:${r.width+8}px;height:${r.height+8}px;border:3px solid #e53935;border-radius:10px;box-sizing:border-box`;e.innerHTML=`<b style="position:absolute;right:-8px;top:-15px;width:28px;height:28px;border-radius:50%;background:#e53935;color:#fff;font:800 17px/28px sans-serif;text-align:center">${k}</b>`;document.body.appendChild(e)}}""", box)
         y = g.locator(".y").bounding_box(); g.screenshot(path=str(DOCS / f"screen-{l}.jpg"), type="jpeg", quality=85, full_page=True, clip={"x": 0, "y": y["y"] - 8, "width": 420, "height": y["height"] + 16})
