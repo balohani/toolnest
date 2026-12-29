@@ -299,6 +299,31 @@
           "ja": "https://toolnest-jp.blogspot.com/2026/12/fuel-tank-dipstick-chart.html"
         }
       }
+    },
+    {
+      "slug": "big-letter-print",
+      "name_ko": "큰 글씨 인쇄하기",
+      "path": "tools/big-letter-print",
+      "embed": "<div id=\"toolnest-big-letter-print\" data-lang=\"ko\"></div><script src=\"https://cdn.jsdelivr.net/gh/balohani/toolnest@f404e3e2667bda8c3ee39277df5f1cfa43cae80b/tools/big-letter-print/big-letter-print.js\"></script>",
+      "status": "drafted",
+      "added": "2026-12-29",
+      "run_id": "2026-12-29-big-letter-print",
+      "category": {
+        "ko": "사장님 도구 - 가게",
+        "en": "Business Tools - Shops",
+        "ja": "現場ツール - お店"
+      },
+      "langs": [
+        "ko",
+        "en",
+        "ja"
+      ],
+      "keywords": {
+        "ko": "글자 크게 인쇄",
+        "en": "print large letters",
+        "ja": "A4 大きい文字 印刷"
+      },
+      "why": "확인: 'A4에 한 글자 크게 넣는 법' 질문이 한국(오피스튜터 조회 11,317, DVD프라임 6,733)과 일본(지혜봉투 13,150, 4,200)에 반복됨. 한 글자씩 뽑는 작은 도구(harigami.online 한국어판 포함, imagestool, ケイジモジ, madegooddesigns)는 있으나 확인한 도구 중 읽는 거리로 크기를 정하는 기능은 없음. 영어는 비슷한 도구가 더 많아 경쟁이 셈. 추측: 가게 안내문 용도로 다시 찾을 것. 자동완성은 확인 못 함."
     }
   ],
   "rejected_ideas": []

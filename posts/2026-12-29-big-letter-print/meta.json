@@ -1,0 +1,38 @@
+{
+  "run_id": "2026-12-29-big-letter-print",
+  "items": [
+    {
+      "key": "tool",
+      "lang": "ko",
+      "file": "ko-tool.html",
+      "slug": "print-large-letters-sign",
+      "title": "글자 크게 인쇄, A4 프린터로 가게 안내문 만들기",
+      "labels": [
+        "사장님 도구",
+        "사장님 도구 - 가게"
+      ]
+    },
+    {
+      "key": "tool",
+      "lang": "en",
+      "file": "en-tool.html",
+      "slug": "print-large-letters-sign",
+      "title": "Print Large Letters for a Sign on Regular Paper (Free, No Upload)",
+      "labels": [
+        "Business Tools",
+        "Business Tools - Shops"
+      ]
+    },
+    {
+      "key": "tool",
+      "lang": "ja",
+      "file": "ja-tool.html",
+      "slug": "print-large-letters-sign",
+      "title": "A4で大きい文字を印刷、遠くから読めるお店の貼り紙",
+      "labels": [
+        "現場ツール",
+        "現場ツール - お店"
+      ]
+    }
+  ]
+}
