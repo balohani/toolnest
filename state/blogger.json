@@ -403,5 +403,31 @@
       "edit_url": "https://www.blogger.com/blog/post/edit/1739373568154005416/1959863774164963538",
       "url": "https://toolnest-jp.blogspot.com/2026/12/fuel-tank-dipstick-chart.html"
     }
+  },
+  "2026-12-29-big-letter-print": {
+    "tool-ko": {
+      "blog_id": "551660516564118654",
+      "post_id": "3613227419896373319",
+      "status": "draft",
+      "slug": "print-large-letters-sign",
+      "title": "글자 크게 인쇄, A4 프린터로 가게 안내문 만들기",
+      "edit_url": "https://www.blogger.com/blog/post/edit/551660516564118654/3613227419896373319"
+    },
+    "tool-en": {
+      "blog_id": "2899825018079566518",
+      "post_id": "6997619284603197153",
+      "status": "draft",
+      "slug": "print-large-letters-sign",
+      "title": "Print Large Letters for a Sign on Regular Paper (Free, No Upload)",
+      "edit_url": "https://www.blogger.com/blog/post/edit/2899825018079566518/6997619284603197153"
+    },
+    "tool-ja": {
+      "blog_id": "1739373568154005416",
+      "post_id": "1866277974532158414",
+      "status": "draft",
+      "slug": "print-large-letters-sign",
+      "title": "A4で大きい文字を印刷、遠くから読めるお店の貼り紙",
+      "edit_url": "https://www.blogger.com/blog/post/edit/1739373568154005416/1866277974532158414"
+    }
   }
 }
