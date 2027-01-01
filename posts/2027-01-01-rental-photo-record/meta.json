@@ -1,0 +1,35 @@
+{
+  "run_id": "2027-01-01-rental-photo-record",
+  "items": [
+    {
+      "key": "tool",
+      "lang": "ko",
+      "file": "ko-tool.html",
+      "slug": "apartment-move-in-photos-pdf",
+      "title": "월세 입주 전 사진, 하자 표시해서 집주인에게 PDF로 보내기",
+      "labels": [
+        "이사·집"
+      ]
+    },
+    {
+      "key": "tool",
+      "lang": "en",
+      "file": "en-tool.html",
+      "slug": "apartment-move-in-photos-pdf",
+      "title": "Apartment Move-In Photos: Mark the Damage and Send Your Landlord a Single PDF",
+      "labels": [
+        "Home & Moving"
+      ]
+    },
+    {
+      "key": "tool",
+      "lang": "ja",
+      "file": "ja-tool.html",
+      "slug": "apartment-move-in-photos-pdf",
+      "title": "賃貸の入居時に撮った写真、傷に丸をつけてPDFで管理会社に送る方法",
+      "labels": [
+        "引っ越し・住まい"
+      ]
+    }
+  ]
+}

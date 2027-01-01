@@ -331,6 +331,31 @@
           "ja": "https://toolnest-jp.blogspot.com/2026/12/print-large-letters-sign.html"
         }
       }
+    },
+    {
+      "slug": "rental-photo-record",
+      "name_ko": "입주 사진 정리하기",
+      "path": "tools/rental-photo-record",
+      "embed": "<div id=\"toolnest-rental-photo-record\" data-lang=\"ko\"></div><script src=\"https://cdn.jsdelivr.net/gh/balohani/toolnest@b6ded4cade26ca342c8252016c688aa43fb6cfaa/tools/rental-photo-record/rental-photo-record.js\"></script>",
+      "status": "drafted",
+      "added": "2027-01-01",
+      "run_id": "2027-01-01-rental-photo-record",
+      "category": {
+        "ko": "이사·집",
+        "en": "Home & Moving",
+        "ja": "引っ越し・住まい"
+      },
+      "langs": [
+        "ko",
+        "en",
+        "ja"
+      ],
+      "keywords": {
+        "ko": "월세 입주 전 사진",
+        "en": "apartment move in photos",
+        "ja": "賃貸 入居時 写真"
+      },
+      "why": "확인: 미국 FTC(2026-11-06), 일본 국토교통성 자료, 한국 기사(머니투데이 2026-06-27)가 모두 입주 때 사진을 남기라고 권함. 같은 기사에서 2026년 1~4월 주택임대차분쟁조정 신청 618건(전년 같은 기간 274건). 웹 검색에서 한국어는 안내 글만 나오고 전용 도구가 안 보임. 일본어는 안내 글과 아이폰 앱 1개(표시 기능 없음). 영어는 작은 도구가 몇 개 있으나 읽은 5곳 중 사진에 동그라미를 치는 기능은 없음(1곳은 접속 못 함). 추측: 이사철(1~3월)에 찾는 사람이 늘 것. 자동완성은 확인 못 함."
     }
   ],
   "rejected_ideas": []
