@@ -437,26 +437,29 @@
     "tool-ko": {
       "blog_id": "551660516564118654",
       "post_id": "8680439193237799509",
-      "status": "draft",
+      "status": "published",
       "slug": "apartment-move-in-photos-pdf",
       "title": "월세 입주 전 사진, 하자 표시해서 집주인에게 PDF로 보내기",
-      "edit_url": "https://www.blogger.com/blog/post/edit/551660516564118654/8680439193237799509"
+      "edit_url": "https://www.blogger.com/blog/post/edit/551660516564118654/8680439193237799509",
+      "url": "https://toolnest-kr.blogspot.com/2027/01/apartment-move-in-photos-pdf.html"
     },
     "tool-en": {
       "blog_id": "2899825018079566518",
       "post_id": "9191965611389961841",
-      "status": "draft",
+      "status": "published",
       "slug": "apartment-move-in-photos-pdf",
       "title": "Apartment Move-In Photos: Mark the Damage and Send Your Landlord a Single PDF",
-      "edit_url": "https://www.blogger.com/blog/post/edit/2899825018079566518/9191965611389961841"
+      "edit_url": "https://www.blogger.com/blog/post/edit/2899825018079566518/9191965611389961841",
+      "url": "https://toolnest-en.blogspot.com/2026/12/apartment-move-in-photos-pdf.html"
     },
     "tool-ja": {
       "blog_id": "1739373568154005416",
       "post_id": "4492373723476161758",
-      "status": "draft",
+      "status": "published",
       "slug": "apartment-move-in-photos-pdf",
       "title": "賃貸の入居時に撮った写真、傷に丸をつけてPDFで管理会社に送る方法",
-      "edit_url": "https://www.blogger.com/blog/post/edit/1739373568154005416/4492373723476161758"
+      "edit_url": "https://www.blogger.com/blog/post/edit/1739373568154005416/4492373723476161758",
+      "url": "https://toolnest-jp.blogspot.com/2027/01/apartment-move-in-photos-pdf.html"
     }
   }
 }
