@@ -15,7 +15,7 @@ It never publishes. 준환 publishes by running the "Publish to Blogger" workflo
 - Revenue: AdSense on search traffic. Tool choice is about traffic only.
 - Tools run fully in the browser. Files are never uploaded.
 - Support link: https://buymeacoffee.com/balohani. Questions go to FAQ or GitHub Issues of this repo.
-- Korean tone follows `state/post-styles.md` (default 합니다체). 준환 cannot review English or Japanese himself,
+- Korean tone, post ingredients and the no-invented-experience rule follow `state/voices.md` (준환 확정, 2027-01-01). Read it before writing. 준환 cannot review English or Japanese himself,
   so you must self-check those versions.
 - Use the account skills `toolnest-idea`, `toolnest-post`, and `humanizer` if they are available.
   If not, follow the rules in this file; they are enough.
@@ -158,13 +158,14 @@ One tool post per chosen language, in `posts/<run_id>/` (`ko-tool.html`, `en-too
 only the languages chosen). Optional guide post only under Strategy rule 1.
 
 **Tool post layout (준환 확정, 2026-12-27).** Model: `posts/2026-12-27-oil-tank-chart/` (all three languages). Match its order,
-length, spacing and tone; do not copy its sentences. This replaces any older length or image count in this file.
+length and spacing; do not copy its sentences. Korean tone comes from `state/voices.md`. This replaces any older length or image count in this file.
 1. Small box: free, no install, one or two sentences on what it does.
 2. The tool itself (`data-hide-title="1"`), so it is on the first screen on a phone.
 3. Two centred big lines, then two short intro paragraphs.
 4. Three to five blocks of: heading people would search or ask -> one bold key sentence -> one or two short paragraphs ->
    one image -> one-line caption. One image per block. Include one thing we worked out ourselves (e.g. "a quarter of the
-   height is a fifth of the fuel").
+   height is a fifth of the fuel"). One block must report a test we really ran in this run: what was tried, the result,
+   and what did not work or was not tested. Applies to every language.
 5. Three short questions and answers, a safety line if the task can hurt someone, a contact box only where 준환 has asked for one,
    other-language links, JSON-LD. No GitHub link in the text.
 Length: Korean 1,000-1,300 characters, Japanese about the same, English about 350-450 words. Real, plain words a shop owner would use.
@@ -172,7 +173,7 @@ If only some languages are published, leave out the "Other languages" line or li
 
 Rules:
 - Localize, do not translate. Native search phrase per language.
-- Apply `humanizer` to every file. Korean tone per `state/post-styles.md`.
+- Apply `humanizer` to every file. Korean tone per `state/voices.md`.
 - Body HTML only (no `<html>`, `<head>`), inline styles, mobile friendly.
 - Include the `WebApplication` JSON-LD in tool posts. No fake ratings.
 - Labels: the category name, plus one trade sub-category if the category has them (see "Categories"). No extra tags.
@@ -249,6 +250,7 @@ Put the result in the report's 문장 검수 line.
 ## 4. Self-check before pushing
 
 - Every fact in the posts matches what the tool actually does (features, limits, file types).
+- The "마지막 확인" list in `state/voices.md` is done.
 - EN and JA read as native, with UI labels matching the tool's real screen text.
 - No placeholder text left except `{{post:...}}`.
 - Fix problems; list anything still doubtful in the report.
@@ -273,7 +275,8 @@ Put the result in the report's 문장 검수 line.
 툴: <무엇을 하는 툴인지 1~2줄>
 왜 이 툴인지: <수요 근거 1줄 + 경쟁이 약한 근거 1줄. 확인한 사실과 추측을 구분>
 키워드: <언어별 메인 키워드와 근거(자동완성·트렌드·네이버)> / 제목 후보 3개
-분량: 한국어 글 <N>자 / 이미지 <N>장 (참고한 스타일: <post-styles.md 항목 또는 "기본">)
+분량: 한국어 글 <N>자 / 이미지 <N>장 / 말투 <가·나·다>
+이 글에만 있는 내용: <한 줄>
 카테고리 / 언어: <카테고리 이름> / <발행 언어와 그 이유 짧게>
 툴 글: <글 내용 요약 1줄>
 테스트: 통과 / 문제 있음(<한 줄>)
